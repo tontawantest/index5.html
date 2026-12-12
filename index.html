@@ -442,12 +442,16 @@
     drawer.classList.toggle('open');
   }
 
+  function formatCleanDomain(url) {
+    return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  }
+
   function renderSplitView() {
     const container = document.getElementById('splitContainer');
     container.innerHTML = '';
 
     sites.forEach((site, index) => {
-      const cleanDomain = site.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      const cleanDomain = formatCleanDomain(site.url);
       const topBannerHtml = index === 4 ? `<div class="tmw-banner">truemoney wallet</div>` : '';
 
       const card = document.createElement('div');
@@ -461,8 +465,8 @@
         ${topBannerHtml}
         <div class="card-header">
           <div class="badge-num">${index + 1}</div>
-          <div class="site-name" title="${site.name}">${site.name}</div>
-          <button class="btn-card" onclick="resetAndRefreshOne(${index})" title="รีเซ็ตและรีเฟรชช่องนี้">
+          <div class="site-name" id="name-label-${index}" title="${site.name}">${site.name}</div>
+          <button class="btn-card" onclick="resetOne(${index})" title="รีเซ็ตและรีเฟรชเฉพาะช่องนี้">
             <svg class="reset-spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
               <polyline points="21 3 21 9 15 9"/>
@@ -474,7 +478,7 @@
           <div class="iframe-shield"></div>
           <iframe id="frame-${index}" src="${site.url}" loading="lazy"></iframe>
         </div>
-        <div class="card-footer" title="${site.url}">${cleanDomain}</div>
+        <div class="card-footer" id="footer-label-${index}" title="${site.url}">${cleanDomain}</div>
       `;
       container.appendChild(card);
 
@@ -559,13 +563,35 @@
     });
   }
 
-  function resetAndRefreshOne(index) {
-    sites[index] = { ...defaultSites[index] };
+  function resetOne(index) {
+    const fallbackSite = { ...defaultSites[index] };
+    const fallbackWidth = defaultWidths[index];
+
+    sites[index] = fallbackSite;
+    widths[index] = fallbackWidth;
+
     localStorage.setItem(STORAGE_SITES_KEY, JSON.stringify(sites));
-    widths[index] = defaultWidths[index];
     localStorage.setItem(STORAGE_WIDTHS_KEY, JSON.stringify(widths));
-    renderSplitView();
-    refreshOne(index);
+
+    const card = document.getElementById(`card-${index}`);
+    if (card) card.style.flexBasis = `${fallbackWidth}%`;
+
+    const nameEl = document.getElementById(`name-label-${index}`);
+    if (nameEl) {
+      nameEl.textContent = fallbackSite.name;
+      nameEl.title = fallbackSite.name;
+    }
+
+    const footerEl = document.getElementById(`footer-label-${index}`);
+    if (footerEl) {
+      footerEl.textContent = formatCleanDomain(fallbackSite.url);
+      footerEl.title = fallbackSite.url;
+    }
+
+    const frame = document.getElementById(`frame-${index}`);
+    if (frame) {
+      frame.src = fallbackSite.url;
+    }
   }
 
   function refreshOne(index) {
