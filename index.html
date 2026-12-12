@@ -790,11 +790,18 @@
     background: #0b1322;
     border: 1px solid rgba(134, 239, 172, 0.32);
     border-radius: 10px;
-    padding: 14px;
+    padding: 12px 14px;
     display: flex;
     flex-direction: column;
     gap: 10px;
     flex-shrink: 0;
+  }
+  .pattern-composer.collapsed {
+    gap: 0;
+    padding: 10px 14px;
+  }
+  .pattern-composer.collapsed .pattern-composer-fields {
+    display: none;
   }
   .pattern-composer-head {
     display: flex;
@@ -802,6 +809,24 @@
     justify-content: space-between;
     gap: 8px;
     flex-wrap: wrap;
+    cursor: pointer;
+  }
+  .pattern-composer-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pattern-composer-head-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pattern-composer-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 2px;
   }
   .pattern-part-badge {
     font-size: 12px;
@@ -936,7 +961,7 @@
     padding: 10px 12px;
     font-size: 12.5px;
     color: #e2e8f0;
-    line-height: 1.6;
+    line-height: 1.65;
     white-space: pre-wrap;
     word-break: break-word;
     user-select: text;
@@ -944,10 +969,11 @@
     overflow-y: auto;
   }
   .pattern-card.folded .pattern-card-content {
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    height: calc(12.5px * 1.65 * 4 + 16px);
     max-height: none;
+    line-height: calc(12.5px * 1.65);
     overflow: hidden;
   }
 </style>
@@ -989,15 +1015,23 @@
     </div>
 
     <div class="pattern-body">
-      <div class="pattern-composer">
-        <div class="pattern-composer-head">
-          <span class="pattern-part-badge" id="patternPartBadge">กำลังใช้งาน: PART1</span>
-          <span id="patternCountLabel" style="font-size: 12px; color: #86efac;">0 รายการ</span>
+      <div class="pattern-composer collapsed" id="patternComposer">
+        <div class="pattern-composer-head" onclick="togglePatternComposer()">
+          <div class="pattern-composer-head-left">
+            <span class="pattern-part-badge" id="patternPartBadge">กำลังใช้งาน: PART1</span>
+            <span style="font-size: 12px; color: #cbd5e1;">เพิ่ม Pattern ใหม่</span>
+          </div>
+          <div class="pattern-composer-head-right">
+            <span id="patternCountLabel" style="font-size: 12px; color: #86efac;">0 รายการ</span>
+            <button type="button" class="note-mini-btn" id="toggleComposerBtn" onclick="togglePatternComposer(event)">กาง</button>
+          </div>
         </div>
-        <input type="text" class="pattern-title-input" id="patternTitleInput" placeholder="หัวข้อของโน๊ต / Pattern...">
-        <textarea class="pattern-text-input" id="patternContentInput" placeholder="ข้อความที่จะโน๊ต..."></textarea>
-        <div style="display:flex; justify-content:flex-end;">
-          <button class="btn-top cat-pattern active" onclick="addPatternItem()">+ บันทึก Pattern</button>
+        <div class="pattern-composer-fields">
+          <input type="text" class="pattern-title-input" id="patternTitleInput" placeholder="หัวข้อของโน๊ต / Pattern...">
+          <textarea class="pattern-text-input" id="patternContentInput" placeholder="ข้อความที่จะโน๊ต..."></textarea>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-top cat-pattern active" onclick="addPatternItem()">+ บันทึก Pattern</button>
+          </div>
         </div>
       </div>
 
@@ -1287,7 +1321,16 @@
     closeEditItemModal();
   }
 
-  /* ================== Patternใช้งาน (เต็มพื้นที่ด้านล่างแถบด้านบน + PART1-3 + พับ 4 บรรทัดเป๊ะ + ไฮไลท์) ================== */
+  /* ================== Patternใช้งาน (พับเก็บกล่องเพิ่ม Pattern ได้แบบเห็นชัด) ================== */
+  function togglePatternComposer(event) {
+    if (event) event.stopPropagation();
+    const composer = document.getElementById('patternComposer');
+    const btn = document.getElementById('toggleComposerBtn');
+    if (!composer) return;
+    const isCollapsed = composer.classList.toggle('collapsed');
+    if (btn) btn.textContent = isCollapsed ? 'กาง' : 'พับ';
+  }
+
   function togglePatternFullscreen() {
     const patternScreen = document.getElementById('patternFullscreen');
     if (patternScreen.classList.contains('open')) {
@@ -1416,7 +1459,7 @@
     }
 
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="note-empty" style="grid-column: 1 / -1;">${list.length === 0 ? `ยังไม่มีรายการใน ${currentPatternPart} กรอกหัวข้อและข้อความด้านบนแล้วกด "+ บันทึก Pattern"` : `ไม่พบรายการใน ${currentPatternPart} ที่ตรงกับคำค้นหา`}</div>`;
+      listEl.innerHTML = `<div class="note-empty" style="grid-column: 1 / -1;">${list.length === 0 ? `ยังไม่มีรายการใน ${currentPatternPart} กด "กาง" ที่กล่องเพิ่ม Pattern ด้านบนเพื่อบันทึกได้เลย` : `ไม่พบรายการใน ${currentPatternPart} ที่ตรงกับคำค้นหา`}</div>`;
       return;
     }
 
