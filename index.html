@@ -56,6 +56,12 @@
     align-items: center;
     gap: 8px;
   }
+  .top-divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(56, 189, 248, 0.28);
+    margin: 0 14px;
+  }
   .btn-top {
     background: #0f1c2e;
     color: #e0f2fe;
@@ -437,6 +443,7 @@
     border-bottom: 2px solid #00f0ff;
     border-radius: 0 0 0 12px;
   }
+  .note-drawer.collapsed .note-cat-bar,
   .note-drawer.collapsed .note-toolbar,
   .note-drawer.collapsed .note-list {
     display: none;
@@ -446,6 +453,57 @@
     align-items: center;
     gap: 6px;
   }
+
+  /* แถบเลือกประเภทโน้ต: Patternใช้งาน (เขียวอ่อน) / โน๊ตหน้างาน (ส้มอ่อน) */
+  .note-cat-bar {
+    padding: 8px 14px;
+    background: #0b1322;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .note-cat-btn {
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    opacity: 0.72;
+  }
+  .note-cat-btn:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+  .note-cat-btn.active {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+  .note-cat-btn.pattern {
+    background: #dcfce7;
+    color: #14532d;
+    border: 1px solid #86efac;
+  }
+  .note-cat-btn.pattern.active {
+    background: #bbf7d0;
+    color: #052e16;
+    border-color: #4ade80;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.35);
+  }
+  .note-cat-btn.work {
+    background: #ffedd5;
+    color: #7c2d12;
+    border: 1px solid #fdba74;
+  }
+  .note-cat-btn.work.active {
+    background: #fed7aa;
+    color: #431407;
+    border-color: #fb923c;
+    box-shadow: 0 0 10px rgba(251, 146, 60, 0.35);
+  }
+
   .note-toolbar {
     padding: 10px 14px;
     background: #0f1c2e;
@@ -609,6 +667,7 @@
     </div>
     <div class="top-actions">
       <button class="btn-top tool" onclick="toggleNoteDrawer()">📝 โน้ต</button>
+      <div class="top-divider"></div>
       <button class="btn-top tool" onclick="toggleChecker()">⏱️ เช็ก 90 วัน</button>
       <button class="btn-top" onclick="resetWidths()" title="แบ่งความกว้าง 5 ช่องเท่ากัน">↔️ รีเซ็ตขนาดช่อง</button>
       <button class="btn-top" onclick="openSettings()">⚙️ ตั้งค่าลิงก์เว็บ</button>
@@ -628,6 +687,10 @@
         <button class="drawer-close" onclick="toggleNoteDrawer()">✕ ปิด</button>
       </div>
     </div>
+    <div class="note-cat-bar">
+      <button class="note-cat-btn pattern active" id="catBtnPattern" onclick="switchNoteCategory('pattern')">Patternใช้งาน</button>
+      <button class="note-cat-btn work" id="catBtnWork" onclick="switchNoteCategory('work')">โน๊ตหน้างาน</button>
+    </div>
     <div class="note-toolbar">
       <div class="note-search-row">
         <input type="text" class="note-search-input" id="noteSearchInput" oninput="renderNotes()" placeholder="ค้นหาโน้ตจากข้อความ...">
@@ -641,7 +704,7 @@
       </div>
       <textarea class="note-content-input" id="noteContentInput" placeholder="พิมพ์ข้อความโน้ตที่ต้องการเก็บและคัดลอก..."></textarea>
       <div style="display:flex; justify-content:flex-end;">
-        <button class="btn-top primary" onclick="addNote()">+ เพิ่มโน้ต</button>
+        <button class="btn-top primary" id="addNoteBtn" onclick="addNote()">+ เพิ่มโน้ต</button>
       </div>
     </div>
     <div class="note-list" id="noteList"></div>
@@ -687,7 +750,9 @@
 <script>
   const STORAGE_SITES_KEY = 'myMultiSites5_v4';
   const STORAGE_WIDTHS_KEY = 'myMultiWidths5_v4';
-  const STORAGE_NOTES_KEY = 'myMultiNotes5_v1';
+  const STORAGE_PATTERN_NOTES_KEY = 'myMultiNotes5_pattern_v1';
+  const STORAGE_WORK_NOTES_KEY = 'myMultiNotes5_work_v1';
+  const LEGACY_NOTES_KEY = 'myMultiNotes5_v1';
 
   const defaultSites = [
     { name: "BAPEZADU", url: "https://bapezadu.com/register" },
@@ -701,8 +766,35 @@
 
   let sites = JSON.parse(localStorage.getItem(STORAGE_SITES_KEY)) || JSON.parse(JSON.stringify(defaultSites));
   let widths = JSON.parse(localStorage.getItem(STORAGE_WIDTHS_KEY)) || [...defaultWidths];
-  let notes = JSON.parse(localStorage.getItem(STORAGE_NOTES_KEY)) || [];
+
+  function loadInitialNotesByCategory() {
+    const savedPattern = localStorage.getItem(STORAGE_PATTERN_NOTES_KEY);
+    const savedWork = localStorage.getItem(STORAGE_WORK_NOTES_KEY);
+    if (savedPattern !== null || savedWork !== null) {
+      return {
+        pattern: savedPattern ? JSON.parse(savedPattern) : [],
+        work: savedWork ? JSON.parse(savedWork) : []
+      };
+    }
+    const legacy = localStorage.getItem(LEGACY_NOTES_KEY);
+    const legacyList = legacy ? JSON.parse(legacy) : [];
+    return {
+      pattern: [],
+      work: Array.isArray(legacyList) ? legacyList : []
+    };
+  }
+
+  let notesByCat = loadInitialNotesByCategory();
+  let currentNoteCategory = 'pattern';
   let pendingDeleteNoteId = null;
+
+  function getActiveNotes() {
+    return notesByCat[currentNoteCategory] || [];
+  }
+
+  function setActiveNotes(arr) {
+    notesByCat[currentNoteCategory] = arr;
+  }
 
   function formatNowThai() {
     const now = new Date();
@@ -752,8 +844,30 @@
     }
   }
 
+  function switchNoteCategory(cat) {
+    currentNoteCategory = cat === 'work' ? 'work' : 'pattern';
+    const pBtn = document.getElementById('catBtnPattern');
+    const wBtn = document.getElementById('catBtnWork');
+    const addBtn = document.getElementById('addNoteBtn');
+    const textarea = document.getElementById('noteContentInput');
+
+    if (pBtn) pBtn.classList.toggle('active', currentNoteCategory === 'pattern');
+    if (wBtn) wBtn.classList.toggle('active', currentNoteCategory === 'work');
+
+    if (currentNoteCategory === 'pattern') {
+      if (addBtn) addBtn.textContent = '+ เพิ่ม Patternใช้งาน';
+      if (textarea) textarea.placeholder = 'พิมพ์ข้อความ Patternใช้งาน ที่ต้องการเก็บและคัดลอก...';
+    } else {
+      if (addBtn) addBtn.textContent = '+ เพิ่มโน๊ตหน้างาน';
+      if (textarea) textarea.placeholder = 'พิมพ์ข้อความ โน๊ตหน้างาน ที่ต้องการเก็บและคัดลอก...';
+    }
+
+    renderNotes();
+  }
+
   function saveNotes() {
-    localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(notes));
+    localStorage.setItem(STORAGE_PATTERN_NOTES_KEY, JSON.stringify(notesByCat.pattern || []));
+    localStorage.setItem(STORAGE_WORK_NOTES_KEY, JSON.stringify(notesByCat.work || []));
   }
 
   function escapeNoteHtml(str) {
@@ -771,12 +885,14 @@
       contentEl.focus();
       return;
     }
-    notes.unshift({
+    const list = getActiveNotes();
+    list.unshift({
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       content,
       createdAt: formatNowThai(),
       folded: true
     });
+    setActiveNotes(list);
     saveNotes();
     contentEl.value = '';
     renderNotes();
@@ -784,7 +900,8 @@
 
   function toggleFoldNote(id, event) {
     if (event) event.stopPropagation();
-    const target = notes.find(n => n.id === id);
+    const list = getActiveNotes();
+    const target = list.find(n => n.id === id);
     if (!target) return;
     target.folded = !target.folded;
     saveNotes();
@@ -792,14 +909,16 @@
   }
 
   function setAllNotesFolded(folded) {
-    notes.forEach(n => { n.folded = folded; });
+    const list = getActiveNotes();
+    list.forEach(n => { n.folded = folded; });
     saveNotes();
     renderNotes();
   }
 
   function deleteNote(id, event) {
     if (event) event.stopPropagation();
-    const target = notes.find(n => n.id === id);
+    const list = getActiveNotes();
+    const target = list.find(n => n.id === id);
     if (!target) return;
     pendingDeleteNoteId = id;
     const previewEl = document.getElementById('deleteConfirmPreview');
@@ -819,7 +938,8 @@
 
   function confirmDeleteNote() {
     if (!pendingDeleteNoteId) return;
-    notes = notes.filter(n => n.id !== pendingDeleteNoteId);
+    const list = getActiveNotes().filter(n => n.id !== pendingDeleteNoteId);
+    setActiveNotes(list);
     saveNotes();
     closeDeleteConfirm();
     renderNotes();
@@ -827,7 +947,8 @@
 
   function copyNoteContent(id, btnEl, event) {
     if (event) event.stopPropagation();
-    const target = notes.find(n => n.id === id);
+    const list = getActiveNotes();
+    const target = list.find(n => n.id === id);
     if (!target) return;
 
     const finishCopy = () => {
@@ -862,6 +983,8 @@
     const listEl = document.getElementById('noteList');
     const countEl = document.getElementById('noteCountLabel');
     const query = (document.getElementById('noteSearchInput')?.value || '').trim().toLowerCase();
+    const catLabel = currentNoteCategory === 'pattern' ? 'Patternใช้งาน' : 'โน๊ตหน้างาน';
+    const notes = getActiveNotes();
     if (!listEl) return;
 
     const filtered = query
@@ -870,12 +993,12 @@
 
     if (countEl) {
       countEl.textContent = query
-        ? `${filtered.length} / ${notes.length} รายการ`
-        : `${notes.length} รายการ`;
+        ? `${catLabel}: ${filtered.length} / ${notes.length} รายการ`
+        : `${catLabel}: ${notes.length} รายการ`;
     }
 
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="note-empty">${notes.length === 0 ? 'ยังไม่มีโน้ต พิมพ์ด้านบนแล้วกด "+ เพิ่มโน้ต" ได้เลย' : 'ไม่พบโน้ตที่ตรงกับคำค้นหา'}</div>`;
+      listEl.innerHTML = `<div class="note-empty">${notes.length === 0 ? `ยังไม่มีรายการใน "${catLabel}" พิมพ์ด้านบนแล้วกดเพิ่มได้เลย` : `ไม่พบรายการใน "${catLabel}" ที่ตรงกับคำค้นหา`}</div>`;
       return;
     }
 
@@ -1108,7 +1231,7 @@
   }
 
   renderSplitView();
-  renderNotes();
+  switchNoteCategory('pattern');
 </script>
 
 </body>
