@@ -529,17 +529,24 @@
   }
   .note-search-input {
     width: 100%;
-    background: #060b14;
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #f8fafc;
+    background: #071926;
+    border: 1.5px solid #22d3ee;
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.22);
+    color: #ffffff;
     border-radius: 6px;
-    padding: 6px 10px;
+    padding: 7px 10px;
     font-size: 12px;
+    font-weight: 500;
     outline: none;
     user-select: text;
   }
+  .note-search-input::placeholder {
+    color: #67e8f9;
+    opacity: 0.85;
+  }
   .note-search-input:focus {
     border-color: #00f0ff;
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
   }
   .note-title-input {
     width: 100%;
@@ -648,6 +655,18 @@
     background: #00f0ff;
     color: #04101c;
     border-color: #00f0ff;
+  }
+  .note-mini-btn.copy-btn {
+    background: #064e3b;
+    color: #a7f3d0;
+    border: 1px solid #34d399;
+    font-weight: 600;
+  }
+  .note-mini-btn.copy-btn:hover {
+    background: #34d399;
+    color: #022c22;
+    border-color: #6ee7b7;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.45);
   }
   .note-mini-btn.copied {
     background: #22c55e;
@@ -822,20 +841,45 @@
     gap: 10px;
     flex-wrap: wrap;
   }
+  .pattern-search-box {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #071d18;
+    border: 1.5px solid #4ade80;
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.24);
+    border-radius: 8px;
+    padding: 6px 12px;
+  }
+  .pattern-search-box:focus-within {
+    border-color: #86efac;
+    box-shadow: 0 0 16px rgba(74, 222, 128, 0.45);
+  }
+  .pattern-search-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #052e16;
+    background: #86efac;
+    padding: 2px 8px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
   .pattern-search-input {
     flex: 1;
-    min-width: 220px;
-    background: #0b1322;
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #f8fafc;
-    border-radius: 6px;
-    padding: 7px 12px;
+    min-width: 140px;
+    background: transparent;
+    border: none;
+    color: #ffffff;
     font-size: 12.5px;
+    font-weight: 500;
     outline: none;
     user-select: text;
   }
-  .pattern-search-input:focus {
-    border-color: #4ade80;
+  .pattern-search-input::placeholder {
+    color: #a7f3d0;
+    opacity: 0.85;
   }
   .pattern-grid {
     display: grid;
@@ -846,22 +890,29 @@
     background: #0b1322;
     border: 1px solid rgba(134, 239, 172, 0.28);
     border-radius: 10px;
-    padding: 12px 14px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 8px;
   }
   .pattern-card-top {
+    background: rgba(74, 222, 128, 0.06);
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(134, 239, 172, 0.16);
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 8px;
+    cursor: pointer;
   }
   .pattern-card-title {
     font-size: 13.5px;
     font-weight: 600;
     color: #bbf7d0;
-    word-break: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
     user-select: text;
   }
   .pattern-card-btns {
@@ -871,17 +922,20 @@
     flex-shrink: 0;
   }
   .pattern-card-content {
-    background: #060b14;
-    border: 1px solid rgba(56, 189, 248, 0.16);
-    border-radius: 7px;
-    padding: 9px 11px;
+    background: #080e1a;
+    padding: 10px 12px;
     font-size: 12.5px;
     color: #e2e8f0;
     line-height: 1.6;
     white-space: pre-wrap;
     word-break: break-word;
     user-select: text;
-    flex: 1;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .pattern-card.folded .pattern-card-content {
+    max-height: calc(1.6em * 4 + 20px);
+    overflow: hidden;
   }
 </style>
 </head>
@@ -935,7 +989,14 @@
       </div>
 
       <div class="pattern-toolbar-row">
-        <input type="text" class="pattern-search-input" id="patternSearchInput" oninput="renderPatternList()" placeholder="ค้นหาจากข้อความหรือหัวข้อ...">
+        <div class="pattern-search-box">
+          <span class="pattern-search-badge">ค้นหา</span>
+          <input type="text" class="pattern-search-input" id="patternSearchInput" oninput="renderPatternList()" placeholder="ค้นหาจากข้อความหรือหัวข้อ...">
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="note-mini-btn" onclick="setAllPatternFolded(true)">พับทั้งหมด</button>
+          <button class="note-mini-btn" onclick="setAllPatternFolded(false)">กางทั้งหมด</button>
+        </div>
       </div>
 
       <div class="pattern-grid" id="patternList"></div>
@@ -952,7 +1013,7 @@
       </div>
     </div>
     <div class="note-toolbar">
-      <input type="text" class="note-search-input" id="noteSearchInput" oninput="renderWorkNotes()" placeholder="ค้นหาจากข้อความหรือหัวข้อ...">
+      <input type="text" class="note-search-input" id="noteSearchInput" oninput="renderWorkNotes()" placeholder="🔎 ค้นหาจากข้อความหรือหัวข้อ...">
       <div class="note-bulk-btns">
         <span id="noteCountLabel">0 รายการ</span>
         <div style="display:flex; gap:4px;">
@@ -1048,7 +1109,7 @@
       id: raw?.id || (Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
       title: String(raw?.title || firstLine).trim() || 'ไม่มีหัวข้อ',
       content: String(raw?.content || ''),
-      folded: Boolean(raw?.folded)
+      folded: raw?.folded === undefined ? true : Boolean(raw.folded)
     };
   }
 
@@ -1096,6 +1157,11 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function getFirstFourLines(text) {
+    const lines = String(text || '').split(/\r?\n/);
+    return lines.slice(0, 4).join('\n');
   }
 
   function copyTextToClipboard(text, btnEl, event) {
@@ -1190,7 +1256,7 @@
     closeEditItemModal();
   }
 
-  /* ================== Patternใช้งาน (เต็มพื้นที่ด้านล่างแถบด้านบน + PART1-3) ================== */
+  /* ================== Patternใช้งาน (เต็มพื้นที่ด้านล่างแถบด้านบน + PART1-3 + พับ/กาง 4 บรรทัด) ================== */
   function togglePatternFullscreen() {
     const patternScreen = document.getElementById('patternFullscreen');
     if (patternScreen.classList.contains('open')) {
@@ -1243,7 +1309,8 @@
     list.unshift({
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       title: title || 'ไม่มีหัวข้อ',
-      content
+      content,
+      folded: true
     });
     patternParts[currentPatternPart] = list;
     savePatternParts();
@@ -1253,14 +1320,33 @@
     renderPatternList();
   }
 
-  function editPatternItem(id) {
+  function toggleFoldPatternItem(id, event) {
+    if (event) event.stopPropagation();
+    const list = patternParts[currentPatternPart] || [];
+    const target = list.find(item => item.id === id);
+    if (!target) return;
+    target.folded = !target.folded;
+    savePatternParts();
+    renderPatternList();
+  }
+
+  function setAllPatternFolded(folded) {
+    const list = patternParts[currentPatternPart] || [];
+    list.forEach(item => { item.folded = folded; });
+    savePatternParts();
+    renderPatternList();
+  }
+
+  function editPatternItem(id, event) {
+    if (event) event.stopPropagation();
     const list = patternParts[currentPatternPart] || [];
     const target = list.find(item => item.id === id);
     if (!target) return;
     openEditItemModal({ kind: 'pattern', part: currentPatternPart, id }, target);
   }
 
-  function requestDeletePatternItem(id) {
+  function requestDeletePatternItem(id, event) {
+    if (event) event.stopPropagation();
     const list = patternParts[currentPatternPart] || [];
     const target = list.find(item => item.id === id);
     if (!target) return;
@@ -1270,11 +1356,11 @@
     document.getElementById('deleteConfirmModal').style.display = 'flex';
   }
 
-  function copyPatternItem(id, btnEl) {
+  function copyPatternItem(id, btnEl, event) {
     const list = patternParts[currentPatternPart] || [];
     const target = list.find(item => item.id === id);
     if (!target) return;
-    copyTextToClipboard(target.content, btnEl);
+    copyTextToClipboard(target.content, btnEl, event);
   }
 
   function renderPatternList() {
@@ -1302,19 +1388,23 @@
       return;
     }
 
-    listEl.innerHTML = filtered.map(item => `
-      <div class="pattern-card">
-        <div class="pattern-card-top">
-          <div class="pattern-card-title">${escapeHtml(item.title)}</div>
-          <div class="pattern-card-btns">
-            <button class="note-mini-btn" onclick="copyPatternItem('${item.id}', this)">คัดลอก</button>
-            <button class="note-mini-btn" onclick="editPatternItem('${item.id}')">แก้ไข</button>
-            <button class="note-mini-btn del" onclick="requestDeletePatternItem('${item.id}')">ลบ</button>
+    listEl.innerHTML = filtered.map(item => {
+      const displayText = item.folded ? getFirstFourLines(item.content) : (item.content || '');
+      return `
+        <div class="pattern-card ${item.folded ? 'folded' : ''}">
+          <div class="pattern-card-top" onclick="toggleFoldPatternItem('${item.id}', event)">
+            <div class="pattern-card-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</div>
+            <div class="pattern-card-btns">
+              <button class="note-mini-btn copy-btn" onclick="copyPatternItem('${item.id}', this, event)">คัดลอก</button>
+              <button class="note-mini-btn" onclick="toggleFoldPatternItem('${item.id}', event)">${item.folded ? 'กาง' : 'พับ'}</button>
+              <button class="note-mini-btn" onclick="editPatternItem('${item.id}', event)">แก้ไข</button>
+              <button class="note-mini-btn del" onclick="requestDeletePatternItem('${item.id}', event)">ลบ</button>
+            </div>
           </div>
+          <div class="pattern-card-content">${escapeHtml(displayText)}</div>
         </div>
-        <div class="pattern-card-content">${escapeHtml(item.content)}</div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   /* ================== โน๊ตหน้างาน (ลิ้นชักด้านขวา) ================== */
@@ -1457,7 +1547,7 @@
               <div class="note-item-preview" title="${escapeHtml(firstLine)}">${escapeHtml(firstLine)}</div>
             </div>
             <div class="note-item-btns">
-              <button class="note-mini-btn" onclick="copyWorkNote('${n.id}', this, event)">คัดลอก</button>
+              <button class="note-mini-btn copy-btn" onclick="copyWorkNote('${n.id}', this, event)">คัดลอก</button>
               <button class="note-mini-btn" onclick="editWorkNote('${n.id}', event)">แก้ไข</button>
               <button class="note-mini-btn" onclick="toggleFoldWorkNote('${n.id}', event)">${n.folded ? 'กาง' : 'พับ'}</button>
               <button class="note-mini-btn del" onclick="requestDeleteWorkNote('${n.id}', event)">ลบ</button>
