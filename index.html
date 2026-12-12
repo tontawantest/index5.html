@@ -961,20 +961,17 @@
     padding: 10px 12px;
     font-size: 12.5px;
     color: #e2e8f0;
-    line-height: 1.65;
+    line-height: 1.6;
     white-space: pre-wrap;
     word-break: break-word;
     user-select: text;
     max-height: 520px;
     overflow-y: auto;
   }
-  .pattern-card.folded .pattern-card-content {
-    padding-top: 8px;
-    padding-bottom: 8px;
-    height: calc(12.5px * 1.65 * 4 + 16px);
-    max-height: none;
-    line-height: calc(12.5px * 1.65);
-    overflow: hidden;
+  .pattern-more-dots {
+    color: #94a3b8;
+    font-weight: 600;
+    letter-spacing: 1px;
   }
 </style>
 </head>
@@ -1023,7 +1020,7 @@
           </div>
           <div class="pattern-composer-head-right">
             <span id="patternCountLabel" style="font-size: 12px; color: #86efac;">0 รายการ</span>
-            <button type="button" class="note-mini-btn" id="toggleComposerBtn" onclick="togglePatternComposer(event)">กาง</button>
+            <button type="button" class="note-mini-btn" id="toggleComposerBtn" onclick="togglePatternComposer(event)">+เพิ่ม</button>
           </div>
         </div>
         <div class="pattern-composer-fields">
@@ -1229,6 +1226,92 @@
     return result;
   }
 
+  /* วัดจำนวนบรรทัดจริงของข้อความเมื่อแสดงผล (รองรับทั้งขึ้นบรรทัดใหม่ \n และขึ้นบรรทัดอัตโนมัติ) */
+  let lineMeasureEl = null;
+  function getContentLineCount(content, referenceEl) {
+    const text = String(content || '');
+    if (!text) return 0;
+
+    if (!lineMeasureEl) {
+      lineMeasureEl = document.createElement('div');
+      lineMeasureEl.style.position = 'fixed';
+      lineMeasureEl.style.left = '-99999px';
+      lineMeasureEl.style.top = '0';
+      lineMeasureEl.style.visibility = 'hidden';
+      lineMeasureEl.style.pointerEvents = 'none';
+      lineMeasureEl.style.whiteSpace = 'pre-wrap';
+      lineMeasureEl.style.wordBreak = 'break-word';
+      document.body.appendChild(lineMeasureEl);
+    }
+
+    const refWidth = referenceEl && referenceEl.clientWidth > 60 ? referenceEl.clientWidth : 340;
+    const cs = referenceEl ? window.getComputedStyle(referenceEl) : null;
+    const fontSize = cs ? parseFloat(cs.fontSize) || 12.5 : 12.5;
+    const lineHeight = cs && parseFloat(cs.lineHeight) ? parseFloat(cs.lineHeight) : fontSize * 1.6;
+    const padX = cs ? (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 24;
+
+    lineMeasureEl.style.width = `${Math.max(80, refWidth - padX)}px`;
+    lineMeasureEl.style.fontSize = `${fontSize}px`;
+    lineMeasureEl.style.lineHeight = `${lineHeight}px`;
+    lineMeasureEl.textContent = text;
+
+    const totalHeight = lineMeasureEl.getBoundingClientRect().height;
+    return Math.max(1, Math.round(totalHeight / lineHeight));
+  }
+
+  /* คืนข้อความที่แสดงเฉพาะ 4 บรรทัดแรก และต่อบรรทัดที่ 5 ด้วย "...." โดยไม่แนบส่วนที่เหลือ */
+  function getFourLinesPlusDotsHtml(content, rawQuery, referenceEl) {
+    const text = String(content || '');
+    const explicitLines = text.split(/\r?\n/);
+
+    // กรณีขึ้นบรรทัดใหม่ด้วย \n มาเกิน 4 บรรทัดอยู่แล้ว -> เอา 4 บรรทัดแรก + บรรทัดที่ 5 เป็น ....
+    if (explicitLines.length > 4) {
+      const first4 = explicitLines.slice(0, 4).join('\n');
+      return `${highlightMatch(first4, rawQuery)}\n<span class="pattern-more-dots">....</span>`;
+    }
+
+    // กรณีมี <= 4 บรรทัด \n แต่ข้อความยาวจนขึ้นบรรทัดอัตโนมัติเกิน 4 บรรทัด
+    if (!lineMeasureEl) {
+      lineMeasureEl = document.createElement('div');
+      lineMeasureEl.style.position = 'fixed';
+      lineMeasureEl.style.left = '-99999px';
+      lineMeasureEl.style.top = '0';
+      lineMeasureEl.style.visibility = 'hidden';
+      lineMeasureEl.style.pointerEvents = 'none';
+      lineMeasureEl.style.whiteSpace = 'pre-wrap';
+      lineMeasureEl.style.wordBreak = 'break-word';
+      document.body.appendChild(lineMeasureEl);
+    }
+
+    const refWidth = referenceEl && referenceEl.clientWidth > 60 ? referenceEl.clientWidth : 340;
+    const cs = referenceEl ? window.getComputedStyle(referenceEl) : null;
+    const fontSize = cs ? parseFloat(cs.fontSize) || 12.5 : 12.5;
+    const lineHeight = cs && parseFloat(cs.lineHeight) ? parseFloat(cs.lineHeight) : fontSize * 1.6;
+    const padX = cs ? (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 24;
+
+    lineMeasureEl.style.width = `${Math.max(80, refWidth - padX)}px`;
+    lineMeasureEl.style.fontSize = `${fontSize}px`;
+    lineMeasureEl.style.lineHeight = `${lineHeight}px`;
+
+    // หาจุดตัดตัวอักษรที่อยู่ใน 4 บรรทัดแรกแบบไม่ตัดกลางคำ/สระให้แหว่ง
+    let cutIdx = text.length;
+    for (let i = 1; i <= text.length; i++) {
+      lineMeasureEl.textContent = text.slice(0, i);
+      const lines = Math.round(lineMeasureEl.getBoundingClientRect().height / lineHeight);
+      if (lines > 4) {
+        cutIdx = i - 1;
+        break;
+      }
+    }
+
+    if (cutIdx >= text.length) {
+      return highlightMatch(text, rawQuery);
+    }
+
+    const previewText = text.slice(0, cutIdx).replace(/\s+$/, '');
+    return `${highlightMatch(previewText, rawQuery)}\n<span class="pattern-more-dots">....</span>`;
+  }
+
   function copyTextToClipboard(text, btnEl, event) {
     if (event) event.stopPropagation();
     const finishCopy = () => {
@@ -1321,14 +1404,14 @@
     closeEditItemModal();
   }
 
-  /* ================== Patternใช้งาน (พับเก็บกล่องเพิ่ม Pattern ได้แบบเห็นชัด) ================== */
+  /* ================== Patternใช้งาน ================== */
   function togglePatternComposer(event) {
     if (event) event.stopPropagation();
     const composer = document.getElementById('patternComposer');
     const btn = document.getElementById('toggleComposerBtn');
     if (!composer) return;
     const isCollapsed = composer.classList.toggle('collapsed');
-    if (btn) btn.textContent = isCollapsed ? 'กาง' : 'พับ';
+    if (btn) btn.textContent = isCollapsed ? '+เพิ่ม' : 'ปิด';
   }
 
   function togglePatternFullscreen() {
@@ -1459,27 +1542,53 @@
     }
 
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="note-empty" style="grid-column: 1 / -1;">${list.length === 0 ? `ยังไม่มีรายการใน ${currentPatternPart} กด "กาง" ที่กล่องเพิ่ม Pattern ด้านบนเพื่อบันทึกได้เลย` : `ไม่พบรายการใน ${currentPatternPart} ที่ตรงกับคำค้นหา`}</div>`;
+      listEl.innerHTML = `<div class="note-empty" style="grid-column: 1 / -1;">${list.length === 0 ? `ยังไม่มีรายการใน ${currentPatternPart} กด "+เพิ่ม" ที่กล่องเพิ่ม Pattern ด้านบนเพื่อบันทึกได้เลย` : `ไม่พบรายการใน ${currentPatternPart} ที่ตรงกับคำค้นหา`}</div>`;
       return;
     }
 
+    const existingCardContent = listEl.querySelector('.pattern-card-content');
+    const refWidth = existingCardContent && existingCardContent.clientWidth > 60
+      ? existingCardContent.clientWidth
+      : Math.max(316, (listEl.clientWidth || 1200) / 3 - 36);
+
     listEl.innerHTML = filtered.map(item => {
+      const contentStr = item.content || '';
+      const lineCount = getContentLineCount(contentStr, { clientWidth: refWidth + 24 });
+      const needsFold = lineCount > 4;
+      const isFolded = needsFold ? Boolean(item.folded) : false;
+
+      const bodyHtml = isFolded
+        ? getFourLinesPlusDotsHtml(contentStr, rawQuery, { clientWidth: refWidth + 24 })
+        : highlightMatch(contentStr, rawQuery);
+
+      const foldBtnHtml = needsFold
+        ? `<button class="note-mini-btn" onclick="toggleFoldPatternItem('${item.id}', event)">${isFolded ? 'กาง' : 'พับ'}</button>`
+        : '';
+
+      const headClickAttr = needsFold ? `onclick="toggleFoldPatternItem('${item.id}', event)"` : '';
+
       return `
-        <div class="pattern-card ${item.folded ? 'folded' : ''}">
-          <div class="pattern-card-top" onclick="toggleFoldPatternItem('${item.id}', event)">
+        <div class="pattern-card">
+          <div class="pattern-card-top" ${headClickAttr}>
             <div class="pattern-card-title" title="${escapeHtml(item.title)}">${highlightMatch(item.title, rawQuery)}</div>
             <div class="pattern-card-btns">
               <button class="note-mini-btn copy-btn" onclick="copyPatternItem('${item.id}', this, event)">คัดลอก</button>
-              <button class="note-mini-btn" onclick="toggleFoldPatternItem('${item.id}', event)">${item.folded ? 'กาง' : 'พับ'}</button>
+              ${foldBtnHtml}
               <button class="note-mini-btn" onclick="editPatternItem('${item.id}', event)">แก้ไข</button>
               <button class="note-mini-btn del" onclick="requestDeletePatternItem('${item.id}', event)">ลบ</button>
             </div>
           </div>
-          <div class="pattern-card-content">${highlightMatch(item.content || '', rawQuery)}</div>
+          <div class="pattern-card-content">${bodyHtml}</div>
         </div>
       `;
     }).join('');
   }
+
+  window.addEventListener('resize', () => {
+    if (document.getElementById('patternFullscreen')?.classList.contains('open')) {
+      renderPatternList();
+    }
+  });
 
   /* ================== โน๊ตหน้างาน (ลิ้นชักด้านขวา + ไฮไลท์) ================== */
   function toggleWorkDrawer() {
