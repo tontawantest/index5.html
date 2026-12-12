@@ -375,6 +375,193 @@
     height: 100%;
     border: none;
   }
+
+  /* ลิ้นชักโน้ตพับเก็บได้ */
+  .note-drawer {
+    display: none;
+    position: fixed;
+    top: 46px;
+    right: 0;
+    width: 420px;
+    max-width: 100vw;
+    height: calc(100vh - 46px);
+    background: #0b1322;
+    color: #f8fafc;
+    border-left: 2px solid #00f0ff;
+    box-shadow: -8px 0 28px rgba(0, 240, 255, 0.25);
+    z-index: 960;
+    flex-direction: column;
+  }
+  .note-drawer.open {
+    display: flex;
+  }
+  .note-drawer.collapsed {
+    height: auto;
+    bottom: auto;
+    border-bottom: 2px solid #00f0ff;
+    border-radius: 0 0 0 12px;
+  }
+  .note-drawer.collapsed .note-toolbar,
+  .note-drawer.collapsed .note-list {
+    display: none;
+  }
+  .note-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .note-toolbar {
+    padding: 10px 12px;
+    background: #0f1c2e;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .note-search-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .note-search-input {
+    flex: 1;
+    background: #060b14;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #f8fafc;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    outline: none;
+    user-select: text;
+  }
+  .note-search-input:focus {
+    border-color: #00f0ff;
+  }
+  .note-bulk-btns {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    color: #7dd3fc;
+  }
+  .note-title-input {
+    width: 100%;
+    background: #060b14;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #f8fafc;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    outline: none;
+    user-select: text;
+  }
+  .note-title-input:focus {
+    border-color: #00f0ff;
+  }
+  .note-content-input {
+    width: 100%;
+    min-height: 66px;
+    max-height: 150px;
+    background: #060b14;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #f8fafc;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+    user-select: text;
+  }
+  .note-content-input:focus {
+    border-color: #00f0ff;
+  }
+  .note-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .note-item {
+    background: #0f1c2e;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .note-item-head {
+    background: rgba(0, 240, 255, 0.06);
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .note-item-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #e0f2fe;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+  }
+  .note-item-btns {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .note-mini-btn {
+    background: #162a45;
+    color: #bae6fd;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 5px;
+    padding: 3px 7px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .note-mini-btn:hover {
+    background: #00f0ff;
+    color: #04101c;
+    border-color: #00f0ff;
+  }
+  .note-mini-btn.copied {
+    background: #22c55e;
+    color: #04101c;
+    border-color: #22c55e;
+    font-weight: 600;
+  }
+  .note-mini-btn.del:hover {
+    background: #ef4444;
+    color: #ffffff;
+    border-color: #f87171;
+  }
+  .note-item-body {
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-top: 1px solid rgba(56, 189, 248, 0.15);
+    background: #080e1a;
+    user-select: text;
+  }
+  .note-item.folded .note-item-body {
+    display: none;
+  }
+  .note-empty {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    padding: 24px 10px;
+  }
 </style>
 </head>
 <body>
@@ -386,6 +573,7 @@
       <span class="top-hint">• ลากเส้นคั่นระหว่างช่องเพื่อปรับขนาดได้</span>
     </div>
     <div class="top-actions">
+      <button class="btn-top tool" onclick="toggleNoteDrawer()">📝 โน้ต</button>
       <button class="btn-top tool" onclick="toggleChecker()">⏱️ เช็ก 90 วัน</button>
       <button class="btn-top" onclick="resetWidths()" title="แบ่งความกว้าง 5 ช่องเท่ากัน">↔️ รีเซ็ตขนาดช่อง</button>
       <button class="btn-top" onclick="openSettings()">⚙️ ตั้งค่าลิงก์เว็บ</button>
@@ -395,6 +583,35 @@
 
   <!-- พื้นที่แสดง 5 หน้าต่าง -->
   <div class="split-container" id="splitContainer"></div>
+
+  <!-- ลิ้นชักโน้ตพับเก็บได้ -->
+  <div class="note-drawer" id="noteDrawer">
+    <div class="drawer-header">
+      <span>📝 โน้ต</span>
+      <div class="note-header-actions">
+        <button class="drawer-close" id="collapseNoteBtn" onclick="toggleCollapseNoteDrawer()">พับเก็บ</button>
+        <button class="drawer-close" onclick="toggleNoteDrawer()">✕ ปิด</button>
+      </div>
+    </div>
+    <div class="note-toolbar">
+      <div class="note-search-row">
+        <input type="text" class="note-search-input" id="noteSearchInput" oninput="renderNotes()" placeholder="ค้นหาโน้ตจากหัวข้อหรือข้อความ...">
+      </div>
+      <div class="note-bulk-btns">
+        <span id="noteCountLabel">0 รายการ</span>
+        <div style="display:flex; gap:4px;">
+          <button class="note-mini-btn" onclick="setAllNotesFolded(true)">พับทั้งหมด</button>
+          <button class="note-mini-btn" onclick="setAllNotesFolded(false)">กางทั้งหมด</button>
+        </div>
+      </div>
+      <input type="text" class="note-title-input" id="noteTitleInput" placeholder="หัวข้อโน้ต (ไม่ใส่ก็ได้)">
+      <textarea class="note-content-input" id="noteContentInput" placeholder="พิมพ์ข้อความโน้ตที่ต้องการเก็บและคัดลอก..."></textarea>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn-top primary" onclick="addNote()">+ เพิ่มโน้ต</button>
+      </div>
+    </div>
+    <div class="note-list" id="noteList"></div>
+  </div>
 
   <!-- ลิ้นชักตัวเช็ก 90 วัน -->
   <div class="checker-drawer" id="checkerDrawer">
@@ -423,6 +640,7 @@
 <script>
   const STORAGE_SITES_KEY = 'myMultiSites5_v4';
   const STORAGE_WIDTHS_KEY = 'myMultiWidths5_v4';
+  const STORAGE_NOTES_KEY = 'myMultiNotes5_v1';
 
   const defaultSites = [
     { name: "BAPEZADU", url: "https://bapezadu.com/register" },
@@ -436,10 +654,167 @@
 
   let sites = JSON.parse(localStorage.getItem(STORAGE_SITES_KEY)) || JSON.parse(JSON.stringify(defaultSites));
   let widths = JSON.parse(localStorage.getItem(STORAGE_WIDTHS_KEY)) || [...defaultWidths];
+  let notes = JSON.parse(localStorage.getItem(STORAGE_NOTES_KEY)) || [];
 
   function toggleChecker() {
     const drawer = document.getElementById('checkerDrawer');
+    const noteDrawer = document.getElementById('noteDrawer');
+    if (!drawer.classList.contains('open')) {
+      noteDrawer.classList.remove('open');
+    }
     drawer.classList.toggle('open');
+  }
+
+  function toggleNoteDrawer() {
+    const drawer = document.getElementById('noteDrawer');
+    const checkerDrawer = document.getElementById('checkerDrawer');
+    if (!drawer.classList.contains('open')) {
+      checkerDrawer.classList.remove('open');
+      drawer.classList.remove('collapsed');
+      updateCollapseBtnText();
+    }
+    drawer.classList.toggle('open');
+  }
+
+  function toggleCollapseNoteDrawer() {
+    const drawer = document.getElementById('noteDrawer');
+    drawer.classList.toggle('collapsed');
+    updateCollapseBtnText();
+  }
+
+  function updateCollapseBtnText() {
+    const drawer = document.getElementById('noteDrawer');
+    const btn = document.getElementById('collapseNoteBtn');
+    if (btn) {
+      btn.textContent = drawer.classList.contains('collapsed') ? 'กางออก' : 'พับเก็บ';
+    }
+  }
+
+  function saveNotes() {
+    localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(notes));
+  }
+
+  function escapeNoteHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function addNote() {
+    const titleEl = document.getElementById('noteTitleInput');
+    const contentEl = document.getElementById('noteContentInput');
+    const content = contentEl.value.trim();
+    if (!content) {
+      contentEl.focus();
+      return;
+    }
+    const title = titleEl.value.trim() || content.split(/\r?\n/)[0].slice(0, 32);
+    notes.unshift({
+      id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      title,
+      content,
+      folded: true
+    });
+    saveNotes();
+    titleEl.value = '';
+    contentEl.value = '';
+    renderNotes();
+  }
+
+  function toggleFoldNote(id, event) {
+    if (event) event.stopPropagation();
+    const target = notes.find(n => n.id === id);
+    if (!target) return;
+    target.folded = !target.folded;
+    saveNotes();
+    renderNotes();
+  }
+
+  function setAllNotesFolded(folded) {
+    notes.forEach(n => { n.folded = folded; });
+    saveNotes();
+    renderNotes();
+  }
+
+  function deleteNote(id, event) {
+    if (event) event.stopPropagation();
+    notes = notes.filter(n => n.id !== id);
+    saveNotes();
+    renderNotes();
+  }
+
+  function copyNoteContent(id, btnEl, event) {
+    if (event) event.stopPropagation();
+    const target = notes.find(n => n.id === id);
+    if (!target) return;
+
+    const finishCopy = () => {
+      if (!btnEl) return;
+      const orig = btnEl.textContent;
+      btnEl.classList.add('copied');
+      btnEl.textContent = 'คัดลอกแล้ว';
+      setTimeout(() => {
+        btnEl.classList.remove('copied');
+        btnEl.textContent = orig;
+      }, 1500);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(target.content).then(finishCopy);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = target.content;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        finishCopy();
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  function renderNotes() {
+    const listEl = document.getElementById('noteList');
+    const countEl = document.getElementById('noteCountLabel');
+    const query = (document.getElementById('noteSearchInput')?.value || '').trim().toLowerCase();
+    if (!listEl) return;
+
+    const filtered = query
+      ? notes.filter(n =>
+          n.title.toLowerCase().includes(query) ||
+          n.content.toLowerCase().includes(query)
+        )
+      : notes;
+
+    if (countEl) {
+      countEl.textContent = query
+        ? `${filtered.length} / ${notes.length} รายการ`
+        : `${notes.length} รายการ`;
+    }
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="note-empty">${notes.length === 0 ? 'ยังไม่มีโน้ต พิมพ์ด้านบนแล้วกด "+ เพิ่มโน้ต" ได้เลย' : 'ไม่พบโน้ตที่ตรงกับคำค้นหา'}</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(n => `
+      <div class="note-item ${n.folded ? 'folded' : ''}">
+        <div class="note-item-head" onclick="toggleFoldNote('${n.id}', event)">
+          <div class="note-item-title" title="${escapeNoteHtml(n.title)}">${escapeNoteHtml(n.title)}</div>
+          <div class="note-item-btns">
+            <button class="note-mini-btn" onclick="copyNoteContent('${n.id}', this, event)">คัดลอก</button>
+            <button class="note-mini-btn" onclick="toggleFoldNote('${n.id}', event)">${n.folded ? 'กาง' : 'พับ'}</button>
+            <button class="note-mini-btn del" onclick="deleteNote('${n.id}', event)">ลบ</button>
+          </div>
+        </div>
+        <div class="note-item-body">${escapeNoteHtml(n.content)}</div>
+      </div>
+    `).join('');
   }
 
   function formatCleanDomain(url) {
@@ -648,6 +1023,7 @@
   }
 
   renderSplitView();
+  renderNotes();
 </script>
 
 </body>
