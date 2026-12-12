@@ -310,7 +310,7 @@
     flex-shrink: 0;
   }
 
-  /* หน้าต่างป๊อปอัพตั้งค่าและยืนยันลบ */
+  /* หน้าต่างป๊อปอัพตั้งค่า แก้ไข และยืนยันลบ */
   .modal-bg {
     display: none;
     position: fixed;
@@ -527,13 +527,8 @@
     gap: 8px;
     flex-shrink: 0;
   }
-  .note-search-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
   .note-search-input {
-    flex: 1;
+    width: 100%;
     background: #060b14;
     border: 1px solid rgba(56, 189, 248, 0.35);
     color: #f8fafc;
@@ -544,6 +539,21 @@
     user-select: text;
   }
   .note-search-input:focus {
+    border-color: #00f0ff;
+  }
+  .note-title-input {
+    width: 100%;
+    background: #060b14;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #f8fafc;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    outline: none;
+    user-select: text;
+  }
+  .note-title-input:focus {
     border-color: #00f0ff;
   }
   .note-bulk-btns {
@@ -603,14 +613,17 @@
     min-width: 0;
     flex: 1;
   }
-  .note-item-time {
-    font-size: 11px;
-    font-weight: 500;
-    color: #7dd3fc;
+  .note-item-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #e0f2fe;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .note-item-preview {
-    font-size: 12px;
-    color: #e2e8f0;
+    font-size: 11.5px;
+    color: #94a3b8;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -914,15 +927,15 @@
           <span class="pattern-part-badge" id="patternPartBadge">กำลังใช้งาน: PART1</span>
           <span id="patternCountLabel" style="font-size: 12px; color: #86efac;">0 รายการ</span>
         </div>
-        <input type="text" class="pattern-title-input" id="patternTitleInput" placeholder="หัวข้อ Pattern (เช่น แจ้งโอน / ส่งเลขบัญชี / ตอบลูกค้า)...">
-        <textarea class="pattern-text-input" id="patternContentInput" placeholder="ข้อความ Pattern ที่ต้องการเก็บและคัดลอก..."></textarea>
+        <input type="text" class="pattern-title-input" id="patternTitleInput" placeholder="หัวข้อของโน๊ต / Pattern...">
+        <textarea class="pattern-text-input" id="patternContentInput" placeholder="ข้อความที่จะโน๊ต..."></textarea>
         <div style="display:flex; justify-content:flex-end;">
           <button class="btn-top cat-pattern active" onclick="addPatternItem()">+ บันทึก Pattern</button>
         </div>
       </div>
 
       <div class="pattern-toolbar-row">
-        <input type="text" class="pattern-search-input" id="patternSearchInput" oninput="renderPatternList()" placeholder="ค้นหาจากหัวข้อหรือข้อความใน PART ที่เลือก...">
+        <input type="text" class="pattern-search-input" id="patternSearchInput" oninput="renderPatternList()" placeholder="ค้นหาจากข้อความหรือหัวข้อ...">
       </div>
 
       <div class="pattern-grid" id="patternList"></div>
@@ -939,9 +952,7 @@
       </div>
     </div>
     <div class="note-toolbar">
-      <div class="note-search-row">
-        <input type="text" class="note-search-input" id="noteSearchInput" oninput="renderWorkNotes()" placeholder="ค้นหาโน้ตจากข้อความ...">
-      </div>
+      <input type="text" class="note-search-input" id="noteSearchInput" oninput="renderWorkNotes()" placeholder="ค้นหาจากข้อความหรือหัวข้อ...">
       <div class="note-bulk-btns">
         <span id="noteCountLabel">0 รายการ</span>
         <div style="display:flex; gap:4px;">
@@ -949,7 +960,8 @@
           <button class="note-mini-btn" onclick="setAllWorkNotesFolded(false)">กางทั้งหมด</button>
         </div>
       </div>
-      <textarea class="note-content-input" id="noteContentInput" placeholder="พิมพ์ข้อความ โน๊ตหน้างาน ที่ต้องการเก็บและคัดลอก..."></textarea>
+      <input type="text" class="note-title-input" id="noteTitleInput" placeholder="หัวข้อของโน๊ตหน้างาน...">
+      <textarea class="note-content-input" id="noteContentInput" placeholder="ข้อความที่จะโน๊ต..."></textarea>
       <div style="display:flex; justify-content:flex-end;">
         <button class="btn-top primary" onclick="addWorkNote()">+ เพิ่มโน๊ตหน้างาน</button>
       </div>
@@ -968,17 +980,17 @@
     </div>
   </div>
 
-  <!-- ป๊อปอัพแก้ไขหัวข้อและข้อความ Pattern -->
-  <div class="modal-bg" id="editPatternModal">
+  <!-- ป๊อปอัพแก้ไขหัวข้อและข้อความ (ใช้ร่วมกันทั้ง Patternใช้งาน และ โน๊ตหน้างาน) -->
+  <div class="modal-bg" id="editItemModal">
     <div class="modal-box">
-      <div class="modal-title">✏️ แก้ไข Patternใช้งาน</div>
+      <div class="modal-title" id="editItemModalTitle">✏️ แก้ไขรายการ</div>
       <label class="modal-label">หัวข้อ</label>
-      <input type="text" class="modal-input" id="editPatternTitleInput" placeholder="กรอกหัวข้อ...">
+      <input type="text" class="modal-input" id="editItemTitleInput" placeholder="กรอกหัวข้อ...">
       <label class="modal-label">ข้อความ</label>
-      <textarea class="modal-textarea" id="editPatternContentInput" placeholder="กรอกข้อความ..."></textarea>
+      <textarea class="modal-textarea" id="editItemContentInput" placeholder="กรอกข้อความ..."></textarea>
       <div class="modal-btns">
-        <button class="btn-top" onclick="closeEditPatternModal()">ยกเลิก</button>
-        <button class="btn-top primary" onclick="saveEditPatternItem()">บันทึกการแก้ไข</button>
+        <button class="btn-top" onclick="closeEditItemModal()">ยกเลิก</button>
+        <button class="btn-top primary" onclick="saveEditItem()">บันทึกการแก้ไข</button>
       </div>
     </div>
   </div>
@@ -1012,7 +1024,8 @@
 <script>
   const STORAGE_SITES_KEY = 'myMultiSites5_v4';
   const STORAGE_WIDTHS_KEY = 'myMultiWidths5_v4';
-  const STORAGE_WORK_NOTES_KEY = 'myMultiNotes5_work_v1';
+  const STORAGE_WORK_NOTES_KEY = 'myMultiNotes5_work_v2';
+  const LEGACY_WORK_NOTES_KEY = 'myMultiNotes5_work_v1';
   const LEGACY_NOTES_KEY = 'myMultiNotes5_v1';
   const STORAGE_PATTERN_PARTS_KEY = 'myMultiPatternParts5_v1';
 
@@ -1029,13 +1042,33 @@
   let sites = JSON.parse(localStorage.getItem(STORAGE_SITES_KEY)) || JSON.parse(JSON.stringify(defaultSites));
   let widths = JSON.parse(localStorage.getItem(STORAGE_WIDTHS_KEY)) || [...defaultWidths];
 
+  function normalizeItem(raw) {
+    const firstLine = String(raw?.content || '').split(/\r?\n/)[0] || 'ไม่มีหัวข้อ';
+    return {
+      id: raw?.id || (Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+      title: String(raw?.title || firstLine).trim() || 'ไม่มีหัวข้อ',
+      content: String(raw?.content || ''),
+      folded: Boolean(raw?.folded)
+    };
+  }
+
   function loadInitialWorkNotes() {
-    const savedWork = localStorage.getItem(STORAGE_WORK_NOTES_KEY);
-    if (savedWork !== null) {
-      return JSON.parse(savedWork);
+    const savedV2 = localStorage.getItem(STORAGE_WORK_NOTES_KEY);
+    if (savedV2 !== null) {
+      const parsed = JSON.parse(savedV2);
+      return Array.isArray(parsed) ? parsed.map(normalizeItem) : [];
+    }
+    const savedV1 = localStorage.getItem(LEGACY_WORK_NOTES_KEY);
+    if (savedV1 !== null) {
+      const parsed = JSON.parse(savedV1);
+      return Array.isArray(parsed) ? parsed.map(normalizeItem) : [];
     }
     const legacy = localStorage.getItem(LEGACY_NOTES_KEY);
-    return legacy ? JSON.parse(legacy) : [];
+    if (legacy !== null) {
+      const parsed = JSON.parse(legacy);
+      return Array.isArray(parsed) ? parsed.map(normalizeItem) : [];
+    }
+    return [];
   }
 
   function loadInitialPatternParts() {
@@ -1043,9 +1076,9 @@
     if (saved) {
       const parsed = JSON.parse(saved);
       return {
-        PART1: Array.isArray(parsed.PART1) ? parsed.PART1 : [],
-        PART2: Array.isArray(parsed.PART2) ? parsed.PART2 : [],
-        PART3: Array.isArray(parsed.PART3) ? parsed.PART3 : []
+        PART1: Array.isArray(parsed.PART1) ? parsed.PART1.map(normalizeItem) : [],
+        PART2: Array.isArray(parsed.PART2) ? parsed.PART2.map(normalizeItem) : [],
+        PART3: Array.isArray(parsed.PART3) ? parsed.PART3.map(normalizeItem) : []
       };
     }
     return { PART1: [], PART2: [], PART3: [] };
@@ -1054,22 +1087,8 @@
   let workNotes = loadInitialWorkNotes();
   let patternParts = loadInitialPatternParts();
   let currentPatternPart = 'PART1';
-  let editingPatternId = null;
+  let editingTarget = null;
   let pendingDelete = null;
-
-  function formatNowThai() {
-    const now = new Date();
-    const datePart = now.toLocaleDateString('th-TH', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric'
-    });
-    const timePart = now.toLocaleTimeString('th-TH', {
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-    return `${datePart} ${timePart}`;
-  }
 
   function escapeHtml(str) {
     return String(str || '')
@@ -1126,6 +1145,49 @@
       syncTopActiveStates();
     }
     checkerDrawer.classList.toggle('open');
+  }
+
+  /* ================== แก้ไขหัวข้อและข้อความ (ใช้ร่วมกันทั้ง Patternใช้งาน และ โน๊ตหน้างาน) ================== */
+  function openEditItemModal(targetInfo, item) {
+    editingTarget = targetInfo;
+    const label = targetInfo.kind === 'pattern'
+      ? `✏️ แก้ไข Patternใช้งาน (${targetInfo.part})`
+      : '✏️ แก้ไขโน๊ตหน้างาน';
+    document.getElementById('editItemModalTitle').textContent = label;
+    document.getElementById('editItemTitleInput').value = item.title || '';
+    document.getElementById('editItemContentInput').value = item.content || '';
+    document.getElementById('editItemModal').style.display = 'flex';
+  }
+
+  function closeEditItemModal() {
+    editingTarget = null;
+    document.getElementById('editItemModal').style.display = 'none';
+  }
+
+  function saveEditItem() {
+    if (!editingTarget) return;
+    const newTitle = document.getElementById('editItemTitleInput').value.trim() || 'ไม่มีหัวข้อ';
+    const newContent = document.getElementById('editItemContentInput').value.trim();
+
+    if (editingTarget.kind === 'pattern') {
+      const list = patternParts[editingTarget.part] || [];
+      const target = list.find(item => item.id === editingTarget.id);
+      if (target) {
+        target.title = newTitle;
+        target.content = newContent;
+        savePatternParts();
+        renderPatternList();
+      }
+    } else if (editingTarget.kind === 'work') {
+      const target = workNotes.find(item => item.id === editingTarget.id);
+      if (target) {
+        target.title = newTitle;
+        target.content = newContent;
+        saveWorkNotes();
+        renderWorkNotes();
+      }
+    }
+    closeEditItemModal();
   }
 
   /* ================== Patternใช้งาน (เต็มพื้นที่ด้านล่างแถบด้านบน + PART1-3) ================== */
@@ -1191,36 +1253,11 @@
     renderPatternList();
   }
 
-  function openEditPatternModal(id) {
+  function editPatternItem(id) {
     const list = patternParts[currentPatternPart] || [];
     const target = list.find(item => item.id === id);
     if (!target) return;
-
-    editingPatternId = id;
-    document.getElementById('editPatternTitleInput').value = target.title || '';
-    document.getElementById('editPatternContentInput').value = target.content || '';
-    document.getElementById('editPatternModal').style.display = 'flex';
-  }
-
-  function closeEditPatternModal() {
-    editingPatternId = null;
-    document.getElementById('editPatternModal').style.display = 'none';
-  }
-
-  function saveEditPatternItem() {
-    if (!editingPatternId) return;
-    const list = patternParts[currentPatternPart] || [];
-    const target = list.find(item => item.id === editingPatternId);
-    if (!target) return;
-
-    const newTitle = document.getElementById('editPatternTitleInput').value.trim();
-    const newContent = document.getElementById('editPatternContentInput').value.trim();
-    target.title = newTitle || 'ไม่มีหัวข้อ';
-    target.content = newContent;
-
-    savePatternParts();
-    closeEditPatternModal();
-    renderPatternList();
+    openEditItemModal({ kind: 'pattern', part: currentPatternPart, id }, target);
   }
 
   function requestDeletePatternItem(id) {
@@ -1261,7 +1298,7 @@
     }
 
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="note-empty" style="grid-column: 1 / -1;">${list.length === 0 ? `ยังไม่มี Pattern ใน ${currentPatternPart} กรอกหัวข้อและข้อความด้านบนแล้วกด "+ บันทึก Pattern"` : `ไม่พบรายการใน ${currentPatternPart} ที่ตรงกับคำค้นหา`}</div>`;
+      listEl.innerHTML = `<div class="note-empty" style="grid-column: 1 / -1;">${list.length === 0 ? `ยังไม่มีรายการใน ${currentPatternPart} กรอกหัวข้อและข้อความด้านบนแล้วกด "+ บันทึก Pattern"` : `ไม่พบรายการใน ${currentPatternPart} ที่ตรงกับคำค้นหา`}</div>`;
       return;
     }
 
@@ -1271,7 +1308,7 @@
           <div class="pattern-card-title">${escapeHtml(item.title)}</div>
           <div class="pattern-card-btns">
             <button class="note-mini-btn" onclick="copyPatternItem('${item.id}', this)">คัดลอก</button>
-            <button class="note-mini-btn" onclick="openEditPatternModal('${item.id}')">แก้ไข</button>
+            <button class="note-mini-btn" onclick="editPatternItem('${item.id}')">แก้ไข</button>
             <button class="note-mini-btn del" onclick="requestDeletePatternItem('${item.id}')">ลบ</button>
           </div>
         </div>
@@ -1325,21 +1362,34 @@
   }
 
   function addWorkNote() {
+    const titleEl = document.getElementById('noteTitleInput');
     const contentEl = document.getElementById('noteContentInput');
+    const title = titleEl.value.trim();
     const content = contentEl.value.trim();
-    if (!content) {
-      contentEl.focus();
+
+    if (!title && !content) {
+      titleEl.focus();
       return;
     }
+
     workNotes.unshift({
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      title: title || 'ไม่มีหัวข้อ',
       content,
-      createdAt: formatNowThai(),
       folded: true
     });
     saveWorkNotes();
+
+    titleEl.value = '';
     contentEl.value = '';
     renderWorkNotes();
+  }
+
+  function editWorkNote(id, event) {
+    if (event) event.stopPropagation();
+    const target = workNotes.find(n => n.id === id);
+    if (!target) return;
+    openEditItemModal({ kind: 'work', id }, target);
   }
 
   function toggleFoldWorkNote(id, event) {
@@ -1363,7 +1413,7 @@
     if (!target) return;
     pendingDelete = { kind: 'work', id };
     const firstLine = String(target.content || '').split(/\r?\n/)[0] || '(ไม่มีข้อความ)';
-    document.getElementById('deleteConfirmPreview').textContent = firstLine;
+    document.getElementById('deleteConfirmPreview').textContent = `${target.title || 'ไม่มีหัวข้อ'} — ${firstLine}`;
     document.getElementById('deleteConfirmModal').style.display = 'flex';
   }
 
@@ -1380,7 +1430,10 @@
     if (!listEl) return;
 
     const filtered = query
-      ? workNotes.filter(n => String(n.content || '').toLowerCase().includes(query))
+      ? workNotes.filter(n =>
+          String(n.title || '').toLowerCase().includes(query) ||
+          String(n.content || '').toLowerCase().includes(query)
+        )
       : workNotes;
 
     if (countEl) {
@@ -1390,7 +1443,7 @@
     }
 
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="note-empty">${workNotes.length === 0 ? 'ยังไม่มีโน๊ตหน้างาน พิมพ์ด้านบนแล้วกด "+ เพิ่มโน๊ตหน้างาน" ได้เลย' : 'ไม่พบโน้ตที่ตรงกับคำค้นหา'}</div>`;
+      listEl.innerHTML = `<div class="note-empty">${workNotes.length === 0 ? 'ยังไม่มีโน๊ตหน้างาน กรอกหัวข้อและข้อความด้านบนแล้วกด "+ เพิ่มโน๊ตหน้างาน"' : 'ไม่พบโน้ตที่ตรงกับคำค้นหา'}</div>`;
       return;
     }
 
@@ -1400,11 +1453,12 @@
         <div class="note-item ${n.folded ? 'folded' : ''}">
           <div class="note-item-head" onclick="toggleFoldWorkNote('${n.id}', event)">
             <div class="note-item-meta">
-              <div class="note-item-time">บันทึกเมื่อ ${escapeHtml(n.createdAt || '-')}</div>
+              <div class="note-item-title" title="${escapeHtml(n.title)}">${escapeHtml(n.title)}</div>
               <div class="note-item-preview" title="${escapeHtml(firstLine)}">${escapeHtml(firstLine)}</div>
             </div>
             <div class="note-item-btns">
               <button class="note-mini-btn" onclick="copyWorkNote('${n.id}', this, event)">คัดลอก</button>
+              <button class="note-mini-btn" onclick="editWorkNote('${n.id}', event)">แก้ไข</button>
               <button class="note-mini-btn" onclick="toggleFoldWorkNote('${n.id}', event)">${n.folded ? 'กาง' : 'พับ'}</button>
               <button class="note-mini-btn del" onclick="requestDeleteWorkNote('${n.id}', event)">ลบ</button>
             </div>
