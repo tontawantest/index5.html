@@ -23,6 +23,16 @@
     user-select: none;
   }
 
+  /* ไฮไลท์สีเหลืองครอบคำที่ค้นหา */
+  mark.search-hl {
+    background-color: #facc15;
+    color: #090d16;
+    font-weight: 600;
+    padding: 0 3px;
+    border-radius: 3px;
+    box-shadow: 0 0 6px rgba(250, 204, 21, 0.45);
+  }
+
   /* แถบควบคุมด้านบนสุด */
   .top-bar {
     height: 46px;
@@ -686,7 +696,7 @@
     line-height: 1.6;
     white-space: pre-wrap;
     word-break: break-word;
-    max-height: 260px;
+    max-height: 520px;
     overflow-y: auto;
     border-top: 1px solid rgba(56, 189, 248, 0.15);
     background: #080e1a;
@@ -930,11 +940,14 @@
     white-space: pre-wrap;
     word-break: break-word;
     user-select: text;
-    max-height: 260px;
+    max-height: 520px;
     overflow-y: auto;
   }
   .pattern-card.folded .pattern-card-content {
-    max-height: calc(1.6em * 4 + 20px);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    max-height: none;
     overflow: hidden;
   }
 </style>
@@ -1159,9 +1172,27 @@
       .replace(/"/g, '&quot;');
   }
 
-  function getFirstFourLines(text) {
-    const lines = String(text || '').split(/\r?\n/);
-    return lines.slice(0, 4).join('\n');
+  function highlightMatch(text, rawQuery) {
+    const source = String(text || '');
+    const q = String(rawQuery || '').trim();
+    if (!q) return escapeHtml(source);
+
+    const lowerSource = source.toLowerCase();
+    const lowerQ = q.toLowerCase();
+    let result = '';
+    let pos = 0;
+
+    while (true) {
+      const idx = lowerSource.indexOf(lowerQ, pos);
+      if (idx === -1) {
+        result += escapeHtml(source.slice(pos));
+        break;
+      }
+      result += escapeHtml(source.slice(pos, idx));
+      result += `<mark class="search-hl">${escapeHtml(source.slice(idx, idx + q.length))}</mark>`;
+      pos = idx + q.length;
+    }
+    return result;
   }
 
   function copyTextToClipboard(text, btnEl, event) {
@@ -1256,7 +1287,7 @@
     closeEditItemModal();
   }
 
-  /* ================== Patternใช้งาน (เต็มพื้นที่ด้านล่างแถบด้านบน + PART1-3 + พับ/กาง 4 บรรทัด) ================== */
+  /* ================== Patternใช้งาน (เต็มพื้นที่ด้านล่างแถบด้านบน + PART1-3 + พับ 4 บรรทัดเป๊ะ + ไฮไลท์) ================== */
   function togglePatternFullscreen() {
     const patternScreen = document.getElementById('patternFullscreen');
     if (patternScreen.classList.contains('open')) {
@@ -1366,7 +1397,8 @@
   function renderPatternList() {
     const listEl = document.getElementById('patternList');
     const countEl = document.getElementById('patternCountLabel');
-    const query = (document.getElementById('patternSearchInput')?.value || '').trim().toLowerCase();
+    const rawQuery = (document.getElementById('patternSearchInput')?.value || '').trim();
+    const query = rawQuery.toLowerCase();
     const list = patternParts[currentPatternPart] || [];
     if (!listEl) return;
 
@@ -1389,11 +1421,10 @@
     }
 
     listEl.innerHTML = filtered.map(item => {
-      const displayText = item.folded ? getFirstFourLines(item.content) : (item.content || '');
       return `
         <div class="pattern-card ${item.folded ? 'folded' : ''}">
           <div class="pattern-card-top" onclick="toggleFoldPatternItem('${item.id}', event)">
-            <div class="pattern-card-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</div>
+            <div class="pattern-card-title" title="${escapeHtml(item.title)}">${highlightMatch(item.title, rawQuery)}</div>
             <div class="pattern-card-btns">
               <button class="note-mini-btn copy-btn" onclick="copyPatternItem('${item.id}', this, event)">คัดลอก</button>
               <button class="note-mini-btn" onclick="toggleFoldPatternItem('${item.id}', event)">${item.folded ? 'กาง' : 'พับ'}</button>
@@ -1401,13 +1432,13 @@
               <button class="note-mini-btn del" onclick="requestDeletePatternItem('${item.id}', event)">ลบ</button>
             </div>
           </div>
-          <div class="pattern-card-content">${escapeHtml(displayText)}</div>
+          <div class="pattern-card-content">${highlightMatch(item.content || '', rawQuery)}</div>
         </div>
       `;
     }).join('');
   }
 
-  /* ================== โน๊ตหน้างาน (ลิ้นชักด้านขวา) ================== */
+  /* ================== โน๊ตหน้างาน (ลิ้นชักด้านขวา + ไฮไลท์) ================== */
   function toggleWorkDrawer() {
     const noteDrawer = document.getElementById('noteDrawer');
     if (noteDrawer.classList.contains('open')) {
@@ -1516,7 +1547,8 @@
   function renderWorkNotes() {
     const listEl = document.getElementById('noteList');
     const countEl = document.getElementById('noteCountLabel');
-    const query = (document.getElementById('noteSearchInput')?.value || '').trim().toLowerCase();
+    const rawQuery = (document.getElementById('noteSearchInput')?.value || '').trim();
+    const query = rawQuery.toLowerCase();
     if (!listEl) return;
 
     const filtered = query
@@ -1543,8 +1575,8 @@
         <div class="note-item ${n.folded ? 'folded' : ''}">
           <div class="note-item-head" onclick="toggleFoldWorkNote('${n.id}', event)">
             <div class="note-item-meta">
-              <div class="note-item-title" title="${escapeHtml(n.title)}">${escapeHtml(n.title)}</div>
-              <div class="note-item-preview" title="${escapeHtml(firstLine)}">${escapeHtml(firstLine)}</div>
+              <div class="note-item-title" title="${escapeHtml(n.title)}">${highlightMatch(n.title, rawQuery)}</div>
+              <div class="note-item-preview" title="${escapeHtml(firstLine)}">${highlightMatch(firstLine, rawQuery)}</div>
             </div>
             <div class="note-item-btns">
               <button class="note-mini-btn copy-btn" onclick="copyWorkNote('${n.id}', this, event)">คัดลอก</button>
@@ -1553,7 +1585,7 @@
               <button class="note-mini-btn del" onclick="requestDeleteWorkNote('${n.id}', event)">ลบ</button>
             </div>
           </div>
-          <div class="note-item-body">${escapeHtml(n.content)}</div>
+          <div class="note-item-body">${highlightMatch(n.content, rawQuery)}</div>
         </div>
       `;
     }).join('');
