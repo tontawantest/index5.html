@@ -94,6 +94,16 @@
     background: #22d3ee;
     box-shadow: 0 0 18px rgba(0, 240, 255, 0.6);
   }
+  .btn-top.danger {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #f87171;
+    font-weight: 600;
+  }
+  .btn-top.danger:hover {
+    background: #ef4444;
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
+  }
 
   /* พื้นที่แบ่ง 5 ช่องแบบ Flexbox ปรับขนาดได้ */
   .split-container {
@@ -264,7 +274,7 @@
     flex-shrink: 0;
   }
 
-  /* หน้าต่างป๊อปอัพตั้งค่า */
+  /* หน้าต่างป๊อปอัพตั้งค่าและยืนยันลบ */
   .modal-bg {
     display: none;
     position: fixed;
@@ -283,11 +293,37 @@
     max-width: 520px;
     padding: 20px;
   }
+  .confirm-box {
+    max-width: 400px;
+    border-color: rgba(248, 113, 113, 0.75);
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.22);
+  }
+  .confirm-desc {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .confirm-preview {
+    background: #060b14;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .modal-title {
     font-size: 15px;
     font-weight: 600;
     color: #00f0ff;
     margin-bottom: 14px;
+  }
+  .confirm-title {
+    color: #fca5a5;
+    margin-bottom: 8px;
   }
   .edit-row {
     display: flex;
@@ -382,7 +418,7 @@
     position: fixed;
     top: 46px;
     right: 0;
-    width: 560px;
+    width: 700px;
     max-width: 100vw;
     height: calc(100vh - 46px);
     background: #0b1322;
@@ -411,7 +447,7 @@
     gap: 6px;
   }
   .note-toolbar {
-    padding: 10px 12px;
+    padding: 10px 14px;
     background: #0f1c2e;
     border-bottom: 1px solid rgba(0, 240, 255, 0.2);
     display: flex;
@@ -446,24 +482,10 @@
     font-size: 11px;
     color: #7dd3fc;
   }
-  .note-title-input {
-    width: 100%;
-    background: #060b14;
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #f8fafc;
-    border-radius: 6px;
-    padding: 7px 10px;
-    font-size: 12.5px;
-    outline: none;
-    user-select: text;
-  }
-  .note-title-input:focus {
-    border-color: #00f0ff;
-  }
   .note-content-input {
     width: 100%;
-    min-height: 66px;
-    max-height: 150px;
+    min-height: 76px;
+    max-height: 180px;
     background: #060b14;
     border: 1px solid rgba(56, 189, 248, 0.35);
     color: #f8fafc;
@@ -481,34 +503,45 @@
   .note-list {
     flex: 1;
     overflow-y: auto;
-    padding: 10px 12px;
+    padding: 10px 14px 16px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
   }
   .note-item {
     background: #0f1c2e;
     border: 1px solid rgba(56, 189, 248, 0.3);
     border-radius: 8px;
     overflow: hidden;
+    flex-shrink: 0;
   }
   .note-item-head {
     background: rgba(0, 240, 255, 0.06);
-    padding: 6px 10px;
+    padding: 7px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 8px;
     cursor: pointer;
   }
-  .note-item-title {
+  .note-item-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    flex: 1;
+  }
+  .note-item-time {
+    font-size: 11px;
+    font-weight: 500;
+    color: #7dd3fc;
+  }
+  .note-item-preview {
     font-size: 12px;
-    font-weight: 600;
-    color: #e0f2fe;
+    color: #e2e8f0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    flex: 1;
   }
   .note-item-btns {
     display: flex;
@@ -521,7 +554,7 @@
     color: #bae6fd;
     border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 5px;
-    padding: 3px 7px;
+    padding: 3px 8px;
     font-size: 11px;
     cursor: pointer;
     transition: all 0.15s;
@@ -543,12 +576,14 @@
     border-color: #f87171;
   }
   .note-item-body {
-    padding: 8px 10px;
-    font-size: 12px;
-    color: #cbd5e1;
-    line-height: 1.55;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: #e2e8f0;
+    line-height: 1.6;
     white-space: pre-wrap;
     word-break: break-word;
+    max-height: 260px;
+    overflow-y: auto;
     border-top: 1px solid rgba(56, 189, 248, 0.15);
     background: #080e1a;
     user-select: text;
@@ -595,7 +630,7 @@
     </div>
     <div class="note-toolbar">
       <div class="note-search-row">
-        <input type="text" class="note-search-input" id="noteSearchInput" oninput="renderNotes()" placeholder="ค้นหาโน้ตจากหัวข้อหรือข้อความ...">
+        <input type="text" class="note-search-input" id="noteSearchInput" oninput="renderNotes()" placeholder="ค้นหาโน้ตจากข้อความ...">
       </div>
       <div class="note-bulk-btns">
         <span id="noteCountLabel">0 รายการ</span>
@@ -604,7 +639,6 @@
           <button class="note-mini-btn" onclick="setAllNotesFolded(false)">กางทั้งหมด</button>
         </div>
       </div>
-      <input type="text" class="note-title-input" id="noteTitleInput" placeholder="หัวข้อโน้ต (ไม่ใส่ก็ได้)">
       <textarea class="note-content-input" id="noteContentInput" placeholder="พิมพ์ข้อความโน้ตที่ต้องการเก็บและคัดลอก..."></textarea>
       <div style="display:flex; justify-content:flex-end;">
         <button class="btn-top primary" onclick="addNote()">+ เพิ่มโน้ต</button>
@@ -621,6 +655,19 @@
     </div>
     <div class="drawer-body">
       <iframe id="checkerFrame" src="https://tontawantest.github.io/check-bank-90days/"></iframe>
+    </div>
+  </div>
+
+  <!-- ป๊อปอัพยืนยันการลบโน้ต -->
+  <div class="modal-bg" id="deleteConfirmModal" style="z-index: 1005;">
+    <div class="modal-box confirm-box">
+      <div class="modal-title confirm-title">⚠️ ยืนยันการลบโน้ต</div>
+      <div class="confirm-desc">ต้องการลบโน้ตนี้จริงหรือเปล่า? เมื่อลบแล้วจะกู้คืนไม่ได้นะ</div>
+      <div class="confirm-preview" id="deleteConfirmPreview"></div>
+      <div class="modal-btns">
+        <button class="btn-top" onclick="closeDeleteConfirm()">ยกเลิก</button>
+        <button class="btn-top danger" onclick="confirmDeleteNote()">ยืนยันลบ</button>
+      </div>
     </div>
   </div>
 
@@ -655,6 +702,21 @@
   let sites = JSON.parse(localStorage.getItem(STORAGE_SITES_KEY)) || JSON.parse(JSON.stringify(defaultSites));
   let widths = JSON.parse(localStorage.getItem(STORAGE_WIDTHS_KEY)) || [...defaultWidths];
   let notes = JSON.parse(localStorage.getItem(STORAGE_NOTES_KEY)) || [];
+  let pendingDeleteNoteId = null;
+
+  function formatNowThai() {
+    const now = new Date();
+    const datePart = now.toLocaleDateString('th-TH', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric'
+    });
+    const timePart = now.toLocaleTimeString('th-TH', {
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+    return `${datePart} ${timePart}`;
+  }
 
   function toggleChecker() {
     const drawer = document.getElementById('checkerDrawer');
@@ -695,7 +757,7 @@
   }
 
   function escapeNoteHtml(str) {
-    return String(str)
+    return String(str || '')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -703,22 +765,19 @@
   }
 
   function addNote() {
-    const titleEl = document.getElementById('noteTitleInput');
     const contentEl = document.getElementById('noteContentInput');
     const content = contentEl.value.trim();
     if (!content) {
       contentEl.focus();
       return;
     }
-    const title = titleEl.value.trim() || content.split(/\r?\n/)[0].slice(0, 32);
     notes.unshift({
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-      title,
       content,
+      createdAt: formatNowThai(),
       folded: true
     });
     saveNotes();
-    titleEl.value = '';
     contentEl.value = '';
     renderNotes();
   }
@@ -740,8 +799,29 @@
 
   function deleteNote(id, event) {
     if (event) event.stopPropagation();
-    notes = notes.filter(n => n.id !== id);
+    const target = notes.find(n => n.id === id);
+    if (!target) return;
+    pendingDeleteNoteId = id;
+    const previewEl = document.getElementById('deleteConfirmPreview');
+    const firstLine = String(target.content || '').split(/\r?\n/)[0] || '';
+    if (previewEl) {
+      previewEl.textContent = firstLine || '(ไม่มีข้อความ)';
+    }
+    const modal = document.getElementById('deleteConfirmModal');
+    if (modal) modal.style.display = 'flex';
+  }
+
+  function closeDeleteConfirm() {
+    pendingDeleteNoteId = null;
+    const modal = document.getElementById('deleteConfirmModal');
+    if (modal) modal.style.display = 'none';
+  }
+
+  function confirmDeleteNote() {
+    if (!pendingDeleteNoteId) return;
+    notes = notes.filter(n => n.id !== pendingDeleteNoteId);
     saveNotes();
+    closeDeleteConfirm();
     renderNotes();
   }
 
@@ -785,10 +865,7 @@
     if (!listEl) return;
 
     const filtered = query
-      ? notes.filter(n =>
-          n.title.toLowerCase().includes(query) ||
-          n.content.toLowerCase().includes(query)
-        )
+      ? notes.filter(n => String(n.content || '').toLowerCase().includes(query))
       : notes;
 
     if (countEl) {
@@ -802,19 +879,27 @@
       return;
     }
 
-    listEl.innerHTML = filtered.map(n => `
-      <div class="note-item ${n.folded ? 'folded' : ''}">
-        <div class="note-item-head" onclick="toggleFoldNote('${n.id}', event)">
-          <div class="note-item-title" title="${escapeNoteHtml(n.title)}">${escapeNoteHtml(n.title)}</div>
-          <div class="note-item-btns">
-            <button class="note-mini-btn" onclick="copyNoteContent('${n.id}', this, event)">คัดลอก</button>
-            <button class="note-mini-btn" onclick="toggleFoldNote('${n.id}', event)">${n.folded ? 'กาง' : 'พับ'}</button>
-            <button class="note-mini-btn del" onclick="deleteNote('${n.id}', event)">ลบ</button>
+    listEl.innerHTML = filtered.map(n => {
+      const firstLine = String(n.content || '').split(/\r?\n/)[0] || '';
+      const timeText = `บันทึกเมื่อ ${n.createdAt || '-'}`;
+
+      return `
+        <div class="note-item ${n.folded ? 'folded' : ''}">
+          <div class="note-item-head" onclick="toggleFoldNote('${n.id}', event)">
+            <div class="note-item-meta">
+              <div class="note-item-time">${escapeNoteHtml(timeText)}</div>
+              <div class="note-item-preview" title="${escapeNoteHtml(firstLine)}">${escapeNoteHtml(firstLine)}</div>
+            </div>
+            <div class="note-item-btns">
+              <button class="note-mini-btn" onclick="copyNoteContent('${n.id}', this, event)">คัดลอก</button>
+              <button class="note-mini-btn" onclick="toggleFoldNote('${n.id}', event)">${n.folded ? 'กาง' : 'พับ'}</button>
+              <button class="note-mini-btn del" onclick="deleteNote('${n.id}', event)">ลบ</button>
+            </div>
           </div>
+          <div class="note-item-body">${escapeNoteHtml(n.content)}</div>
         </div>
-        <div class="note-item-body">${escapeNoteHtml(n.content)}</div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   function formatCleanDomain(url) {
