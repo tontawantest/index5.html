@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><g transform=%22translate(50,50)%22><ellipse cx=%220%22 cy=%22-30%22 rx=%229%22 ry=%2218%22 fill=%22%23FACC15%22/><ellipse cx=%220%22 cy=%2230%22 rx=%229%22 ry=%2218%22 fill=%22%23FACC15%22/><ellipse cx=%22-30%22 cy=%220%22 rx=%2218%22 ry=%229%22 fill=%22%23FACC15%22/><ellipse cx=%2230%22 cy=%220%22 rx=%2218%22 ry=%229%22 fill=%22%23FACC15%22/><ellipse cx=%22-21%22 cy=%22-21%22 rx=%229%22 ry=%2218%22 transform=%22rotate(-45 -21 -21)%22 fill=%22%23F59E0B%22/><ellipse cx=%2221%22 cy=%22-21%22 rx=%229%22 ry=%2218%22 transform=%22rotate(45 21 -21)%22 fill=%22%23F59E0B%22/><ellipse cx=%22-21%22 cy=%2221%22 rx=%229%22 ry=%2218%22 transform=%22rotate(45 -21 21)%22 fill=%22%23F59E0B%22/><ellipse cx=%2221%22 cy=%2221%22 rx=%229%22 ry=%2218%22 transform=%22rotate(-45 21 21)%22 fill=%22%23F59E0B%22/><circle cx=%220%22 cy=%220%22 r=%2216%22 fill=%22%2378350F%22 stroke=%22%23451A03%22 stroke-width=%223%22/><circle cx=%22-4%22 cy=%22-4%22 r=%223%22 fill=%22%2392400E%22/><circle cx=%225%22 cy=%22-2%22 r=%222.5%22 fill=%22%2392400E%22/><circle cx=%22-2%22 cy=%225%22 r=%222.5%22 fill=%22%2392400E%22/><circle cx=%224%22 cy=%224%22 r=%222%22 fill=%22%2392400E%22/></g></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-- {
+  * {
     box-sizing: border-box;
     font-family: 'Prompt', sans-serif;
   }
@@ -202,9 +202,10 @@
     color: #67e8f9;
     border: 1px solid rgba(0, 240, 255, 0.45);
     border-radius: 5px;
-    padding: 4px 8px;
-    font-size: 11.5px;
+    padding: 4px 9px;
+    font-size: 11px;
     font-weight: 600;
+    letter-spacing: 0.3px;
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
@@ -214,25 +215,6 @@
     background: #00f0ff;
     color: #04101c;
     box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
-  }
-  .btn-card-reset {
-    background: rgba(56, 189, 248, 0.1);
-    color: #bae6fd;
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    border-radius: 5px;
-    padding: 4px 7px;
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.2px;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: all 0.2s;
-  }
-  .btn-card-reset:hover {
-    background: rgba(0, 240, 255, 0.22);
-    border-color: #00f0ff;
-    color: #ffffff;
   }
 
   /* พื้นที่แสดงหน้าเว็บ (Iframe) */
@@ -466,8 +448,7 @@
         <div class="card-header">
           <div class="badge-num">${index + 1}</div>
           <div class="site-name" title="${site.name}">${site.name}</div>
-          <button class="btn-card-reset" onclick="resetOne(${index})" title="รีเซ็ตช่องนี้">RESET</button>
-          <button class="btn-card" onclick="refreshOne(${index})" title="รีเฟรชหน้านี้">🔄</button>
+          <button class="btn-card" onclick="resetAndRefreshOne(${index})" title="รีเซ็ตและรีเฟรชช่องนี้">RESET</button>
         </div>
         <div class="iframe-container">
           <div class="iframe-shield"></div>
@@ -558,12 +539,13 @@
     });
   }
 
-  function resetOne(index) {
+  function resetAndRefreshOne(index) {
     sites[index] = { ...defaultSites[index] };
     localStorage.setItem(STORAGE_SITES_KEY, JSON.stringify(sites));
     widths[index] = defaultWidths[index];
     localStorage.setItem(STORAGE_WIDTHS_KEY, JSON.stringify(widths));
     renderSplitView();
+    refreshOne(index);
   }
 
   function refreshOne(index) {
