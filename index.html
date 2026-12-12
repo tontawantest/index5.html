@@ -202,19 +202,33 @@
     color: #67e8f9;
     border: 1px solid rgba(0, 240, 255, 0.45);
     border-radius: 5px;
-    padding: 4px 9px;
+    padding: 4px 8px;
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     transition: all 0.2s;
   }
   .btn-card:hover {
     background: #00f0ff;
     color: #04101c;
     box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  }
+  .reset-spin-icon {
+    width: 13px;
+    height: 13px;
+    color: #22c55e;
+    flex-shrink: 0;
+    transition: transform 0.25s;
+  }
+  .btn-card:hover .reset-spin-icon {
+    color: #04101c;
+    transform: rotate(-45deg);
   }
 
   /* พื้นที่แสดงหน้าเว็บ (Iframe) */
@@ -448,7 +462,13 @@
         <div class="card-header">
           <div class="badge-num">${index + 1}</div>
           <div class="site-name" title="${site.name}">${site.name}</div>
-          <button class="btn-card" onclick="resetAndRefreshOne(${index})" title="รีเซ็ตและรีเฟรชช่องนี้">RESET</button>
+          <button class="btn-card" onclick="resetAndRefreshOne(${index})" title="รีเซ็ตและรีเฟรชช่องนี้">
+            <svg class="reset-spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <polyline points="21 3 21 9 15 9"/>
+            </svg>
+            <span>RESET</span>
+          </button>
         </div>
         <div class="iframe-container">
           <div class="iframe-shield"></div>
