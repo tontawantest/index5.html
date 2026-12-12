@@ -56,11 +56,9 @@
     align-items: center;
     gap: 8px;
   }
-  .top-divider {
-    width: 1px;
-    height: 20px;
-    background: rgba(56, 189, 248, 0.28);
-    margin: 0 14px;
+  .top-spacer {
+    width: 22px;
+    flex-shrink: 0;
   }
   .btn-top {
     background: #0f1c2e;
@@ -88,6 +86,36 @@
   .btn-top.tool:hover {
     background: #0369a1;
     box-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
+  }
+  .btn-top.cat-pattern {
+    background: #dcfce7;
+    color: #14532d;
+    border: 1px solid #86efac;
+    font-weight: 600;
+    opacity: 0.78;
+  }
+  .btn-top.cat-pattern:hover,
+  .btn-top.cat-pattern.active {
+    background: #bbf7d0;
+    color: #052e16;
+    border-color: #4ade80;
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.35);
+  }
+  .btn-top.cat-work {
+    background: #ffedd5;
+    color: #7c2d12;
+    border: 1px solid #fdba74;
+    font-weight: 600;
+    opacity: 0.78;
+  }
+  .btn-top.cat-work:hover,
+  .btn-top.cat-work.active {
+    background: #fed7aa;
+    color: #431407;
+    border-color: #fb923c;
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(251, 146, 60, 0.35);
   }
   .btn-top.primary {
     background: #00f0ff;
@@ -443,7 +471,6 @@
     border-bottom: 2px solid #00f0ff;
     border-radius: 0 0 0 12px;
   }
-  .note-drawer.collapsed .note-cat-bar,
   .note-drawer.collapsed .note-toolbar,
   .note-drawer.collapsed .note-list {
     display: none;
@@ -453,57 +480,6 @@
     align-items: center;
     gap: 6px;
   }
-
-  /* แถบเลือกประเภทโน้ต: Patternใช้งาน (เขียวอ่อน) / โน๊ตหน้างาน (ส้มอ่อน) */
-  .note-cat-bar {
-    padding: 8px 14px;
-    background: #0b1322;
-    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-  .note-cat-btn {
-    border-radius: 6px;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.18s;
-    opacity: 0.72;
-  }
-  .note-cat-btn:hover {
-    opacity: 1;
-    transform: translateY(-1px);
-  }
-  .note-cat-btn.active {
-    opacity: 1;
-    transform: translateY(-1px);
-  }
-  .note-cat-btn.pattern {
-    background: #dcfce7;
-    color: #14532d;
-    border: 1px solid #86efac;
-  }
-  .note-cat-btn.pattern.active {
-    background: #bbf7d0;
-    color: #052e16;
-    border-color: #4ade80;
-    box-shadow: 0 0 10px rgba(74, 222, 128, 0.35);
-  }
-  .note-cat-btn.work {
-    background: #ffedd5;
-    color: #7c2d12;
-    border: 1px solid #fdba74;
-  }
-  .note-cat-btn.work.active {
-    background: #fed7aa;
-    color: #431407;
-    border-color: #fb923c;
-    box-shadow: 0 0 10px rgba(251, 146, 60, 0.35);
-  }
-
   .note-toolbar {
     padding: 10px 14px;
     background: #0f1c2e;
@@ -667,7 +643,9 @@
     </div>
     <div class="top-actions">
       <button class="btn-top tool" onclick="toggleNoteDrawer()">📝 โน้ต</button>
-      <div class="top-divider"></div>
+      <button class="btn-top cat-pattern active" id="topBtnPattern" onclick="openNoteCategory('pattern')">Patternใช้งาน</button>
+      <button class="btn-top cat-work" id="topBtnWork" onclick="openNoteCategory('work')">โน๊ตหน้างาน</button>
+      <div class="top-spacer"></div>
       <button class="btn-top tool" onclick="toggleChecker()">⏱️ เช็ก 90 วัน</button>
       <button class="btn-top" onclick="resetWidths()" title="แบ่งความกว้าง 5 ช่องเท่ากัน">↔️ รีเซ็ตขนาดช่อง</button>
       <button class="btn-top" onclick="openSettings()">⚙️ ตั้งค่าลิงก์เว็บ</button>
@@ -681,15 +659,11 @@
   <!-- ลิ้นชักโน้ตพับเก็บได้ -->
   <div class="note-drawer" id="noteDrawer">
     <div class="drawer-header">
-      <span>📝 โน้ต</span>
+      <span id="noteDrawerTitle">📝 โน้ต • Patternใช้งาน</span>
       <div class="note-header-actions">
         <button class="drawer-close" id="collapseNoteBtn" onclick="toggleCollapseNoteDrawer()">พับเก็บ</button>
         <button class="drawer-close" onclick="toggleNoteDrawer()">✕ ปิด</button>
       </div>
-    </div>
-    <div class="note-cat-bar">
-      <button class="note-cat-btn pattern active" id="catBtnPattern" onclick="switchNoteCategory('pattern')">Patternใช้งาน</button>
-      <button class="note-cat-btn work" id="catBtnWork" onclick="switchNoteCategory('work')">โน๊ตหน้างาน</button>
     </div>
     <div class="note-toolbar">
       <div class="note-search-row">
@@ -702,9 +676,9 @@
           <button class="note-mini-btn" onclick="setAllNotesFolded(false)">กางทั้งหมด</button>
         </div>
       </div>
-      <textarea class="note-content-input" id="noteContentInput" placeholder="พิมพ์ข้อความโน้ตที่ต้องการเก็บและคัดลอก..."></textarea>
+      <textarea class="note-content-input" id="noteContentInput" placeholder="พิมพ์ข้อความ Patternใช้งาน ที่ต้องการเก็บและคัดลอก..."></textarea>
       <div style="display:flex; justify-content:flex-end;">
-        <button class="btn-top primary" id="addNoteBtn" onclick="addNote()">+ เพิ่มโน้ต</button>
+        <button class="btn-top primary" id="addNoteBtn" onclick="addNote()">+ เพิ่ม Patternใช้งาน</button>
       </div>
     </div>
     <div class="note-list" id="noteList"></div>
@@ -844,25 +818,45 @@
     }
   }
 
-  function switchNoteCategory(cat) {
+  function applyNoteCategoryUI(cat) {
     currentNoteCategory = cat === 'work' ? 'work' : 'pattern';
-    const pBtn = document.getElementById('catBtnPattern');
-    const wBtn = document.getElementById('catBtnWork');
+    const pBtn = document.getElementById('topBtnPattern');
+    const wBtn = document.getElementById('topBtnWork');
     const addBtn = document.getElementById('addNoteBtn');
     const textarea = document.getElementById('noteContentInput');
+    const drawerTitle = document.getElementById('noteDrawerTitle');
 
     if (pBtn) pBtn.classList.toggle('active', currentNoteCategory === 'pattern');
     if (wBtn) wBtn.classList.toggle('active', currentNoteCategory === 'work');
 
     if (currentNoteCategory === 'pattern') {
+      if (drawerTitle) drawerTitle.textContent = '📝 โน้ต • Patternใช้งาน';
       if (addBtn) addBtn.textContent = '+ เพิ่ม Patternใช้งาน';
       if (textarea) textarea.placeholder = 'พิมพ์ข้อความ Patternใช้งาน ที่ต้องการเก็บและคัดลอก...';
     } else {
+      if (drawerTitle) drawerTitle.textContent = '📝 โน้ต • โน๊ตหน้างาน';
       if (addBtn) addBtn.textContent = '+ เพิ่มโน๊ตหน้างาน';
       if (textarea) textarea.placeholder = 'พิมพ์ข้อความ โน๊ตหน้างาน ที่ต้องการเก็บและคัดลอก...';
     }
 
     renderNotes();
+  }
+
+  function openNoteCategory(cat) {
+    const normalized = cat === 'work' ? 'work' : 'pattern';
+    const drawer = document.getElementById('noteDrawer');
+    const checkerDrawer = document.getElementById('checkerDrawer');
+
+    if (drawer.classList.contains('open') && !drawer.classList.contains('collapsed') && currentNoteCategory === normalized) {
+      drawer.classList.remove('open');
+      return;
+    }
+
+    checkerDrawer.classList.remove('open');
+    drawer.classList.remove('collapsed');
+    updateCollapseBtnText();
+    drawer.classList.add('open');
+    applyNoteCategoryUI(normalized);
   }
 
   function saveNotes() {
@@ -1231,7 +1225,7 @@
   }
 
   renderSplitView();
-  switchNoteCategory('pattern');
+  applyNoteCategoryUI('pattern');
 </script>
 
 </body>
