@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><g transform=%22translate(50,50)%22><ellipse cx=%220%22 cy=%22-30%22 rx=%229%22 ry=%2218%22 fill=%22%23FACC15%22/><ellipse cx=%220%22 cy=%2230%22 rx=%229%22 ry=%2218%22 fill=%22%23FACC15%22/><ellipse cx=%22-30%22 cy=%220%22 rx=%2218%22 ry=%229%22 fill=%22%23FACC15%22/><ellipse cx=%2230%22 cy=%220%22 rx=%2218%22 ry=%229%22 fill=%22%23FACC15%22/><ellipse cx=%22-21%22 cy=%22-21%22 rx=%229%22 ry=%2218%22 transform=%22rotate(-45 -21 -21)%22 fill=%22%23F59E0B%22/><ellipse cx=%2221%22 cy=%22-21%22 rx=%229%22 ry=%2218%22 transform=%22rotate(45 21 -21)%22 fill=%22%23F59E0B%22/><ellipse cx=%22-21%22 cy=%2221%22 rx=%229%22 ry=%2218%22 transform=%22rotate(45 -21 21)%22 fill=%22%23F59E0B%22/><ellipse cx=%2221%22 cy=%2221%22 rx=%229%22 ry=%2218%22 transform=%22rotate(-45 21 21)%22 fill=%22%23F59E0B%22/><circle cx=%220%22 cy=%220%22 r=%2216%22 fill=%22%2378350F%22 stroke=%22%23451A03%22 stroke-width=%223%22/><circle cx=%22-4%22 cy=%22-4%22 r=%223%22 fill=%22%2392400E%22/><circle cx=%225%22 cy=%22-2%22 r=%222.5%22 fill=%22%2392400E%22/><circle cx=%22-2%22 cy=%225%22 r=%222.5%22 fill=%22%2392400E%22/><circle cx=%224%22 cy=%224%22 r=%222%22 fill=%22%2392400E%22/></g></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  * {
+- {
     box-sizing: border-box;
     font-family: 'Prompt', sans-serif;
   }
@@ -25,7 +25,7 @@
 
   /* แถบควบคุมด้านบนสุด */
   .top-bar {
-    height: 48px;
+    height: 46px;
     background: #0b1322;
     border-bottom: 1px solid rgba(0, 240, 255, 0.25);
     box-shadow: 0 2px 14px rgba(0, 240, 255, 0.08);
@@ -60,9 +60,9 @@
     background: #0f1c2e;
     color: #e0f2fe;
     border: 1px solid rgba(56, 189, 248, 0.35);
-    border-radius: 7px;
-    padding: 6px 14px;
-    font-size: 12.5px;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s;
@@ -71,18 +71,6 @@
     background: #162a45;
     border-color: #00f0ff;
     box-shadow: 0 0 10px rgba(0, 240, 255, 0.28);
-  }
-  .btn-top.reset {
-    background: #101d30;
-    color: #bae6fd;
-    border-color: rgba(56, 189, 248, 0.45);
-    font-weight: 600;
-    letter-spacing: 0.3px;
-  }
-  .btn-top.reset:hover {
-    background: #182e4d;
-    border-color: #00f0ff;
-    color: #ffffff;
   }
   .btn-top.tool {
     background: #0284c7;
@@ -113,7 +101,7 @@
     display: flex;
     flex-direction: row;
     padding: 6px;
-    height: calc(100vh - 48px);
+    height: calc(100vh - 46px);
     width: 100%;
     overflow: hidden;
   }
@@ -182,7 +170,7 @@
     border-bottom: 1px solid rgba(0, 240, 255, 0.22);
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
   }
   .badge-num {
@@ -190,8 +178,8 @@
     color: #04101c;
     font-size: 11px;
     font-weight: 600;
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
     border-radius: 50%;
     box-shadow: 0 0 8px rgba(0, 240, 255, 0.55);
     display: flex;
@@ -213,9 +201,9 @@
     background: rgba(0, 240, 255, 0.14);
     color: #67e8f9;
     border: 1px solid rgba(0, 240, 255, 0.45);
-    border-radius: 6px;
-    padding: 4px 9px;
-    font-size: 12px;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
@@ -226,6 +214,25 @@
     background: #00f0ff;
     color: #04101c;
     box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  }
+  .btn-card-reset {
+    background: rgba(56, 189, 248, 0.1);
+    color: #bae6fd;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .btn-card-reset:hover {
+    background: rgba(0, 240, 255, 0.22);
+    border-color: #00f0ff;
+    color: #ffffff;
   }
 
   /* พื้นที่แสดงหน้าเว็บ (Iframe) */
@@ -324,11 +331,11 @@
   .checker-drawer {
     display: none;
     position: fixed;
-    top: 48px;
+    top: 46px;
     right: 0;
     width: 470px;
     max-width: 100vw;
-    height: calc(100vh - 48px);
+    height: calc(100vh - 46px);
     background: #f8fafc;
     border-left: 2px solid #00f0ff;
     box-shadow: -8px 0 28px rgba(0, 240, 255, 0.25);
@@ -354,7 +361,7 @@
     color: #ffffff;
     border: 1px solid rgba(56, 189, 248, 0.4);
     border-radius: 6px;
-    padding: 5px 11px;
+    padding: 4px 10px;
     font-size: 12px;
     cursor: pointer;
   }
@@ -385,7 +392,6 @@
     <div class="top-actions">
       <button class="btn-top tool" onclick="toggleChecker()">⏱️ เช็ก 90 วัน</button>
       <button class="btn-top" onclick="resetWidths()" title="แบ่งความกว้าง 5 ช่องเท่ากัน">↔️ รีเซ็ตขนาดช่อง</button>
-      <button class="btn-top reset" onclick="resetAll()" title="คืนค่าลิงก์เว็บและขนาดช่องเริ่มต้น">RESET</button>
       <button class="btn-top" onclick="openSettings()">⚙️ ตั้งค่าลิงก์เว็บ</button>
       <button class="btn-top primary" onclick="refreshAll()">🔄 รีเฟรชทั้งหมด</button>
     </div>
@@ -460,6 +466,7 @@
         <div class="card-header">
           <div class="badge-num">${index + 1}</div>
           <div class="site-name" title="${site.name}">${site.name}</div>
+          <button class="btn-card-reset" onclick="resetOne(${index})" title="รีเซ็ตช่องนี้">RESET</button>
           <button class="btn-card" onclick="refreshOne(${index})" title="รีเฟรชหน้านี้">🔄</button>
         </div>
         <div class="iframe-container">
@@ -551,11 +558,11 @@
     });
   }
 
-  function resetAll() {
-    localStorage.removeItem(STORAGE_SITES_KEY);
-    localStorage.removeItem(STORAGE_WIDTHS_KEY);
-    sites = JSON.parse(JSON.stringify(defaultSites));
-    widths = [...defaultWidths];
+  function resetOne(index) {
+    sites[index] = { ...defaultSites[index] };
+    localStorage.setItem(STORAGE_SITES_KEY, JSON.stringify(sites));
+    widths[index] = defaultWidths[index];
+    localStorage.setItem(STORAGE_WIDTHS_KEY, JSON.stringify(widths));
     renderSplitView();
   }
 
