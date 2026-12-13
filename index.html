@@ -737,12 +737,15 @@
     justify-content: space-between;
     gap: 12px;
     flex-shrink: 0;
+    flex-wrap: wrap;
   }
   .pattern-topbar-left {
     display: flex;
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
+    flex: 1;
+    min-width: 240px;
   }
   .pattern-main-title {
     font-size: 15px;
@@ -755,26 +758,99 @@
     gap: 6px;
     flex-wrap: wrap;
   }
-  .part-tab-btn {
+  .part-tab-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
     background: #0f1c2e;
-    color: #cbd5e1;
     border: 1px solid rgba(134, 239, 172, 0.35);
     border-radius: 6px;
-    padding: 5px 14px;
+    padding: 2px 4px 2px 10px;
+    transition: all 0.15s;
+  }
+  .part-tab-wrap:hover {
+    border-color: #86efac;
+  }
+  .part-tab-wrap.active {
+    background: #bbf7d0;
+    border-color: #4ade80;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
+  }
+  .part-tab-btn {
+    background: transparent;
+    color: #cbd5e1;
+    border: none;
+    padding: 3px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .part-tab-wrap.active .part-tab-btn {
+    color: #052e16;
+  }
+  .part-tab-del {
+    background: transparent;
+    color: #94a3b8;
+    border: none;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .part-tab-del:hover {
+    background: #ef4444;
+    color: #ffffff;
+  }
+  .part-tab-wrap.active .part-tab-del {
+    color: #14532d;
+  }
+  .part-tab-wrap.active .part-tab-del:hover {
+    background: #dc2626;
+    color: #ffffff;
+  }
+  .part-add-btn {
+    background: rgba(74, 222, 128, 0.14);
+    color: #86efac;
+    border: 1px dashed rgba(134, 239, 172, 0.65);
+    border-radius: 6px;
+    padding: 4px 10px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s;
   }
-  .part-tab-btn:hover {
-    border-color: #86efac;
-    color: #ffffff;
+  .part-add-btn:hover {
+    background: rgba(74, 222, 128, 0.25);
+    border-style: solid;
   }
-  .part-tab-btn.active {
-    background: #bbf7d0;
-    color: #052e16;
+  .part-rename-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #0b1322;
+    border: 1px solid rgba(134, 239, 172, 0.24);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .part-rename-input {
+    background: #060b14;
+    border: 1px solid rgba(134, 239, 172, 0.45);
+    color: #f8fafc;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    outline: none;
+    min-width: 160px;
+    user-select: text;
+  }
+  .part-rename-input:focus {
     border-color: #4ade80;
-    box-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
   }
   .pattern-body {
     flex: 1;
@@ -1004,19 +1080,20 @@
     <div class="pattern-topbar">
       <div class="pattern-topbar-left">
         <div class="pattern-main-title">📋 Patternใช้งาน</div>
-        <div class="part-tabs">
-          <button class="part-tab-btn active" id="partTab1" onclick="switchPatternPart('PART1')">PART1</button>
-          <button class="part-tab-btn" id="partTab2" onclick="switchPatternPart('PART2')">PART2</button>
-          <button class="part-tab-btn" id="partTab3" onclick="switchPatternPart('PART3')">PART3</button>
-          <button class="part-tab-btn" id="partTab4" onclick="switchPatternPart('PART4')">PART4</button>
-          <button class="part-tab-btn" id="partTab5" onclick="switchPatternPart('PART5')">PART5</button>
-          <button class="part-tab-btn" id="partTab6" onclick="switchPatternPart('PART6')">PART6</button>
-        </div>
+        <div class="part-tabs" id="partTabsContainer"></div>
+        <button type="button" class="part-add-btn" onclick="openAddPartModal()">+ เพิ่ม PART</button>
       </div>
       <button class="drawer-close" onclick="closePatternFullscreen()">✕ ปิด Patternใช้งาน</button>
     </div>
 
     <div class="pattern-body">
+      <div class="part-rename-bar">
+        <span style="color: #86efac; font-weight: 600;">เปลี่ยนชื่อ PART ที่เลือก:</span>
+        <input type="text" class="part-rename-input" id="renamePartInput" placeholder="ตั้งชื่อ PART ใหม่..." onkeydown="if(event.key==='Enter'){renameCurrentPart();}">
+        <button type="button" class="note-mini-btn copy-btn" onclick="renameCurrentPart()">บันทึกชื่อ PART</button>
+        <span id="partLockedHint" style="font-size: 11px; color: #94a3b8;"></span>
+      </div>
+
       <div class="pattern-composer collapsed" id="patternComposer">
         <div class="pattern-composer-head" onclick="togglePatternComposer()">
           <div class="pattern-composer-head-left">
@@ -1049,6 +1126,19 @@
       </div>
 
       <div class="pattern-grid" id="patternList"></div>
+    </div>
+  </div>
+
+  <!-- ป๊อปอัพเพิ่ม PART ใหม่ -->
+  <div class="modal-bg" id="addPartModal">
+    <div class="modal-box confirm-box">
+      <div class="modal-title" style="color:#86efac; margin-bottom:10px;">+ เพิ่ม PART ใหม่</div>
+      <label class="modal-label">ชื่อ PART</label>
+      <input type="text" class="modal-input" id="newPartNameInput" placeholder="เช่น PART4 หรือ ชื่อหมวดหมู่..." onkeydown="if(event.key==='Enter'){confirmAddPart();}">
+      <div class="modal-btns">
+        <button class="btn-top" onclick="closeAddPartModal()">ยกเลิก</button>
+        <button class="btn-top cat-pattern active" onclick="confirmAddPart()">เพิ่ม PART</button>
+      </div>
     </div>
   </div>
 
@@ -1105,15 +1195,15 @@
     </div>
   </div>
 
-  <!-- ป๊อปอัพยืนยันการลบ -->
+  <!-- ป๊อปอัพยืนยันการลบ (รองรับย้ำรอบ 2 สำหรับการลบ PART) -->
   <div class="modal-bg" id="deleteConfirmModal">
     <div class="modal-box confirm-box">
-      <div class="modal-title confirm-title">⚠️ ยืนยันการลบ</div>
-      <div class="confirm-desc">ต้องการลบรายการนี้จริงหรือเปล่า? เมื่อลบแล้วจะกู้คืนไม่ได้นะ</div>
+      <div class="modal-title confirm-title" id="deleteConfirmTitle">⚠️ ยืนยันการลบ</div>
+      <div class="confirm-desc" id="deleteConfirmDesc">ต้องการลบรายการนี้จริงหรือเปล่า? เมื่อลบแล้วจะกู้คืนไม่ได้นะ</div>
       <div class="confirm-preview" id="deleteConfirmPreview"></div>
       <div class="modal-btns">
         <button class="btn-top" onclick="closeDeleteConfirm()">ยกเลิก</button>
-        <button class="btn-top danger" onclick="confirmDeleteItem()">ยืนยันลบ</button>
+        <button class="btn-top danger" id="deleteConfirmBtn" onclick="confirmDeleteItem()">ยืนยันลบ</button>
       </div>
     </div>
   </div>
@@ -1138,8 +1228,9 @@
   const LEGACY_WORK_NOTES_KEY = 'myMultiNotes5_work_v1';
   const LEGACY_NOTES_KEY = 'myMultiNotes5_v1';
   const STORAGE_PATTERN_PARTS_KEY = 'myMultiPatternParts5_v1';
+  const STORAGE_PATTERN_META_KEY = 'myMultiPatternMeta5_v1';
 
-  const PATTERN_PART_KEYS = ['PART1', 'PART2', 'PART3', 'PART4', 'PART5', 'PART6'];
+  const STARTER_PART_IDS = ['PART1', 'PART2', 'PART3'];
 
   const defaultSites = [
     { name: "BAPEZADU", url: "https://bapezadu.com/register" },
@@ -1192,25 +1283,56 @@
     return [];
   }
 
-  function loadInitialPatternParts() {
-    const empty = {};
-    PATTERN_PART_KEYS.forEach(key => { empty[key] = []; });
+  function loadInitialPatternData() {
+    const savedParts = safeParseJson(localStorage.getItem(STORAGE_PATTERN_PARTS_KEY), {});
+    const savedMeta = safeParseJson(localStorage.getItem(STORAGE_PATTERN_META_KEY), null);
 
-    const saved = localStorage.getItem(STORAGE_PATTERN_PARTS_KEY);
-    if (saved) {
-      const parsed = safeParseJson(saved, {});
-      PATTERN_PART_KEYS.forEach(key => {
-        empty[key] = Array.isArray(parsed[key]) ? parsed[key].map(normalizeItem) : [];
-      });
+    const parts = {};
+    let orderedIds = [];
+
+    if (savedMeta && Array.isArray(savedMeta.order) && savedMeta.order.length > 0) {
+      orderedIds = [...savedMeta.order];
+    } else {
+      orderedIds = [...STARTER_PART_IDS, ...Object.keys(savedParts).filter(k => !STARTER_PART_IDS.includes(k))];
     }
-    return empty;
+
+    STARTER_PART_IDS.forEach(sid => {
+      if (!orderedIds.includes(sid)) orderedIds.unshift(sid);
+    });
+
+    const labels = {};
+    orderedIds.forEach(id => {
+      parts[id] = Array.isArray(savedParts[id]) ? savedParts[id].map(normalizeItem) : [];
+      labels[id] = (savedMeta && savedMeta.labels && savedMeta.labels[id]) ? String(savedMeta.labels[id]) : id;
+    });
+
+    return { parts, order: orderedIds, labels };
   }
 
   let workNotes = loadInitialWorkNotes();
-  let patternParts = loadInitialPatternParts();
-  let currentPatternPart = 'PART1';
+  const initialPattern = loadInitialPatternData();
+  let patternParts = initialPattern.parts;
+  let partOrder = initialPattern.order;
+  let partLabels = initialPattern.labels;
+  let currentPatternPart = partOrder[0] || 'PART1';
   let editingTarget = null;
   let pendingDelete = null;
+
+  function isStarterPart(partId) {
+    return STARTER_PART_IDS.includes(partId);
+  }
+
+  function getPartLabel(partId) {
+    return partLabels[partId] || partId;
+  }
+
+  function savePatternData() {
+    localStorage.setItem(STORAGE_PATTERN_PARTS_KEY, JSON.stringify(patternParts));
+    localStorage.setItem(STORAGE_PATTERN_META_KEY, JSON.stringify({
+      order: partOrder,
+      labels: partLabels
+    }));
+  }
 
   function escapeHtml(str) {
     return String(str || '')
@@ -1316,7 +1438,7 @@
   function openEditItemModal(targetInfo, item) {
     editingTarget = targetInfo;
     const label = targetInfo.kind === 'pattern'
-      ? `✏️ แก้ไข Patternใช้งาน (${targetInfo.part})`
+      ? `✏️ แก้ไข Patternใช้งาน (${getPartLabel(targetInfo.part)})`
       : '✏️ แก้ไขโน๊ตหน้างาน';
     document.getElementById('editItemModalTitle').textContent = label;
     document.getElementById('editItemTitleInput').value = item.title || '';
@@ -1340,7 +1462,7 @@
       if (target) {
         target.title = newTitle;
         target.content = newContent;
-        savePatternParts();
+        savePatternData();
         renderPatternList();
       }
     } else if (editingTarget.kind === 'work') {
@@ -1355,7 +1477,101 @@
     closeEditItemModal();
   }
 
-  /* ================== Patternใช้งาน ================== */
+  /* ================== Patternใช้งาน & จัดการ PART ================== */
+  function renderPartTabs() {
+    const tabsContainer = document.getElementById('partTabsContainer');
+    if (!tabsContainer) return;
+
+    tabsContainer.innerHTML = partOrder.map(partId => {
+      const isActive = partId === currentPatternPart;
+      const canDelete = !isStarterPart(partId);
+      const delBtnHtml = canDelete
+        ? `<button type="button" class="part-tab-del" title="ลบ PART นี้" onclick="requestDeletePart('${partId}', event)">✕</button>`
+        : '';
+
+      return `
+        <div class="part-tab-wrap ${isActive ? 'active' : ''}">
+          <button type="button" class="part-tab-btn" onclick="switchPatternPart('${partId}')">${escapeHtml(getPartLabel(partId))}</button>
+          ${delBtnHtml}
+        </div>
+      `;
+    }).join('');
+
+    const renameInput = document.getElementById('renamePartInput');
+    if (renameInput) {
+      renameInput.value = getPartLabel(currentPatternPart);
+    }
+
+    const hintEl = document.getElementById('partLockedHint');
+    if (hintEl) {
+      hintEl.textContent = isStarterPart(currentPatternPart)
+        ? '(PART ตั้งต้น 1–3 ลบไม่ได้ แต่เปลี่ยนชื่อได้)'
+        : '(สามารถเปลี่ยนชื่อหรือลบ PART นี้ได้)';
+    }
+
+    const badge = document.getElementById('patternPartBadge');
+    if (badge) {
+      badge.textContent = `กำลังใช้งาน: ${getPartLabel(currentPatternPart)}`;
+    }
+  }
+
+  function openAddPartModal() {
+    const input = document.getElementById('newPartNameInput');
+    if (input) {
+      input.value = `PART${partOrder.length + 1}`;
+      document.getElementById('addPartModal').style.display = 'flex';
+      setTimeout(() => { input.focus(); input.select(); }, 30);
+    }
+  }
+
+  function closeAddPartModal() {
+    document.getElementById('addPartModal').style.display = 'none';
+  }
+
+  function confirmAddPart() {
+    const input = document.getElementById('newPartNameInput');
+    const rawName = (input?.value || '').trim();
+    const uniqueId = 'CUSTOM_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+    const label = rawName || `PART${partOrder.length + 1}`;
+
+    partOrder.push(uniqueId);
+    patternParts[uniqueId] = [];
+    partLabels[uniqueId] = label;
+    currentPatternPart = uniqueId;
+
+    savePatternData();
+    closeAddPartModal();
+    renderPartTabs();
+    renderPatternList();
+  }
+
+  function renameCurrentPart() {
+    const input = document.getElementById('renamePartInput');
+    if (!input || !currentPatternPart) return;
+    const newLabel = input.value.trim();
+    if (!newLabel) {
+      input.focus();
+      return;
+    }
+    partLabels[currentPatternPart] = newLabel;
+    savePatternData();
+    renderPartTabs();
+    renderPatternList();
+  }
+
+  function requestDeletePart(partId, event) {
+    if (event) event.stopPropagation();
+    if (isStarterPart(partId)) return;
+
+    const itemCount = (patternParts[partId] || []).length;
+    pendingDelete = { kind: 'part', part: partId, step: 1 };
+    document.getElementById('deleteConfirmTitle').textContent = '⚠️ ยืนยันการลบ PART (รอบที่ 1/2)';
+    document.getElementById('deleteConfirmDesc').textContent = 'ต้องการลบ PART นี้จริงหรือเปล่า? รายการโน๊ตทั้งหมดใน PART นี้จะถูกลบไปด้วยนะ';
+    document.getElementById('deleteConfirmPreview').textContent = `${getPartLabel(partId)} (${itemCount} รายการ)`;
+    document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบ PART';
+    document.getElementById('deleteConfirmModal').style.display = 'flex';
+  }
+
   function togglePatternComposer(event) {
     if (event) event.stopPropagation();
     const composer = document.getElementById('patternComposer');
@@ -1379,6 +1595,7 @@
     document.getElementById('checkerDrawer').classList.remove('open');
     document.getElementById('patternFullscreen').classList.add('open');
     syncTopActiveStates();
+    renderPartTabs();
     renderPatternList();
   }
 
@@ -1387,19 +1604,11 @@
     syncTopActiveStates();
   }
 
-  function switchPatternPart(partName) {
-    currentPatternPart = PATTERN_PART_KEYS.includes(partName) ? partName : 'PART1';
-    PATTERN_PART_KEYS.forEach((p, idx) => {
-      const btn = document.getElementById(`partTab${idx + 1}`);
-      if (btn) btn.classList.toggle('active', p === currentPatternPart);
-    });
-    const badge = document.getElementById('patternPartBadge');
-    if (badge) badge.textContent = `กำลังใช้งาน: ${currentPatternPart}`;
+  function switchPatternPart(partId) {
+    if (!partOrder.includes(partId)) return;
+    currentPatternPart = partId;
+    renderPartTabs();
     renderPatternList();
-  }
-
-  function savePatternParts() {
-    localStorage.setItem(STORAGE_PATTERN_PARTS_KEY, JSON.stringify(patternParts));
   }
 
   function addPatternItem() {
@@ -1423,7 +1632,7 @@
       content,
       folded: true
     });
-    savePatternParts();
+    savePatternData();
 
     titleEl.value = '';
     contentEl.value = '';
@@ -1436,14 +1645,14 @@
     const target = list.find(item => item.id === id);
     if (!target) return;
     target.folded = !target.folded;
-    savePatternParts();
+    savePatternData();
     renderPatternList();
   }
 
   function setAllPatternFolded(folded) {
     const list = patternParts[currentPatternPart] || [];
     list.forEach(item => { item.folded = folded; });
-    savePatternParts();
+    savePatternData();
     renderPatternList();
   }
 
@@ -1462,7 +1671,10 @@
     if (!target) return;
 
     pendingDelete = { kind: 'pattern', part: currentPatternPart, id };
+    document.getElementById('deleteConfirmTitle').textContent = '⚠️ ยืนยันการลบ';
+    document.getElementById('deleteConfirmDesc').textContent = 'ต้องการลบรายการนี้จริงหรือเปล่า? เมื่อลบแล้วจะกู้คืนไม่ได้นะ';
     document.getElementById('deleteConfirmPreview').textContent = `${target.title} — ${target.content || '(ไม่มีข้อความ)'}`;
+    document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบ';
     document.getElementById('deleteConfirmModal').style.display = 'flex';
   }
 
@@ -1479,6 +1691,7 @@
     const rawQuery = (document.getElementById('patternSearchInput')?.value || '').trim();
     const query = rawQuery.toLowerCase();
     const list = patternParts[currentPatternPart] || [];
+    const partName = getPartLabel(currentPatternPart);
     if (!listEl) return;
 
     const filtered = query
@@ -1490,12 +1703,12 @@
 
     if (countEl) {
       countEl.textContent = query
-        ? `${currentPatternPart}: ${filtered.length} / ${list.length} รายการ`
-        : `${currentPatternPart}: ${list.length} รายการ`;
+        ? `${partName}: ${filtered.length} / ${list.length} รายการ`
+        : `${partName}: ${list.length} รายการ`;
     }
 
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="note-empty" style="grid-column: 1 / -1;">${list.length === 0 ? `ยังไม่มีรายการใน ${currentPatternPart} กด "+เพิ่ม" ที่กล่องเพิ่ม Pattern ด้านบนเพื่อบันทึกได้เลย` : `ไม่พบรายการใน ${currentPatternPart} ที่ตรงกับคำค้นหา`}</div>`;
+      listEl.innerHTML = `<div class="note-empty" style="grid-column: 1 / -1;">${list.length === 0 ? `ยังไม่มีรายการใน ${escapeHtml(partName)} กด "+เพิ่ม" ที่กล่องเพิ่ม Pattern ด้านบนเพื่อบันทึกได้เลย` : `ไม่พบรายการใน ${escapeHtml(partName)} ที่ตรงกับคำค้นหา`}</div>`;
       return;
     }
 
@@ -1632,7 +1845,10 @@
     if (!target) return;
     pendingDelete = { kind: 'work', id };
     const firstLine = String(target.content || '').split(/\r?\n/)[0] || '(ไม่มีข้อความ)';
+    document.getElementById('deleteConfirmTitle').textContent = '⚠️ ยืนยันการลบ';
+    document.getElementById('deleteConfirmDesc').textContent = 'ต้องการลบรายการนี้จริงหรือเปล่า? เมื่อลบแล้วจะกู้คืนไม่ได้นะ';
     document.getElementById('deleteConfirmPreview').textContent = `${target.title || 'ไม่มีหัวข้อ'} — ${firstLine}`;
+    document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบ';
     document.getElementById('deleteConfirmModal').style.display = 'flex';
   }
 
@@ -1689,7 +1905,7 @@
     }).join('');
   }
 
-  /* ================== ยืนยันการลบ (ใช้ร่วมกัน) ================== */
+  /* ================== ยืนยันการลบ (ใช้ร่วมกัน + ย้ำ 2 รอบสำหรับ PART) ================== */
   function closeDeleteConfirm() {
     pendingDelete = null;
     document.getElementById('deleteConfirmModal').style.display = 'none';
@@ -1697,10 +1913,36 @@
 
   function confirmDeleteItem() {
     if (!pendingDelete) return;
-    if (pendingDelete.kind === 'pattern') {
+    if (pendingDelete.kind === 'part') {
+      const targetPart = pendingDelete.part;
+      if (isStarterPart(targetPart)) {
+        closeDeleteConfirm();
+        return;
+      }
+
+      if (pendingDelete.step === 1) {
+        pendingDelete.step = 2;
+        const itemCount = (patternParts[targetPart] || []).length;
+        document.getElementById('deleteConfirmTitle').textContent = '🚨 ย้ำอีกรอบ! แน่ใจนะว่าจะลบ PART นี้ (รอบที่ 2/2)';
+        document.getElementById('deleteConfirmDesc').textContent = 'ย้ำอีกครั้งค่ะ หากกดยืนยันรอบนี้ PART และโน๊ตข้างในจะถูกลบถาวรทันที';
+        document.getElementById('deleteConfirmPreview').textContent = `${getPartLabel(targetPart)} (${itemCount} รายการ)`;
+        document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบถาวร';
+        return;
+      }
+
+      partOrder = partOrder.filter(id => id !== targetPart);
+      delete patternParts[targetPart];
+      delete partLabels[targetPart];
+      if (currentPatternPart === targetPart) {
+        currentPatternPart = partOrder[0] || 'PART1';
+      }
+      savePatternData();
+      renderPartTabs();
+      renderPatternList();
+    } else if (pendingDelete.kind === 'pattern') {
       const p = pendingDelete.part;
       patternParts[p] = (patternParts[p] || []).filter(item => item.id !== pendingDelete.id);
-      savePatternParts();
+      savePatternData();
       renderPatternList();
     } else if (pendingDelete.kind === 'work') {
       workNotes = workNotes.filter(n => n.id !== pendingDelete.id);
@@ -1918,6 +2160,7 @@
 
   renderSplitView();
   renderWorkNotes();
+  renderPartTabs();
   renderPatternList();
 </script>
 
