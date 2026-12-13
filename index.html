@@ -778,11 +778,21 @@
     color: var(--search-ph);
     opacity: 0.85;
   }
+
+  /* เรียงการ์ดต่อกันแบบคอลัมน์ ไม่ทิ้งช่องว่างโหว่ */
   .pattern-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    align-items: start;
-    gap: 12px;
+    column-count: 3;
+    column-gap: 12px;
+  }
+  @media (max-width: 1024px) {
+    .pattern-grid {
+      column-count: 2;
+    }
+  }
+  @media (max-width: 680px) {
+    .pattern-grid {
+      column-count: 1;
+    }
   }
   .pattern-card {
     background: var(--bg-card);
@@ -791,6 +801,9 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12px;
   }
   .pattern-card-top {
     background: var(--bg-card-top);
@@ -2283,7 +2296,7 @@
     }
 
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="note-empty" style="grid-column: 1 / -1;">${list.length === 0 ? `ยังไม่มีรายการใน ${escapeHtml(partName)} กด "+เพิ่ม" ที่กล่องเพิ่ม Pattern ด้านบนเพื่อบันทึกได้เลย` : `ไม่พบรายการใน ${escapeHtml(partName)} ที่ตรงกับคำค้นหา`}</div>`;
+      listEl.innerHTML = `<div class="note-empty" style="column-span: all;">${list.length === 0 ? `ยังไม่มีรายการใน ${escapeHtml(partName)} กด "+เพิ่ม" ที่กล่องเพิ่ม Pattern ด้านบนเพื่อบันทึกได้เลย` : `ไม่พบรายการใน ${escapeHtml(partName)} ที่ตรงกับคำค้นหา`}</div>`;
       return;
     }
 
