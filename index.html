@@ -626,9 +626,15 @@
   .note-item-meta {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 2px;
     min-width: 0;
     flex: 1;
+  }
+  .note-item-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
   }
   .note-item-title {
     font-size: 12.5px;
@@ -637,6 +643,16 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .note-item-date {
+    font-size: 10.5px;
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: 4px;
+    padding: 1px 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .note-item-preview {
     font-size: 11.5px;
@@ -1152,7 +1168,7 @@
       </div>
     </div>
     <div class="note-toolbar">
-      <input type="text" class="note-search-input" id="noteSearchInput" oninput="renderWorkNotes()" placeholder="🔎 ค้นหาจากข้อความหรือหัวข้อ...">
+      <input type="text" class="note-search-input" id="noteSearchInput" oninput="renderWorkNotes()" placeholder="🔎 ค้นหาจากข้อความ หัวข้อ หรือวันที่...">
       <div class="note-bulk-btns">
         <span id="noteCountLabel">0 รายการ</span>
         <div style="display:flex; gap:4px;">
@@ -1251,15 +1267,26 @@
     }
   }
 
+  function formatNowThaiDateTime() {
+    const now = new Date();
+    const d = String(now.getDate()).padStart(2, '0');
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const y = now.getFullYear();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    return `${d}/${m}/${y} ${hh}:${mm}`;
+  }
+
   let sites = safeParseJson(localStorage.getItem(STORAGE_SITES_KEY), null) || JSON.parse(JSON.stringify(defaultSites));
   let widths = safeParseJson(localStorage.getItem(STORAGE_WIDTHS_KEY), null) || [...defaultWidths];
 
-  function normalizeItem(raw) {
+  function normalizeItem(raw, fallbackDate = '') {
     const firstLine = String(raw?.content || '').split(/\r?\n/)[0] || 'ไม่มีหัวข้อ';
     return {
       id: raw?.id || (Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
       title: String(raw?.title || firstLine).trim() || 'ไม่มีหัวข้อ',
       content: String(raw?.content || ''),
+      createdAt: String(raw?.createdAt || fallbackDate || formatNowThaiDateTime()),
       folded: raw?.folded === undefined ? true : Boolean(raw.folded)
     };
   }
@@ -1268,17 +1295,17 @@
     const savedV2 = localStorage.getItem(STORAGE_WORK_NOTES_KEY);
     if (savedV2 !== null) {
       const parsed = safeParseJson(savedV2, []);
-      return Array.isArray(parsed) ? parsed.map(normalizeItem) : [];
+      return Array.isArray(parsed) ? parsed.map(n => normalizeItem(n)) : [];
     }
     const savedV1 = localStorage.getItem(LEGACY_WORK_NOTES_KEY);
     if (savedV1 !== null) {
       const parsed = safeParseJson(savedV1, []);
-      return Array.isArray(parsed) ? parsed.map(normalizeItem) : [];
+      return Array.isArray(parsed) ? parsed.map(n => normalizeItem(n)) : [];
     }
     const legacy = localStorage.getItem(LEGACY_NOTES_KEY);
     if (legacy !== null) {
       const parsed = safeParseJson(legacy, []);
-      return Array.isArray(parsed) ? parsed.map(normalizeItem) : [];
+      return Array.isArray(parsed) ? parsed.map(n => normalizeItem(n)) : [];
     }
     return [];
   }
@@ -1302,7 +1329,7 @@
 
     const labels = {};
     orderedIds.forEach(id => {
-      parts[id] = Array.isArray(savedParts[id]) ? savedParts[id].map(normalizeItem) : [];
+      parts[id] = Array.isArray(savedParts[id]) ? savedParts[id].map(item => normalizeItem(item)) : [];
       labels[id] = (savedMeta && savedMeta.labels && savedMeta.labels[id]) ? String(savedMeta.labels[id]) : id;
     });
 
@@ -1310,6 +1337,8 @@
   }
 
   let workNotes = loadInitialWorkNotes();
+  saveWorkNotes();
+
   const initialPattern = loadInitialPatternData();
   let patternParts = initialPattern.parts;
   let partOrder = initialPattern.order;
@@ -1630,6 +1659,7 @@
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       title: title || 'ไม่มีหัวข้อ',
       content,
+      createdAt: formatNowThaiDateTime(),
       folded: true
     });
     savePatternData();
@@ -1749,7 +1779,7 @@
     }).join('');
   }
 
-  /* ================== โน๊ตหน้างาน (ลิ้นชักด้านขวา + ไฮไลท์) ================== */
+  /* ================== โน๊ตหน้างาน (ลิ้นชักด้านขวา + วันที่บันทึก + ไฮไลท์) ================== */
   function toggleWorkDrawer() {
     const noteDrawer = document.getElementById('noteDrawer');
     if (noteDrawer.classList.contains('open')) {
@@ -1808,6 +1838,7 @@
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       title: title || 'ไม่มีหัวข้อ',
       content,
+      createdAt: formatNowThaiDateTime(),
       folded: true
     });
     saveWorkNotes();
@@ -1868,7 +1899,8 @@
     const filtered = query
       ? workNotes.filter(n =>
           String(n.title || '').toLowerCase().includes(query) ||
-          String(n.content || '').toLowerCase().includes(query)
+          String(n.content || '').toLowerCase().includes(query) ||
+          String(n.createdAt || '').toLowerCase().includes(query)
         )
       : workNotes;
 
@@ -1885,11 +1917,15 @@
 
     listEl.innerHTML = filtered.map(n => {
       const firstLine = String(n.content || '').split(/\r?\n/)[0] || '';
+      const dateStr = n.createdAt || formatNowThaiDateTime();
       return `
         <div class="note-item ${n.folded ? 'folded' : ''}">
           <div class="note-item-head" onclick="toggleFoldWorkNote('${n.id}', event)">
             <div class="note-item-meta">
-              <div class="note-item-title" title="${escapeHtml(n.title)}">${highlightMatch(n.title, rawQuery)}</div>
+              <div class="note-item-title-row">
+                <div class="note-item-title" title="${escapeHtml(n.title)}">${highlightMatch(n.title, rawQuery)}</div>
+                <span class="note-item-date" title="วันที่บันทึก: ${escapeHtml(dateStr)}">🗓️ ${highlightMatch(dateStr, rawQuery)}</span>
+              </div>
               <div class="note-item-preview" title="${escapeHtml(firstLine)}">${highlightMatch(firstLine, rawQuery)}</div>
             </div>
             <div class="note-item-btns">
