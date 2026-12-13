@@ -919,6 +919,7 @@
   .pattern-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    align-items: start;
     gap: 12px;
   }
   .pattern-card {
@@ -1235,7 +1236,6 @@
     return result;
   }
 
-  /* แตกข้อความออกเป็นบรรทัดตาม \n และความยาวบรรทัดโดยไม่พึ่ง DOM ที่ซ่อนอยู่ */
   function splitIntoDisplayLines(content, charsPerLine = 42) {
     const text = String(content || '');
     if (!text) return [];
