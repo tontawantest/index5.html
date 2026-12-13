@@ -1144,8 +1144,17 @@
 
   const defaultWidths = [20, 20, 20, 20, 20];
 
-  let sites = JSON.parse(localStorage.getItem(STORAGE_SITES_KEY)) || JSON.parse(JSON.stringify(defaultSites));
-  let widths = JSON.parse(localStorage.getItem(STORAGE_WIDTHS_KEY)) || [...defaultWidths];
+  function safeParseJson(raw, fallback) {
+    if (!raw) return fallback;
+    try {
+      return JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  let sites = safeParseJson(localStorage.getItem(STORAGE_SITES_KEY), null) || JSON.parse(JSON.stringify(defaultSites));
+  let widths = safeParseJson(localStorage.getItem(STORAGE_WIDTHS_KEY), null) || [...defaultWidths];
 
   function normalizeItem(raw) {
     const firstLine = String(raw?.content || '').split(/\r?\n/)[0] || 'ไม่มีหัวข้อ';
@@ -1160,17 +1169,17 @@
   function loadInitialWorkNotes() {
     const savedV2 = localStorage.getItem(STORAGE_WORK_NOTES_KEY);
     if (savedV2 !== null) {
-      const parsed = JSON.parse(savedV2);
+      const parsed = safeParseJson(savedV2, []);
       return Array.isArray(parsed) ? parsed.map(normalizeItem) : [];
     }
     const savedV1 = localStorage.getItem(LEGACY_WORK_NOTES_KEY);
     if (savedV1 !== null) {
-      const parsed = JSON.parse(savedV1);
+      const parsed = safeParseJson(savedV1, []);
       return Array.isArray(parsed) ? parsed.map(normalizeItem) : [];
     }
     const legacy = localStorage.getItem(LEGACY_NOTES_KEY);
     if (legacy !== null) {
-      const parsed = JSON.parse(legacy);
+      const parsed = safeParseJson(legacy, []);
       return Array.isArray(parsed) ? parsed.map(normalizeItem) : [];
     }
     return [];
@@ -1179,7 +1188,7 @@
   function loadInitialPatternParts() {
     const saved = localStorage.getItem(STORAGE_PATTERN_PARTS_KEY);
     if (saved) {
-      const parsed = JSON.parse(saved);
+      const parsed = safeParseJson(saved, {});
       return {
         PART1: Array.isArray(parsed.PART1) ? parsed.PART1.map(normalizeItem) : [],
         PART2: Array.isArray(parsed.PART2) ? parsed.PART2.map(normalizeItem) : [],
@@ -1226,90 +1235,25 @@
     return result;
   }
 
-  /* วัดจำนวนบรรทัดจริงของข้อความเมื่อแสดงผล (รองรับทั้งขึ้นบรรทัดใหม่ \n และขึ้นบรรทัดอัตโนมัติ) */
-  let lineMeasureEl = null;
-  function getContentLineCount(content, referenceEl) {
+  /* แตกข้อความออกเป็นบรรทัดตาม \n และความยาวบรรทัดโดยไม่พึ่ง DOM ที่ซ่อนอยู่ */
+  function splitIntoDisplayLines(content, charsPerLine = 42) {
     const text = String(content || '');
-    if (!text) return 0;
+    if (!text) return [];
+    const paragraphs = text.split(/\r?\n/);
+    const lines = [];
 
-    if (!lineMeasureEl) {
-      lineMeasureEl = document.createElement('div');
-      lineMeasureEl.style.position = 'fixed';
-      lineMeasureEl.style.left = '-99999px';
-      lineMeasureEl.style.top = '0';
-      lineMeasureEl.style.visibility = 'hidden';
-      lineMeasureEl.style.pointerEvents = 'none';
-      lineMeasureEl.style.whiteSpace = 'pre-wrap';
-      lineMeasureEl.style.wordBreak = 'break-word';
-      document.body.appendChild(lineMeasureEl);
-    }
-
-    const refWidth = referenceEl && referenceEl.clientWidth > 60 ? referenceEl.clientWidth : 340;
-    const cs = referenceEl ? window.getComputedStyle(referenceEl) : null;
-    const fontSize = cs ? parseFloat(cs.fontSize) || 12.5 : 12.5;
-    const lineHeight = cs && parseFloat(cs.lineHeight) ? parseFloat(cs.lineHeight) : fontSize * 1.6;
-    const padX = cs ? (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 24;
-
-    lineMeasureEl.style.width = `${Math.max(80, refWidth - padX)}px`;
-    lineMeasureEl.style.fontSize = `${fontSize}px`;
-    lineMeasureEl.style.lineHeight = `${lineHeight}px`;
-    lineMeasureEl.textContent = text;
-
-    const totalHeight = lineMeasureEl.getBoundingClientRect().height;
-    return Math.max(1, Math.round(totalHeight / lineHeight));
-  }
-
-  /* คืนข้อความที่แสดงเฉพาะ 4 บรรทัดแรก และต่อบรรทัดที่ 5 ด้วย "...." โดยไม่แนบส่วนที่เหลือ */
-  function getFourLinesPlusDotsHtml(content, rawQuery, referenceEl) {
-    const text = String(content || '');
-    const explicitLines = text.split(/\r?\n/);
-
-    // กรณีขึ้นบรรทัดใหม่ด้วย \n มาเกิน 4 บรรทัดอยู่แล้ว -> เอา 4 บรรทัดแรก + บรรทัดที่ 5 เป็น ....
-    if (explicitLines.length > 4) {
-      const first4 = explicitLines.slice(0, 4).join('\n');
-      return `${highlightMatch(first4, rawQuery)}\n<span class="pattern-more-dots">....</span>`;
-    }
-
-    // กรณีมี <= 4 บรรทัด \n แต่ข้อความยาวจนขึ้นบรรทัดอัตโนมัติเกิน 4 บรรทัด
-    if (!lineMeasureEl) {
-      lineMeasureEl = document.createElement('div');
-      lineMeasureEl.style.position = 'fixed';
-      lineMeasureEl.style.left = '-99999px';
-      lineMeasureEl.style.top = '0';
-      lineMeasureEl.style.visibility = 'hidden';
-      lineMeasureEl.style.pointerEvents = 'none';
-      lineMeasureEl.style.whiteSpace = 'pre-wrap';
-      lineMeasureEl.style.wordBreak = 'break-word';
-      document.body.appendChild(lineMeasureEl);
-    }
-
-    const refWidth = referenceEl && referenceEl.clientWidth > 60 ? referenceEl.clientWidth : 340;
-    const cs = referenceEl ? window.getComputedStyle(referenceEl) : null;
-    const fontSize = cs ? parseFloat(cs.fontSize) || 12.5 : 12.5;
-    const lineHeight = cs && parseFloat(cs.lineHeight) ? parseFloat(cs.lineHeight) : fontSize * 1.6;
-    const padX = cs ? (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 24;
-
-    lineMeasureEl.style.width = `${Math.max(80, refWidth - padX)}px`;
-    lineMeasureEl.style.fontSize = `${fontSize}px`;
-    lineMeasureEl.style.lineHeight = `${lineHeight}px`;
-
-    // หาจุดตัดตัวอักษรที่อยู่ใน 4 บรรทัดแรกแบบไม่ตัดกลางคำ/สระให้แหว่ง
-    let cutIdx = text.length;
-    for (let i = 1; i <= text.length; i++) {
-      lineMeasureEl.textContent = text.slice(0, i);
-      const lines = Math.round(lineMeasureEl.getBoundingClientRect().height / lineHeight);
-      if (lines > 4) {
-        cutIdx = i - 1;
-        break;
+    for (const para of paragraphs) {
+      if (para.length === 0) {
+        lines.push('');
+        continue;
+      }
+      let cursor = 0;
+      while (cursor < para.length) {
+        lines.push(para.slice(cursor, cursor + charsPerLine));
+        cursor += charsPerLine;
       }
     }
-
-    if (cutIdx >= text.length) {
-      return highlightMatch(text, rawQuery);
-    }
-
-    const previewText = text.slice(0, cutIdx).replace(/\s+$/, '');
-    return `${highlightMatch(previewText, rawQuery)}\n<span class="pattern-more-dots">....</span>`;
+    return lines;
   }
 
   function copyTextToClipboard(text, btnEl, event) {
@@ -1462,14 +1406,16 @@
       return;
     }
 
-    const list = patternParts[currentPatternPart] || [];
-    list.unshift({
+    if (!Array.isArray(patternParts[currentPatternPart])) {
+      patternParts[currentPatternPart] = [];
+    }
+
+    patternParts[currentPatternPart].unshift({
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       title: title || 'ไม่มีหัวข้อ',
       content,
       folded: true
     });
-    patternParts[currentPatternPart] = list;
     savePatternParts();
 
     titleEl.value = '';
@@ -1546,20 +1492,19 @@
       return;
     }
 
-    const existingCardContent = listEl.querySelector('.pattern-card-content');
-    const refWidth = existingCardContent && existingCardContent.clientWidth > 60
-      ? existingCardContent.clientWidth
-      : Math.max(316, (listEl.clientWidth || 1200) / 3 - 36);
-
     listEl.innerHTML = filtered.map(item => {
-      const contentStr = item.content || '';
-      const lineCount = getContentLineCount(contentStr, { clientWidth: refWidth + 24 });
-      const needsFold = lineCount > 4;
+      const contentStr = String(item.content || '');
+      const displayLines = splitIntoDisplayLines(contentStr, 42);
+      const needsFold = displayLines.length > 4;
       const isFolded = needsFold ? Boolean(item.folded) : false;
 
-      const bodyHtml = isFolded
-        ? getFourLinesPlusDotsHtml(contentStr, rawQuery, { clientWidth: refWidth + 24 })
-        : highlightMatch(contentStr, rawQuery);
+      let bodyHtml;
+      if (isFolded) {
+        const firstFourText = displayLines.slice(0, 4).join('\n');
+        bodyHtml = `${highlightMatch(firstFourText, rawQuery)}\n<span class="pattern-more-dots">....</span>`;
+      } else {
+        bodyHtml = highlightMatch(contentStr, rawQuery);
+      }
 
       const foldBtnHtml = needsFold
         ? `<button class="note-mini-btn" onclick="toggleFoldPatternItem('${item.id}', event)">${isFolded ? 'กาง' : 'พับ'}</button>`
@@ -1583,12 +1528,6 @@
       `;
     }).join('');
   }
-
-  window.addEventListener('resize', () => {
-    if (document.getElementById('patternFullscreen')?.classList.contains('open')) {
-      renderPatternList();
-    }
-  });
 
   /* ================== โน๊ตหน้างาน (ลิ้นชักด้านขวา + ไฮไลท์) ================== */
   function toggleWorkDrawer() {
