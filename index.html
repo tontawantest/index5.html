@@ -753,6 +753,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    flex-wrap: wrap;
   }
   .part-tab-btn {
     background: #0f1c2e;
@@ -1007,6 +1008,9 @@
           <button class="part-tab-btn active" id="partTab1" onclick="switchPatternPart('PART1')">PART1</button>
           <button class="part-tab-btn" id="partTab2" onclick="switchPatternPart('PART2')">PART2</button>
           <button class="part-tab-btn" id="partTab3" onclick="switchPatternPart('PART3')">PART3</button>
+          <button class="part-tab-btn" id="partTab4" onclick="switchPatternPart('PART4')">PART4</button>
+          <button class="part-tab-btn" id="partTab5" onclick="switchPatternPart('PART5')">PART5</button>
+          <button class="part-tab-btn" id="partTab6" onclick="switchPatternPart('PART6')">PART6</button>
         </div>
       </div>
       <button class="drawer-close" onclick="closePatternFullscreen()">✕ ปิด Patternใช้งาน</button>
@@ -1135,6 +1139,8 @@
   const LEGACY_NOTES_KEY = 'myMultiNotes5_v1';
   const STORAGE_PATTERN_PARTS_KEY = 'myMultiPatternParts5_v1';
 
+  const PATTERN_PART_KEYS = ['PART1', 'PART2', 'PART3', 'PART4', 'PART5', 'PART6'];
+
   const defaultSites = [
     { name: "BAPEZADU", url: "https://bapezadu.com/register" },
     { name: "NUFIVEVA", url: "https://nufiveva.com/register" },
@@ -1187,16 +1193,17 @@
   }
 
   function loadInitialPatternParts() {
+    const empty = {};
+    PATTERN_PART_KEYS.forEach(key => { empty[key] = []; });
+
     const saved = localStorage.getItem(STORAGE_PATTERN_PARTS_KEY);
     if (saved) {
       const parsed = safeParseJson(saved, {});
-      return {
-        PART1: Array.isArray(parsed.PART1) ? parsed.PART1.map(normalizeItem) : [],
-        PART2: Array.isArray(parsed.PART2) ? parsed.PART2.map(normalizeItem) : [],
-        PART3: Array.isArray(parsed.PART3) ? parsed.PART3.map(normalizeItem) : []
-      };
+      PATTERN_PART_KEYS.forEach(key => {
+        empty[key] = Array.isArray(parsed[key]) ? parsed[key].map(normalizeItem) : [];
+      });
     }
-    return { PART1: [], PART2: [], PART3: [] };
+    return empty;
   }
 
   let workNotes = loadInitialWorkNotes();
@@ -1381,8 +1388,8 @@
   }
 
   function switchPatternPart(partName) {
-    currentPatternPart = ['PART1', 'PART2', 'PART3'].includes(partName) ? partName : 'PART1';
-    ['PART1', 'PART2', 'PART3'].forEach((p, idx) => {
+    currentPatternPart = PATTERN_PART_KEYS.includes(partName) ? partName : 'PART1';
+    PATTERN_PART_KEYS.forEach((p, idx) => {
       const btn = document.getElementById(`partTab${idx + 1}`);
       if (btn) btn.classList.toggle('active', p === currentPatternPart);
     });
