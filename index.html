@@ -1079,7 +1079,7 @@
     box-shadow: 0 12px 32px var(--drawer-shadow);
     border-radius: 12px;
     width: 92%;
-    max-width: 520px;
+    max-width: 660px;
     padding: 20px;
     color: var(--text-main);
   }
@@ -1227,14 +1227,15 @@
   }
   .modal-textarea {
     width: 100%;
-    min-height: 110px;
+    min-height: 240px;
+    max-height: 62vh;
     background: var(--bg-input);
     border: 1px solid var(--accent-border);
     color: var(--text-main);
-    padding: 8px 10px;
+    padding: 10px 12px;
     border-radius: 6px;
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.55;
     resize: vertical;
     outline: none;
   }
@@ -1308,7 +1309,7 @@
     position: fixed;
     top: 46px;
     right: 0;
-    width: 700px;
+    width: 840px;
     max-width: 100vw;
     height: calc(100vh - 46px);
     background: var(--bg-elevated);
@@ -1389,6 +1390,32 @@
     flex-direction: column;
     gap: 8px;
     margin-top: 2px;
+  }
+  .note-field-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--accent-text);
+    margin-bottom: 4px;
+  }
+  .note-date-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .note-date-input {
+    flex: 1;
+    background: var(--bg-input);
+    border: 1px solid var(--accent-border);
+    color: var(--text-main);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    outline: none;
+    user-select: text;
+  }
+  .note-date-input:focus {
+    border-color: var(--accent);
   }
   .note-title-input {
     width: 100%;
@@ -1541,7 +1568,7 @@
     line-height: 1.6;
     white-space: pre-wrap;
     word-break: break-word;
-    max-height: 520px;
+    max-height: 740px;
     overflow-y: auto;
     border-top: 1px solid var(--accent-border-subtle);
     background: var(--bg-inner);
@@ -1690,6 +1717,13 @@
           <button type="button" class="note-mini-btn" id="toggleWorkComposerBtn" onclick="toggleWorkNoteComposer(event)">+เพิ่ม</button>
         </div>
         <div class="note-composer-fields">
+          <div>
+            <label class="note-field-label" for="noteDateInput">วันที่ประกาศ</label>
+            <div class="note-date-row">
+              <input type="text" class="note-date-input" id="noteDateInput" placeholder="เช่น 17/12/2026 00:19">
+              <button type="button" class="note-mini-btn" onclick="setNewNoteDateNow()">เวลาปัจจุบัน</button>
+            </div>
+          </div>
           <input type="text" class="note-title-input" id="noteTitleInput" placeholder="หัวข้อของโน๊ตหน้างาน...">
           <textarea class="note-content-input" id="noteContentInput" placeholder="ข้อความที่จะโน๊ต..."></textarea>
           <div style="display:flex; justify-content:flex-end;">
@@ -1832,6 +1866,21 @@
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
     return `${d}/${m}/${y} ${hh}:${mm}`;
+  }
+
+  function syncNewNoteDateInput(forceNow = false) {
+    const dateInput = document.getElementById('noteDateInput');
+    if (!dateInput) return;
+    if (forceNow || !dateInput.value.trim()) {
+      dateInput.value = formatNowThaiDateTime();
+    }
+  }
+
+  function setNewNoteDateNow() {
+    const dateInput = document.getElementById('noteDateInput');
+    if (!dateInput) return;
+    dateInput.value = formatNowThaiDateTime();
+    dateInput.focus();
   }
 
   let currentTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'cyber';
@@ -2436,6 +2485,7 @@
     const noteDrawer = document.getElementById('noteDrawer');
     noteDrawer.classList.remove('collapsed');
     updateCollapseBtnText();
+    syncNewNoteDateInput(false);
     noteDrawer.classList.add('open');
     syncTopActiveStates();
     renderWorkNotes();
@@ -2468,6 +2518,7 @@
     const isCollapsed = composer.classList.toggle('collapsed');
     if (btn) btn.textContent = isCollapsed ? '+เพิ่ม' : 'ปิด';
     if (!isCollapsed) {
+      syncNewNoteDateInput(false);
       setTimeout(() => document.getElementById('noteTitleInput')?.focus(), 30);
     }
   }
@@ -2477,8 +2528,10 @@
   }
 
   function addWorkNote() {
+    const dateEl = document.getElementById('noteDateInput');
     const titleEl = document.getElementById('noteTitleInput');
     const contentEl = document.getElementById('noteContentInput');
+    const announcedAt = (dateEl?.value || '').trim() || formatNowThaiDateTime();
     const title = titleEl.value.trim();
     const content = contentEl.value.trim();
 
@@ -2491,13 +2544,14 @@
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       title: title || 'ไม่มีหัวข้อ',
       content,
-      createdAt: formatNowThaiDateTime(),
+      createdAt: announcedAt,
       folded: true
     });
     saveWorkNotes();
 
     titleEl.value = '';
     contentEl.value = '';
+    if (dateEl) dateEl.value = formatNowThaiDateTime();
     renderWorkNotes();
   }
 
@@ -2848,6 +2902,7 @@
   }
 
   applyTheme(currentTheme);
+  syncNewNoteDateInput(true);
   renderSplitView();
   renderWorkNotes();
   renderPartTabs();
