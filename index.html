@@ -1361,6 +1361,35 @@
     color: var(--text-muted);
     opacity: 0.9;
   }
+  .note-composer {
+    background: var(--bg-elevated);
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .note-composer.collapsed {
+    gap: 0;
+    padding: 7px 10px;
+  }
+  .note-composer.collapsed .note-composer-fields {
+    display: none;
+  }
+  .note-composer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .note-composer-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 2px;
+  }
   .note-title-input {
     width: 100%;
     background: var(--bg-input);
@@ -1655,10 +1684,18 @@
           <button class="note-mini-btn" onclick="setAllWorkNotesFolded(false)">กางทั้งหมด</button>
         </div>
       </div>
-      <input type="text" class="note-title-input" id="noteTitleInput" placeholder="หัวข้อของโน๊ตหน้างาน...">
-      <textarea class="note-content-input" id="noteContentInput" placeholder="ข้อความที่จะโน๊ต..."></textarea>
-      <div style="display:flex; justify-content:flex-end;">
-        <button class="btn-top primary" onclick="addWorkNote()">+ เพิ่มโน๊ตหน้างาน</button>
+      <div class="note-composer collapsed" id="workNoteComposer">
+        <div class="note-composer-head" onclick="toggleWorkNoteComposer()">
+          <span style="font-size: 12px; font-weight: 600; color: var(--accent-text);">เพิ่มโน๊ตหน้างานใหม่</span>
+          <button type="button" class="note-mini-btn" id="toggleWorkComposerBtn" onclick="toggleWorkNoteComposer(event)">+เพิ่ม</button>
+        </div>
+        <div class="note-composer-fields">
+          <input type="text" class="note-title-input" id="noteTitleInput" placeholder="หัวข้อของโน๊ตหน้างาน...">
+          <textarea class="note-content-input" id="noteContentInput" placeholder="ข้อความที่จะโน๊ต..."></textarea>
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="btn-top primary" onclick="addWorkNote()">+ เพิ่มโน๊ตหน้างาน</button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="note-list" id="noteList"></div>
@@ -2423,6 +2460,18 @@
     }
   }
 
+  function toggleWorkNoteComposer(event) {
+    if (event) event.stopPropagation();
+    const composer = document.getElementById('workNoteComposer');
+    const btn = document.getElementById('toggleWorkComposerBtn');
+    if (!composer) return;
+    const isCollapsed = composer.classList.toggle('collapsed');
+    if (btn) btn.textContent = isCollapsed ? '+เพิ่ม' : 'ปิด';
+    if (!isCollapsed) {
+      setTimeout(() => document.getElementById('noteTitleInput')?.focus(), 30);
+    }
+  }
+
   function saveWorkNotes() {
     localStorage.setItem(STORAGE_WORK_NOTES_KEY, JSON.stringify(workNotes));
   }
@@ -2515,7 +2564,7 @@
     }
 
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="note-empty">${workNotes.length === 0 ? 'ยังไม่มีโน๊ตหน้างาน กรอกหัวข้อและข้อความด้านบนแล้วกด "+ เพิ่มโน๊ตหน้างาน"' : 'ไม่พบโน้ตที่ตรงกับคำค้นหา'}</div>`;
+      listEl.innerHTML = `<div class="note-empty">${workNotes.length === 0 ? 'ยังไม่มีโน๊ตหน้างาน กด "+เพิ่ม" ที่กล่องเพิ่มโน๊ตหน้างานด้านบนได้เลย' : 'ไม่พบโน้ตที่ตรงกับคำค้นหา'}</div>`;
       return;
     }
 
