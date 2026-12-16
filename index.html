@@ -1,2913 +1,1365 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TEST</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><g transform=%22translate(50,50)%22><ellipse cx=%220%22 cy=%22-30%22 rx=%229%22 ry=%2218%22 fill=%22%23FACC15%22/><ellipse cx=%220%22 cy=%2230%22 rx=%229%22 ry=%2218%22 fill=%22%23FACC15%22/><ellipse cx=%22-30%22 cy=%220%22 rx=%2218%22 ry=%229%22 fill=%22%23FACC15%22/><ellipse cx=%2230%22 cy=%220%22 rx=%2218%22 ry=%229%22 fill=%22%23FACC15%22/><ellipse cx=%22-21%22 cy=%22-21%22 rx=%229%22 ry=%2218%22 transform=%22rotate(-45 -21 -21)%22 fill=%22%23F59E0B%22/><ellipse cx=%2221%22 cy=%22-21%22 rx=%229%22 ry=%2218%22 transform=%22rotate(45 21 -21)%22 fill=%22%23F59E0B%22/><ellipse cx=%22-21%22 cy=%2221%22 rx=%229%22 ry=%2218%22 transform=%22rotate(45 -21 21)%22 fill=%22%23F59E0B%22/><ellipse cx=%2221%22 cy=%2221%22 rx=%229%22 ry=%2218%22 transform=%22rotate(-45 21 21)%22 fill=%22%23F59E0B%22/><circle cx=%220%22 cy=%220%22 r=%2216%22 fill=%22%2378350F%22 stroke=%22%23451A03%22 stroke-width=%223%22/><circle cx=%22-4%22 cy=%22-4%22 r=%223%22 fill=%22%2392400E%22/><circle cx=%225%22 cy=%22-2%22 r=%222.5%22 fill=%22%2392400E%22/><circle cx=%22-2%22 cy=%225%22 r=%222.5%22 fill=%22%2392400E%22/><circle cx=%224%22 cy=%224%22 r=%222%22 fill=%22%2392400E%22/></g></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root,
-  [data-theme="cyber"] {
-    --bg-app: #060b14;
-    --bg-elevated: #0b1322;
-    --bg-surface: #0f1c2e;
-    --bg-card: #0b1322;
-    --bg-card-top: rgba(74, 222, 128, 0.06);
-    --bg-inner: #080e1a;
-    --bg-input: #060b14;
-    --bg-search: #071d18;
-    --bg-note-search: #071926;
-    --text-main: #f8fafc;
-    --text-soft: #cbd5e1;
-    --text-muted: #94a3b8;
-    --text-content: #e2e8f0;
-    --accent: #00f0ff;
-    --accent-soft: rgba(0, 240, 255, 0.25);
-    --accent-glow: rgba(0, 240, 255, 0.35);
-    --accent-text: #86efac;
-    --accent-heading: #bbf7d0;
-    --accent-border: rgba(134, 239, 172, 0.32);
-    --accent-border-subtle: rgba(134, 239, 172, 0.16);
-    --btn-bg: #0f1c2e;
-    --btn-text: #e0f2fe;
-    --btn-border: rgba(56, 189, 248, 0.35);
-    --btn-hover-bg: #162a45;
-    --btn-tool-bg: #0284c7;
-    --btn-tool-text: #ffffff;
-    --btn-tool-border: #38bdf8;
-    --btn-mv-bg: #e0f2fe;
-    --btn-mv-text: #0c4a6e;
-    --btn-mv-border: #7dd3fc;
-    --btn-mv-active-bg: #bae6fd;
-    --btn-mv-active-text: #082f49;
-    --btn-work-bg: #ffedd5;
-    --btn-work-text: #7c2d12;
-    --btn-work-border: #fdba74;
-    --btn-work-active-bg: #fed7aa;
-    --btn-work-active-text: #431407;
-    --btn-primary-bg: #00f0ff;
-    --btn-primary-text: #04101c;
-    --btn-primary-border: #67e8f9;
-    --tab-active-bg: #bbf7d0;
-    --tab-active-border: #4ade80;
-    --tab-active-text: #052e16;
-    --badge-bg: rgba(74, 222, 128, 0.12);
-    --badge-border: rgba(74, 222, 128, 0.35);
-    --search-border: #4ade80;
-    --search-badge-bg: #86efac;
-    --search-badge-text: #052e16;
-    --search-ph: #a7f3d0;
-    --hl-bg: #facc15;
-    --hl-text: #090d16;
-    --copy-bg: #064e3b;
-    --copy-text: #a7f3d0;
-    --copy-border: #34d399;
-    --copy-hover-bg: #34d399;
-    --copy-hover-text: #022c22;
-    --card-neon-border: rgba(0, 240, 255, 0.45);
-    --card-neon-glow: rgba(0, 240, 255, 0.12);
-    --footer-text: #7dd3fc;
-    --modal-backdrop: rgba(2, 6, 14, 0.8);
-    --modal-bg: #0c1626;
-    --drawer-shadow: rgba(0, 240, 255, 0.25);
-    --date-bg: rgba(251, 191, 36, 0.12);
-    --date-border: rgba(251, 191, 36, 0.3);
-    --date-text: #fbbf24;
-  }
-
-  [data-theme="charcoal-sage"] {
-    --bg-app: #111418;
-    --bg-elevated: #171c20;
-    --bg-surface: #1d2428;
-    --bg-card: #181e1c;
-    --bg-card-top: rgba(134, 199, 163, 0.08);
-    --bg-inner: #131816;
-    --bg-input: #101417;
-    --bg-search: #15211c;
-    --bg-note-search: #142024;
-    --text-main: #e7ece9;
-    --text-soft: #c5d0ca;
-    --text-muted: #93a19a;
-    --text-content: #dce4df;
-    --accent: #86c7a3;
-    --accent-soft: rgba(134, 199, 163, 0.25);
-    --accent-glow: rgba(134, 199, 163, 0.25);
-    --accent-text: #9ad4b4;
-    --accent-heading: #b8e3cb;
-    --accent-border: rgba(134, 199, 163, 0.32);
-    --accent-border-subtle: rgba(134, 199, 163, 0.16);
-    --btn-bg: #1e2629;
-    --btn-text: #e2ebe6;
-    --btn-border: rgba(134, 199, 163, 0.35);
-    --btn-hover-bg: #273236;
-    --btn-tool-bg: #2f6b53;
-    --btn-tool-text: #f0fdf4;
-    --btn-tool-border: #68b090;
-    --btn-mv-bg: #dcebe3;
-    --btn-mv-text: #163326;
-    --btn-mv-border: #86c7a3;
-    --btn-mv-active-bg: #c2dfd0;
-    --btn-mv-active-text: #0f261b;
-    --btn-work-bg: #efe3d2;
-    --btn-work-text: #4a2e14;
-    --btn-work-border: #d4b48c;
-    --btn-work-active-bg: #e4d2b8;
-    --btn-work-active-text: #38210c;
-    --btn-primary-bg: #86c7a3;
-    --btn-primary-text: #0d1d15;
-    --btn-primary-border: #a3d9bc;
-    --tab-active-bg: #a4d4b9;
-    --tab-active-border: #76be96;
-    --tab-active-text: #0e2419;
-    --badge-bg: rgba(134, 199, 163, 0.14);
-    --badge-border: rgba(134, 199, 163, 0.35);
-    --search-border: #76be96;
-    --search-badge-bg: #9ad4b4;
-    --search-badge-text: #0e2419;
-    --search-ph: #b8e3cb;
-    --hl-bg: #e2c06b;
-    --hl-text: #1a1507;
-    --copy-bg: #1d4233;
-    --copy-text: #b8e3cb;
-    --copy-border: #68b090;
-    --copy-hover-bg: #76be96;
-    --copy-hover-text: #0d1d15;
-    --card-neon-border: rgba(134, 199, 163, 0.4);
-    --card-neon-glow: rgba(134, 199, 163, 0.12);
-    --footer-text: #9ecbb3;
-    --modal-backdrop: rgba(8, 11, 14, 0.78);
-    --modal-bg: #171d21;
-    --drawer-shadow: rgba(0, 0, 0, 0.45);
-    --date-bg: rgba(226, 192, 107, 0.14);
-    --date-border: rgba(226, 192, 107, 0.35);
-    --date-text: #e7c97c;
-  }
-
-  [data-theme="slate-teal"] {
-    --bg-app: #0e151f;
-    --bg-elevated: #141e2c;
-    --bg-surface: #1b283a;
-    --bg-card: #15202e;
-    --bg-card-top: rgba(107, 184, 196, 0.08);
-    --bg-inner: #101924;
-    --bg-input: #0c131c;
-    --bg-search: #12242d;
-    --bg-note-search: #12232c;
-    --text-main: #dce6f0;
-    --text-soft: #b9cadb;
-    --text-muted: #889cb0;
-    --text-content: #d0dde9;
-    --accent: #6bb8c4;
-    --accent-soft: rgba(107, 184, 196, 0.25);
-    --accent-glow: rgba(107, 184, 196, 0.25);
-    --accent-text: #8fd0da;
-    --accent-heading: #b4e1e8;
-    --accent-border: rgba(107, 184, 196, 0.32);
-    --accent-border-subtle: rgba(107, 184, 196, 0.16);
-    --btn-bg: #1c2a3d;
-    --btn-text: #dceaf5;
-    --btn-border: rgba(107, 184, 196, 0.35);
-    --btn-hover-bg: #24364e;
-    --btn-tool-bg: #2d6a7a;
-    --btn-tool-text: #f0f9ff;
-    --btn-tool-border: #6bb8c4;
-    --btn-mv-bg: #d9eef2;
-    --btn-mv-text: #10323a;
-    --btn-mv-border: #8fd0da;
-    --btn-mv-active-bg: #bfe2e8;
-    --btn-mv-active-text: #0b242a;
-    --btn-work-bg: #f0e4d6;
-    --btn-work-text: #473018;
-    --btn-work-border: #d4b692;
-    --btn-work-active-bg: #e5d4bf;
-    --btn-work-active-text: #36230f;
-    --btn-primary-bg: #6bb8c4;
-    --btn-primary-text: #091b20;
-    --btn-primary-border: #97ccd4;
-    --tab-active-bg: #9ed4dd;
-    --tab-active-border: #6bb8c4;
-    --tab-active-text: #0b2329;
-    --badge-bg: rgba(107, 184, 196, 0.14);
-    --badge-border: rgba(107, 184, 196, 0.35);
-    --search-border: #6bb8c4;
-    --search-badge-bg: #8fd0da;
-    --search-badge-text: #0b2329;
-    --search-ph: #b4e1e8;
-    --hl-bg: #e5c36a;
-    --hl-text: #191507;
-    --copy-bg: #1a404a;
-    --copy-text: #b4e1e8;
-    --copy-border: #6bb8c4;
-    --copy-hover-bg: #6bb8c4;
-    --copy-hover-text: #091b20;
-    --card-neon-border: rgba(107, 184, 196, 0.42);
-    --card-neon-glow: rgba(107, 184, 196, 0.12);
-    --footer-text: #95cbd4;
-    --modal-backdrop: rgba(7, 12, 18, 0.78);
-    --modal-bg: #15202e;
-    --drawer-shadow: rgba(0, 0, 0, 0.45);
-    --date-bg: rgba(229, 195, 106, 0.14);
-    --date-border: rgba(229, 195, 106, 0.35);
-    --date-text: #e9cc7e;
-  }
-
-  [data-theme="paper-olive"] {
-    --bg-app: #ebf0ec;
-    --bg-elevated: #f5f8f6;
-    --bg-surface: #e3ebe5;
-    --bg-card: #f7faf8;
-    --bg-card-top: rgba(47, 111, 78, 0.08);
-    --bg-inner: #f1f6f3;
-    --bg-input: #ffffff;
-    --bg-search: #eef5f0;
-    --bg-note-search: #edf4f2;
-    --text-main: #1e2923;
-    --text-soft: #36463d;
-    --text-muted: #5f7268;
-    --text-content: #24312a;
-    --accent: #2f6f4e;
-    --accent-soft: rgba(47, 111, 78, 0.22);
-    --accent-glow: rgba(47, 111, 78, 0.18);
-    --accent-text: #275e42;
-    --accent-heading: #1f4f37;
-    --accent-border: rgba(47, 111, 78, 0.28);
-    --accent-border-subtle: rgba(47, 111, 78, 0.14);
-    --btn-bg: #eef4f0;
-    --btn-text: #1e2d25;
-    --btn-border: rgba(47, 111, 78, 0.32);
-    --btn-hover-bg: #dde9e2;
-    --btn-tool-bg: #2f6f4e;
-    --btn-tool-text: #ffffff;
-    --btn-tool-border: #25593e;
-    --btn-mv-bg: #dceae2;
-    --btn-mv-text: #193b2a;
-    --btn-mv-border: #8eb8a1;
-    --btn-mv-active-bg: #c6dcd0;
-    --btn-mv-active-text: #112b1e;
-    --btn-work-bg: #f5e9d8;
-    --btn-work-text: #593818;
-    --btn-work-border: #d9bc94;
-    --btn-work-active-bg: #ebd8be;
-    --btn-work-active-text: #42280f;
-    --btn-primary-bg: #2f6f4e;
-    --btn-primary-text: #ffffff;
-    --btn-primary-border: #25593e;
-    --tab-active-bg: #2f6f4e;
-    --tab-active-border: #25593e;
-    --tab-active-text: #ffffff;
-    --badge-bg: rgba(47, 111, 78, 0.12);
-    --badge-border: rgba(47, 111, 78, 0.28);
-    --search-border: #2f6f4e;
-    --search-badge-bg: #2f6f4e;
-    --search-badge-text: #ffffff;
-    --search-ph: #4b6959;
-    --hl-bg: #fde68a;
-    --hl-text: #292004;
-    --copy-bg: #e1efe7;
-    --copy-text: #1f5237;
-    --copy-border: #5a9475;
-    --copy-hover-bg: #2f6f4e;
-    --copy-hover-text: #ffffff;
-    --card-neon-border: rgba(47, 111, 78, 0.35);
-    --card-neon-glow: rgba(47, 111, 78, 0.1);
-    --footer-text: #3e6350;
-    --modal-backdrop: rgba(20, 29, 24, 0.55);
-    --modal-bg: #f8fbf9;
-    --drawer-shadow: rgba(24, 38, 30, 0.2);
-    --date-bg: rgba(180, 125, 25, 0.12);
-    --date-border: rgba(180, 125, 25, 0.3);
-    --date-text: #8c5a08;
-  }
-
-  [data-theme="sand-espresso"] {
-    --bg-app: #ede8df;
-    --bg-elevated: #f5f2ec;
-    --bg-surface: #e5dfd3;
-    --bg-card: #f6f3ec;
-    --bg-card-top: rgba(140, 88, 58, 0.08);
-    --bg-inner: #f0ece3;
-    --bg-input: #ffffff;
-    --bg-search: #f3eee4;
-    --bg-note-search: #f2ede3;
-    --text-main: #2a211b;
-    --text-soft: #46382f;
-    --text-muted: #6e5c50;
-    --text-content: #312720;
-    --accent: #8c583a;
-    --accent-soft: rgba(140, 88, 58, 0.22);
-    --accent-glow: rgba(140, 88, 58, 0.18);
-    --accent-text: #78492e;
-    --accent-heading: #5e3721;
-    --accent-border: rgba(140, 88, 58, 0.28);
-    --accent-border-subtle: rgba(140, 88, 58, 0.14);
-    --btn-bg: #f1ece2;
-    --btn-text: #2e241d;
-    --btn-border: rgba(140, 88, 58, 0.32);
-    --btn-hover-bg: #e5ddd0;
-    --btn-tool-bg: #8c583a;
-    --btn-tool-text: #fffaf5;
-    --btn-tool-border: #70442b;
-    --btn-mv-bg: #e3ebe6;
-    --btn-mv-text: #1c3829;
-    --btn-mv-border: #96b8a5;
-    --btn-mv-active-bg: #cfe0d6;
-    --btn-mv-active-text: #12261c;
-    --btn-work-bg: #f5e6d3;
-    --btn-work-text: #5c3416;
-    --btn-work-border: #d9b68e;
-    --btn-work-active-bg: #ebd4b7;
-    --btn-work-active-text: #45250e;
-    --btn-primary-bg: #8c583a;
-    --btn-primary-text: #fffaf5;
-    --btn-primary-border: #70442b;
-    --tab-active-bg: #8c583a;
-    --tab-active-border: #70442b;
-    --tab-active-text: #fffaf5;
-    --badge-bg: rgba(140, 88, 58, 0.12);
-    --badge-border: rgba(140, 88, 58, 0.28);
-    --search-border: #8c583a;
-    --search-badge-bg: #8c583a;
-    --search-badge-text: #fffaf5;
-    --search-ph: #755e4f;
-    --hl-bg: #fde68a;
-    --hl-text: #292004;
-    --copy-bg: #efe5dc;
-    --copy-text: #683e26;
-    --copy-border: #b58467;
-    --copy-hover-bg: #8c583a;
-    --copy-hover-text: #fffaf5;
-    --card-neon-border: rgba(140, 88, 58, 0.35);
-    --card-neon-glow: rgba(140, 88, 58, 0.1);
-    --footer-text: #6e4a35;
-    --modal-backdrop: rgba(31, 23, 18, 0.55);
-    --modal-bg: #f8f6f1;
-    --drawer-shadow: rgba(42, 33, 27, 0.2);
-    --date-bg: rgba(140, 88, 58, 0.12);
-    --date-border: rgba(140, 88, 58, 0.28);
-    --date-text: #78492e;
-  }
-
-  * {
-    box-sizing: border-box;
-    font-family: 'Prompt', sans-serif;
-  }
-  body {
-    margin: 0;
-    padding: 0;
-    background-color: var(--bg-app);
-    color: var(--text-main);
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    user-select: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  /* ไฮไลท์คำที่ค้นหา */
-  mark.search-hl {
-    background-color: var(--hl-bg);
-    color: var(--hl-text);
-    font-weight: 600;
-    padding: 0 3px;
-    border-radius: 3px;
-  }
-
-  /* แถบควบคุมด้านบนสุด */
-  .top-bar {
-    height: 46px;
-    background: var(--bg-elevated);
-    border-bottom: 1px solid var(--accent-soft);
-    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
-    padding: 0 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-shrink: 0;
-    position: relative;
-    z-index: 980;
-  }
-  .top-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--accent-text);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-  .top-hint {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 400;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .top-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-  }
-  .btn-top {
-    background: var(--btn-bg);
-    color: var(--btn-text);
-    border: 1px solid var(--btn-border);
-    border-radius: 6px;
-    padding: 5px 12px;
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.18s;
-    white-space: nowrap;
-  }
-  .btn-top:hover {
-    background: var(--btn-hover-bg);
-    border-color: var(--accent);
-  }
-  .btn-top.tool {
-    background: var(--btn-tool-bg);
-    color: var(--btn-tool-text);
-    border-color: var(--btn-tool-border);
-    font-weight: 600;
-  }
-  .btn-top.tool:hover {
-    filter: brightness(1.06);
-  }
-  .btn-top.cat-multiview {
-    background: var(--btn-mv-bg);
-    color: var(--btn-mv-text);
-    border: 1px solid var(--btn-mv-border);
-    font-weight: 600;
-    opacity: 0.92;
-  }
-  .btn-top.cat-multiview:hover,
-  .btn-top.cat-multiview.active {
-    background: var(--btn-mv-active-bg);
-    color: var(--btn-mv-active-text);
-    border-color: var(--accent);
-    opacity: 1;
-  }
-  .btn-top.cat-work {
-    background: var(--btn-work-bg);
-    color: var(--btn-work-text);
-    border: 1px solid var(--btn-work-border);
-    font-weight: 600;
-    opacity: 0.9;
-  }
-  .btn-top.cat-work:hover,
-  .btn-top.cat-work.active {
-    background: var(--btn-work-active-bg);
-    color: var(--btn-work-active-text);
-    border-color: var(--accent);
-    opacity: 1;
-  }
-  .btn-top.primary {
-    background: var(--btn-primary-bg);
-    color: var(--btn-primary-text);
-    border-color: var(--btn-primary-border);
-    font-weight: 600;
-  }
-  .btn-top.primary:hover {
-    filter: brightness(1.05);
-  }
-  .btn-top.danger {
-    background: #dc2626;
-    color: #ffffff;
-    border-color: #f87171;
-    font-weight: 600;
-  }
-  .btn-top.danger:hover {
-    background: #ef4444;
-  }
-  .btn-theme-gear {
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    margin-left: 2px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    line-height: 1;
-    border-radius: 7px;
-    background: var(--btn-bg);
-    color: var(--accent-text);
-    border: 1px solid var(--accent-border);
-    cursor: pointer;
-    transition: all 0.18s;
-  }
-  .btn-theme-gear:hover {
-    background: var(--btn-hover-bg);
-    border-color: var(--accent);
-    transform: rotate(25deg);
-  }
-
-  /* หน้าหลัก: Patternใช้งาน */
-  .pattern-main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    height: calc(100vh - 46px);
-    width: 100%;
-    background: var(--bg-app);
-    overflow: hidden;
-  }
-  .pattern-topbar {
-    background: var(--bg-elevated);
-    border-bottom: 1px solid var(--accent-border);
-    padding: 10px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-shrink: 0;
-    flex-wrap: wrap;
-  }
-  .pattern-topbar-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    flex: 1;
-    min-width: 240px;
-  }
-  .pattern-main-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--accent-text);
-  }
-  .part-tabs {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .part-tab-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    background: var(--btn-bg);
-    border: 1px solid var(--accent-border);
-    border-radius: 6px;
-    padding: 2px 4px 2px 10px;
-    transition: all 0.15s;
-  }
-  .part-tab-wrap:hover {
-    border-color: var(--accent);
-  }
-  .part-tab-wrap.active {
-    background: var(--tab-active-bg);
-    border-color: var(--tab-active-border);
-  }
-  .part-tab-btn {
-    background: transparent;
-    color: var(--text-soft);
-    border: none;
-    padding: 3px 4px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .part-tab-wrap.active .part-tab-btn {
-    color: var(--tab-active-text);
-  }
-  .part-tab-del {
-    background: transparent;
-    color: var(--text-muted);
-    border: none;
-    border-radius: 4px;
-    padding: 1px 5px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    line-height: 1.3;
-  }
-  .part-tab-del:hover {
-    background: #ef4444;
-    color: #ffffff;
-  }
-  .part-tab-wrap.active .part-tab-del {
-    color: var(--tab-active-text);
-  }
-  .part-tab-wrap.active .part-tab-del:hover {
-    background: #dc2626;
-    color: #ffffff;
-  }
-  .part-add-btn {
-    background: var(--badge-bg);
-    color: var(--accent-text);
-    border: 1px dashed var(--accent-border);
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .part-add-btn:hover {
-    border-style: solid;
-    border-color: var(--accent);
-  }
-  .part-rename-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    background: var(--bg-elevated);
-    border: 1px solid var(--accent-border-subtle);
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 12px;
-    color: var(--text-soft);
-  }
-  .part-rename-input {
-    background: var(--bg-input);
-    border: 1px solid var(--accent-border);
-    color: var(--text-main);
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 12px;
-    font-weight: 500;
-    outline: none;
-    min-width: 160px;
-    user-select: text;
-  }
-  .part-rename-input:focus {
-    border-color: var(--accent);
-  }
-  .pattern-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px 18px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    max-width: 1280px;
-    width: 100%;
-    margin: 0 auto;
-  }
-  .pattern-composer {
-    background: var(--bg-elevated);
-    border: 1px solid var(--accent-border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-  .pattern-composer.collapsed {
-    gap: 0;
-    padding: 10px 14px;
-  }
-  .pattern-composer.collapsed .pattern-composer-fields {
-    display: none;
-  }
-  .pattern-composer-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    cursor: pointer;
-  }
-  .pattern-composer-head-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .pattern-composer-head-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .pattern-composer-fields {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 2px;
-  }
-  .pattern-part-badge {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--accent-text);
-    background: var(--badge-bg);
-    border: 1px solid var(--badge-border);
-    padding: 3px 10px;
-    border-radius: 999px;
-  }
-  .pattern-title-input {
-    width: 100%;
-    background: var(--bg-input);
-    border: 1px solid var(--btn-border);
-    color: var(--text-main);
-    border-radius: 6px;
-    padding: 8px 12px;
-    font-size: 13px;
-    font-weight: 500;
-    outline: none;
-    user-select: text;
-  }
-  .pattern-title-input:focus {
-    border-color: var(--accent);
-  }
-  .pattern-text-input {
-    width: 100%;
-    min-height: 82px;
-    background: var(--bg-input);
-    border: 1px solid var(--btn-border);
-    color: var(--text-main);
-    border-radius: 6px;
-    padding: 8px 12px;
-    font-size: 13px;
-    line-height: 1.55;
-    resize: vertical;
-    outline: none;
-    user-select: text;
-  }
-  .pattern-text-input:focus {
-    border-color: var(--accent);
-  }
-  .pattern-toolbar-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .pattern-search-box {
-    flex: 1;
-    min-width: 240px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--bg-search);
-    border: 1.5px solid var(--search-border);
-    border-radius: 8px;
-    padding: 6px 12px;
-  }
-  .pattern-search-box:focus-within {
-    border-color: var(--accent);
-  }
-  .pattern-search-badge {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--search-badge-text);
-    background: var(--search-badge-bg);
-    padding: 2px 8px;
-    border-radius: 5px;
-    flex-shrink: 0;
-  }
-  .pattern-search-input {
-    flex: 1;
-    min-width: 140px;
-    background: transparent;
-    border: none;
-    color: var(--text-main);
-    font-size: 12.5px;
-    font-weight: 500;
-    outline: none;
-    user-select: text;
-  }
-  .pattern-search-input::placeholder {
-    color: var(--search-ph);
-    opacity: 0.85;
-  }
-
-  /* เรียงการ์ดต่อกันแบบคอลัมน์ ไม่ทิ้งช่องว่างโหว่ */
-  .pattern-grid {
-    column-count: 3;
-    column-gap: 12px;
-  }
-  @media (max-width: 1024px) {
-    .pattern-grid {
-      column-count: 2;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pattern ใช้งาน — Cloud Sync Dashboard</title>
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-elevated: #273549;
+      --bg-input: #0b1220;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: #334155;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --highlight-bg: #facc15;
+      --highlight-text: #0f172a;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+      --radius: 12px;
     }
-  }
-  @media (max-width: 680px) {
-    .pattern-grid {
-      column-count: 1;
+
+    body[data-theme="emerald"] {
+      --bg-main: #06211a;
+      --bg-card: #0c3329;
+      --bg-elevated: #124538;
+      --bg-input: #041712;
+      --text-main: #ecfdf5;
+      --text-muted: #86efac;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --border: #1e5949;
     }
-  }
-  .pattern-card {
-    background: var(--bg-card);
-    border: 1px solid var(--accent-border);
-    border-radius: 10px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    break-inside: avoid;
-    page-break-inside: avoid;
-    margin-bottom: 12px;
-  }
-  .pattern-card-top {
-    background: var(--bg-card-top);
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--accent-border-subtle);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    cursor: pointer;
-  }
-  .pattern-card-title {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--accent-heading);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    flex: 1;
-    min-width: 0;
-    user-select: text;
-  }
-  .pattern-card-btns {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-  }
-  .pattern-card-content {
-    background: var(--bg-inner);
-    padding: 10px 12px;
-    font-size: 12.5px;
-    color: var(--text-content);
-    line-height: 1.6;
-    white-space: pre-wrap;
-    word-break: break-word;
-    user-select: text;
-    max-height: 520px;
-    overflow-y: auto;
-  }
-  .pattern-more-dots {
-    color: var(--text-muted);
-    font-weight: 600;
-    letter-spacing: 1px;
-  }
 
-  /* ลิ้นชักมัลติวิว 5 ช่อง */
-  .multiview-drawer {
-    display: none;
-    position: fixed;
-    top: 46px;
-    left: 0;
-    right: 0;
-    height: calc(100vh - 46px);
-    background: var(--bg-app);
-    border-bottom: 2px solid var(--accent);
-    box-shadow: 0 10px 32px var(--drawer-shadow);
-    z-index: 970;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .multiview-drawer.open {
-    display: flex;
-  }
-  .multiview-drawer.collapsed {
-    height: auto;
-    border-radius: 0 0 12px 12px;
-  }
-  .multiview-drawer.collapsed .multiview-toolbar,
-  .multiview-drawer.collapsed .split-container {
-    display: none;
-  }
-  .multiview-toolbar {
-    background: var(--bg-surface);
-    border-bottom: 1px solid var(--accent-soft);
-    padding: 6px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    flex-shrink: 0;
-  }
-  .multiview-subhint {
-    font-size: 11.5px;
-    color: var(--accent-text);
-  }
-  .multiview-ctrl-btns {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+    body[data-theme="sunset"] {
+      --bg-main: #23111d;
+      --bg-card: #361a2c;
+      --bg-elevated: #4a243d;
+      --bg-input: #170a13;
+      --text-main: #fff1f2;
+      --text-muted: #fda4af;
+      --accent: #fb7185;
+      --accent-hover: #e11d48;
+      --accent-soft: rgba(251, 113, 133, 0.16);
+      --border: #633151;
+    }
 
-  /* พื้นที่แบ่ง 5 ช่องแบบ Flexbox ปรับขนาดได้ */
-  .split-container {
-    flex: 1;
-    display: flex;
-    flex-direction: row;
-    padding: 6px;
-    width: 100%;
-    min-height: 0;
-    overflow: hidden;
-  }
+    body[data-theme="violet"] {
+      --bg-main: #151029;
+      --bg-card: #211940;
+      --bg-elevated: #2e2359;
+      --bg-input: #0d091c;
+      --text-main: #f5f3ff;
+      --text-muted: #c4b5fd;
+      --accent: #a78bfa;
+      --accent-hover: #7c3aed;
+      --accent-soft: rgba(167, 139, 250, 0.16);
+      --border: #43347a;
+    }
 
-  /* การ์ดแต่ละช่องเว็บ */
-  .web-card {
-    background: var(--bg-card);
-    border: 1.5px solid var(--card-neon-border);
-    box-shadow: 0 0 12px var(--card-neon-glow);
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    min-width: 140px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .web-card:hover {
-    border-color: var(--accent);
-  }
+    body[data-theme="light"] {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-input: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --border: #cbd5e1;
+      --shadow: 0 8px 20px -5px rgba(15, 23, 42, 0.08);
+    }
 
-  /* เส้นแบ่งสำหรับลากปรับขนาด (Resizer) */
-  .resizer {
-    width: 8px;
-    cursor: col-resize;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    position: relative;
-    z-index: 10;
-  }
-  .resizer::after {
-    content: "";
-    width: 3px;
-    height: 36px;
-    background: var(--accent-soft);
-    border-radius: 3px;
-    transition: all 0.2s;
-  }
-  .resizer:hover::after,
-  .resizer.dragging::after {
-    background: var(--accent);
-    height: 60px;
-    width: 4px;
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  /* ป้ายแบนเนอร์สีส้มด้านบนของช่องที่ 5 */
-  .tmw-banner {
-    background: #f97316;
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 600;
-    text-align: center;
-    padding: 4px 8px;
-    letter-spacing: 0.3px;
-    border-bottom: 1px solid #ea580c;
-    flex-shrink: 0;
-  }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
 
-  /* หัวการ์ด */
-  .card-header {
-    background: var(--bg-surface);
-    padding: 6px 8px;
-    border-bottom: 1px solid var(--accent-soft);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-  .badge-num {
-    background: var(--accent);
-    color: var(--btn-primary-text);
-    font-size: 11px;
-    font-weight: 600;
-    width: 19px;
-    height: 19px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .site-name {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-main);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex: 1;
-    min-width: 30px;
-  }
-  .btn-card {
-    background: var(--btn-bg);
-    color: var(--accent-text);
-    border: 1px solid var(--accent-border);
-    border-radius: 5px;
-    padding: 4px 8px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.2px;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    transition: all 0.2s;
-  }
-  .btn-card:hover {
-    background: var(--btn-primary-bg);
-    color: var(--btn-primary-text);
-  }
-  .reset-spin-icon {
-    width: 13px;
-    height: 13px;
-    color: #22c55e;
-    flex-shrink: 0;
-    transition: transform 0.25s;
-  }
-  .btn-card:hover .reset-spin-icon {
-    color: currentColor;
-    transform: rotate(-45deg);
-  }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
 
-  /* พื้นที่แสดงหน้าเว็บ (Iframe) */
-  .iframe-container {
-    flex: 1;
-    background: var(--bg-inner);
-    position: relative;
-  }
-  iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
-  }
-  .iframe-shield {
-    display: none;
-    position: absolute;
-    inset: 0;
-    z-index: 20;
-    cursor: col-resize;
-  }
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      transition: all 0.18s ease;
+    }
 
-  /* แถบแสดง URL ด้านล่าง */
-  .card-footer {
-    background: var(--bg-inner);
-    border-top: 1px solid var(--accent-border-subtle);
-    padding: 4px 8px;
-    font-size: 11px;
-    color: var(--footer-text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex-shrink: 0;
-  }
+    button:hover {
+      filter: brightness(1.06);
+    }
 
-  /* หน้าต่างป๊อปอัพตั้งค่า แก้ไข เลือกโทน และยืนยันลบ */
-  .modal-bg {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: var(--modal-backdrop);
-    z-index: 1020;
-    align-items: center;
-    justify-content: center;
-  }
-  .modal-box {
-    background: var(--modal-bg);
-    border: 1px solid var(--accent);
-    box-shadow: 0 12px 32px var(--drawer-shadow);
-    border-radius: 12px;
-    width: 92%;
-    max-width: 660px;
-    padding: 20px;
-    color: var(--text-main);
-  }
-  .confirm-box {
-    max-width: 440px;
-  }
-  .confirm-desc {
-    font-size: 12.5px;
-    color: var(--text-soft);
-    line-height: 1.55;
-    margin-bottom: 10px;
-  }
-  .confirm-preview {
-    background: var(--bg-input);
-    border: 1px solid var(--accent-border);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 12px;
-    color: var(--text-content);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .modal-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--accent-text);
-    margin-bottom: 14px;
-  }
-  .confirm-title {
-    color: #ef4444;
-    margin-bottom: 8px;
-  }
-  .theme-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .theme-option {
-    width: 100%;
-    text-align: left;
-    background: var(--bg-surface);
-    border: 1.5px solid var(--accent-border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    color: var(--text-main);
-    transition: all 0.15s;
-  }
-  .theme-option:hover {
-    border-color: var(--accent);
-    background: var(--btn-hover-bg);
-  }
-  .theme-option.active {
-    border-color: var(--accent);
-    background: var(--badge-bg);
-  }
-  .theme-opt-name {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-main);
-  }
-  .theme-opt-sub {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-  .theme-swatches {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-  .theme-swatch {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 1px solid rgba(128, 128, 128, 0.45);
-  }
-  .edit-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .edit-num {
-    color: var(--accent-text);
-    font-size: 12px;
-    font-weight: 600;
-    width: 18px;
-  }
-  .edit-row input {
-    background: var(--bg-input);
-    border: 1px solid var(--accent-border);
-    color: var(--text-main);
-    padding: 8px 10px;
-    border-radius: 6px;
-    font-size: 13px;
-  }
-  .edit-row input:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-  .edit-row input.name-in { width: 32%; }
-  .edit-row input.url-in { width: 68%; }
-  .modal-label {
-    display: block;
-    font-size: 12px;
-    color: var(--accent-text);
-    margin-bottom: 5px;
-  }
-  .modal-input {
-    width: 100%;
-    background: var(--bg-input);
-    border: 1px solid var(--accent-border);
-    color: var(--text-main);
-    padding: 8px 10px;
-    border-radius: 6px;
-    font-size: 13px;
-    outline: none;
-    margin-bottom: 12px;
-  }
-  .modal-input:focus {
-    border-color: var(--accent);
-  }
-  .edit-date-wrap {
-    display: none;
-    margin-bottom: 12px;
-  }
-  .edit-date-wrap.visible {
-    display: block;
-  }
-  .edit-date-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .edit-date-row .modal-input {
-    margin-bottom: 0;
-    flex: 1;
-  }
-  .modal-textarea {
-    width: 100%;
-    min-height: 240px;
-    max-height: 62vh;
-    background: var(--bg-input);
-    border: 1px solid var(--accent-border);
-    color: var(--text-main);
-    padding: 10px 12px;
-    border-radius: 6px;
-    font-size: 13px;
-    line-height: 1.55;
-    resize: vertical;
-    outline: none;
-  }
-  .modal-textarea:focus {
-    border-color: var(--accent);
-  }
-  .modal-btns {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 16px;
-  }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
 
-  /* ลิ้นชักเครื่องมือเช็ก 90 วันด้านขวา */
-  .checker-drawer {
-    display: none;
-    position: fixed;
-    top: 46px;
-    right: 0;
-    width: 470px;
-    max-width: 100vw;
-    height: calc(100vh - 46px);
-    background: var(--bg-elevated);
-    border-left: 2px solid var(--accent);
-    box-shadow: -8px 0 28px var(--drawer-shadow);
-    z-index: 950;
-    flex-direction: column;
-  }
-  .checker-drawer.open {
-    display: flex;
-  }
-  .drawer-header {
-    background: var(--bg-surface);
-    color: var(--text-main);
-    border-bottom: 1px solid var(--accent-soft);
-    padding: 10px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: 600;
-  }
-  .drawer-close {
-    background: var(--btn-bg);
-    color: var(--btn-text);
-    border: 1px solid var(--btn-border);
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .drawer-close:hover {
-    background: #ef4444;
-    color: #ffffff;
-    border-color: #f87171;
-  }
-  .drawer-body {
-    flex: 1;
-    width: 100%;
-    height: 100%;
-  }
-  .drawer-body iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
 
-  /* ลิ้นชักโน๊ตหน้างานด้านขวา */
-  .note-drawer {
-    display: none;
-    position: fixed;
-    top: 46px;
-    right: 0;
-    width: 840px;
-    max-width: 100vw;
-    height: calc(100vh - 46px);
-    background: var(--bg-elevated);
-    color: var(--text-main);
-    border-left: 2px solid var(--accent);
-    box-shadow: -8px 0 28px var(--drawer-shadow);
-    z-index: 960;
-    flex-direction: column;
-  }
-  .note-drawer.open {
-    display: flex;
-  }
-  .note-drawer.collapsed {
-    height: auto;
-    bottom: auto;
-    border-bottom: 2px solid var(--accent);
-    border-radius: 0 0 0 12px;
-  }
-  .note-drawer.collapsed .note-toolbar,
-  .note-drawer.collapsed .note-list {
-    display: none;
-  }
-  .note-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .note-toolbar {
-    padding: 10px 14px;
-    background: var(--bg-surface);
-    border-bottom: 1px solid var(--accent-soft);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-  .note-search-input {
-    width: 100%;
-    background: var(--bg-note-search);
-    border: 1.5px solid var(--accent);
-    color: var(--text-main);
-    border-radius: 6px;
-    padding: 7px 10px;
-    font-size: 12px;
-    font-weight: 500;
-    outline: none;
-    user-select: text;
-  }
-  .note-search-input::placeholder {
-    color: var(--text-muted);
-    opacity: 0.9;
-  }
-  .note-composer {
-    background: var(--bg-elevated);
-    border: 1px solid var(--accent-border);
-    border-radius: 8px;
-    padding: 8px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .note-composer.collapsed {
-    gap: 0;
-    padding: 7px 10px;
-  }
-  .note-composer.collapsed .note-composer-fields {
-    display: none;
-  }
-  .note-composer-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    cursor: pointer;
-  }
-  .note-composer-fields {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 2px;
-  }
-  .note-field-label {
-    display: block;
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--accent-text);
-    margin-bottom: 4px;
-  }
-  .note-date-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .note-date-input {
-    flex: 1;
-    background: var(--bg-input);
-    border: 1px solid var(--accent-border);
-    color: var(--text-main);
-    border-radius: 6px;
-    padding: 6px 10px;
-    font-size: 12.5px;
-    outline: none;
-    user-select: text;
-  }
-  .note-date-input:focus {
-    border-color: var(--accent);
-  }
-  .note-title-input {
-    width: 100%;
-    background: var(--bg-input);
-    border: 1px solid var(--accent-border);
-    color: var(--text-main);
-    border-radius: 6px;
-    padding: 7px 10px;
-    font-size: 12.5px;
-    font-weight: 500;
-    outline: none;
-    user-select: text;
-  }
-  .note-title-input:focus {
-    border-color: var(--accent);
-  }
-  .note-bulk-btns {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    font-size: 11px;
-    color: var(--accent-text);
-  }
-  .note-content-input {
-    width: 100%;
-    min-height: 76px;
-    max-height: 180px;
-    background: var(--bg-input);
-    border: 1px solid var(--accent-border);
-    color: var(--text-main);
-    border-radius: 6px;
-    padding: 8px 10px;
-    font-size: 12.5px;
-    line-height: 1.5;
-    resize: vertical;
-    outline: none;
-    user-select: text;
-  }
-  .note-content-input:focus {
-    border-color: var(--accent);
-  }
-  .note-list {
-    flex: 1;
-    overflow-y: auto;
-    padding: 10px 14px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .note-item {
-    background: var(--bg-card);
-    border: 1px solid var(--accent-border);
-    border-radius: 8px;
-    overflow: hidden;
-    flex-shrink: 0;
-  }
-  .note-item-head {
-    background: var(--bg-card-top);
-    padding: 7px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    cursor: pointer;
-  }
-  .note-item-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-    flex: 1;
-  }
-  .note-item-title-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-  .note-item-title {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--text-main);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .note-item-date {
-    font-size: 10.5px;
-    color: var(--date-text);
-    background: var(--date-bg);
-    border: 1px solid var(--date-border);
-    border-radius: 4px;
-    padding: 1px 6px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .note-item-preview {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .note-item-btns {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-  }
-  .note-mini-btn {
-    background: var(--btn-bg);
-    color: var(--btn-text);
-    border: 1px solid var(--btn-border);
-    border-radius: 5px;
-    padding: 3px 8px;
-    font-size: 11px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .note-mini-btn:hover {
-    background: var(--btn-primary-bg);
-    color: var(--btn-primary-text);
-  }
-  .note-mini-btn.copy-btn {
-    background: var(--copy-bg);
-    color: var(--copy-text);
-    border: 1px solid var(--copy-border);
-    font-weight: 600;
-  }
-  .note-mini-btn.copy-btn:hover {
-    background: var(--copy-hover-bg);
-    color: var(--copy-hover-text);
-  }
-  .note-mini-btn.copied {
-    background: #22c55e;
-    color: #04101c;
-    border-color: #22c55e;
-    font-weight: 600;
-  }
-  .note-mini-btn.del:hover {
-    background: #ef4444;
-    color: #ffffff;
-    border-color: #f87171;
-  }
-  .note-item-body {
-    padding: 10px 12px;
-    font-size: 12.5px;
-    color: var(--text-content);
-    line-height: 1.6;
-    white-space: pre-wrap;
-    word-break: break-word;
-    max-height: 740px;
-    overflow-y: auto;
-    border-top: 1px solid var(--accent-border-subtle);
-    background: var(--bg-inner);
-    user-select: text;
-  }
-  .note-item.folded .note-item-body {
-    display: none;
-  }
-  .note-empty {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 12px;
-    padding: 24px 10px;
-  }
-</style>
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    .sync-badge.synced .sync-dot {
+      background: var(--success);
+    }
+
+    .sync-badge.syncing .sync-dot {
+      background: var(--accent);
+      animation: pulse 1s infinite;
+    }
+
+    .sync-badge.error .sync-dot {
+      background: var(--danger);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    .checker-90 {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+    }
+
+    .checker-90 input[type="date"] {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.8rem;
+    }
+
+    .checker-status {
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+    }
+
+    .checker-status.ok {
+      background: rgba(34, 197, 94, 0.18);
+      color: var(--success);
+    }
+
+    .checker-status.warn {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--warning);
+    }
+
+    .checker-status.expired {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--danger);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .theme-select {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .controls-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 34px 8px 12px;
+      font-size: 0.9rem;
+    }
+
+    .search-box input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 2px 6px;
+      font-size: 0.85rem;
+    }
+
+    .part-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .part-tab {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .part-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .pattern-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .part-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .card-body {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .card-body.collapsed {
+      display: none;
+    }
+
+    mark {
+      background: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(560px, 100vw);
+      height: 100%;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .drawer.wide {
+      width: min(1220px, 100vw);
+    }
+
+    .drawer-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .drawer-content {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .note-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-elevated);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .note-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .note-form input[type="date"],
+    .note-form input[type="text"],
+    .note-form textarea,
+    .modal-box input,
+    .modal-box select,
+    .modal-box textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+
+    .note-form textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .note-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .note-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .note-announce {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .note-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.9rem;
+    }
+
+    .multiview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 12px;
+    }
+
+    .mv-slot {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mv-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .mv-bar input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-size: 0.82rem;
+    }
+
+    .mv-frame {
+      width: 100%;
+      height: 290px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .mv-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(520px, 100%);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 95;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
-<body data-theme="cyber">
+<body data-theme="slate">
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-title">
+        <span>Pattern ใช้งาน</span>
+      </div>
 
-  <!-- แถบด้านบน -->
-  <div class="top-bar">
-    <div class="top-title">
-      📋 Patternใช้งาน
-      <span class="top-hint">• หน้าหลักพร้อมใช้งาน • กดมัลติวิว 5 ช่องเพื่อเปิดลิ้นชักหน้าเว็บ</span>
-    </div>
-    <div class="top-actions">
-      <button class="btn-top tool" onclick="toggleChecker()">⏱️ เช็ก 90 วัน</button>
-      <button class="btn-top cat-multiview" id="topBtnMultiView" onclick="toggleMultiViewDrawer()">🖥️ มัลติวิว 5 ช่อง</button>
-      <button class="btn-top cat-work" id="topBtnWork" onclick="toggleWorkDrawer()">โน๊ตหน้างาน</button>
-      <button type="button" class="btn-theme-gear" onclick="openThemeModal()" title="เปลี่ยนโทนสีหน้าเว็บ">⚙️</button>
-    </div>
-  </div>
+      <div id="syncBadge" class="sync-badge" title="สถานะการซิงค์กับ Google Sheets">
+        <span class="sync-dot"></span>
+        <span id="syncText">กำลังเตรียมการ...</span>
+      </div>
 
-  <!-- หน้าหลัก: Patternใช้งาน -->
-  <div class="pattern-main" id="patternMain">
-    <div class="pattern-topbar">
-      <div class="pattern-topbar-left">
-        <div class="pattern-main-title">📋 Patternใช้งาน</div>
-        <div class="part-tabs" id="partTabsContainer"></div>
-        <button type="button" class="part-add-btn" onclick="openAddPartModal()">+ เพิ่ม PART</button>
+      <div class="checker-90" title="คำนวณครบกำหนด 90 วันจากวันที่เลือก">
+        <span>เช็ก 90 วัน:</span>
+        <input type="date" id="date90Input" />
+        <span id="date90Badge" class="checker-status ok">-</span>
       </div>
     </div>
 
-    <div class="pattern-body">
-      <div class="part-rename-bar">
-        <span style="color: var(--accent-text); font-weight: 600;">เปลี่ยนชื่อ PART ที่เลือก:</span>
-        <input type="text" class="part-rename-input" id="renamePartInput" placeholder="ตั้งชื่อ PART ใหม่..." onkeydown="if(event.key==='Enter'){renameCurrentPart();}">
-        <button type="button" class="note-mini-btn copy-btn" onclick="renameCurrentPart()">บันทึกชื่อ PART</button>
-        <span id="partLockedHint" style="font-size: 11px; color: var(--text-muted);"></span>
+    <div class="toolbar-actions">
+      <button class="btn btn-primary" id="openAddPatternBtn">+ เพิ่ม Pattern</button>
+      <button class="btn" id="openAddPartBtn">+ เพิ่ม PART</button>
+      <button class="btn" id="toggleAllCollapseBtn">พับทั้งหมด</button>
+      <button class="btn" id="openNotesDrawerBtn">โน๊ตหน้างาน</button>
+      <button class="btn" id="openMultiviewDrawerBtn">มัลติวิว 5 ช่อง</button>
+      <button class="btn" id="manualSyncBtn" title="ซิงค์ข้อมูลกับ Google Sheets ทันที">ซิงค์เดี๋ยวนี้</button>
+      <select id="themeSelect" class="theme-select" aria-label="เลือกโทนสี">
+        <option value="slate">ธีม: Slate Dark</option>
+        <option value="emerald">ธีม: Emerald</option>
+        <option value="sunset">ธีม: Sunset Rose</option>
+        <option value="violet">ธีม: Deep Violet</option>
+        <option value="light">ธีม: Daylight</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-panel">
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="ค้นหาชื่อ Pattern, PART หรือข้อความด้านใน..."
+          autocomplete="off"
+        />
+        <button class="clear-search" id="clearSearchBtn" title="ล้างคำค้นหา">✕</button>
       </div>
 
-      <div class="pattern-composer collapsed" id="patternComposer">
-        <div class="pattern-composer-head" onclick="togglePatternComposer()">
-          <div class="pattern-composer-head-left">
-            <span class="pattern-part-badge" id="patternPartBadge">กำลังใช้งาน: PART1</span>
-            <span style="font-size: 12px; color: var(--text-soft);">เพิ่ม Pattern ใหม่</span>
+      <div class="part-tabs" id="partTabs"></div>
+    </section>
+
+    <section class="pattern-grid" id="patternGrid"></section>
+  </main>
+
+  <!-- ลิ้นชัก โน๊ตหน้างาน -->
+  <div class="drawer-backdrop" id="notesBackdrop">
+    <aside class="drawer" role="dialog" aria-label="โน๊ตหน้างาน">
+      <div class="drawer-header">
+        <h2 class="drawer-title">โน๊ตหน้างาน</h2>
+        <button class="icon-btn" id="closeNotesDrawerBtn">ปิด ✕</button>
+      </div>
+      <div class="drawer-content">
+        <form class="note-form" id="noteForm">
+          <div class="note-form-row">
+            <label for="noteAnnounceDate" style="font-size: 0.82rem; font-weight: 600;">วันที่ประกาศ:</label>
+            <input type="date" id="noteAnnounceDate" style="max-width: 180px;" required />
           </div>
-          <div class="pattern-composer-head-right">
-            <span id="patternCountLabel" style="font-size: 12px; color: var(--accent-text);">0 รายการ</span>
-            <button type="button" class="note-mini-btn" id="toggleComposerBtn" onclick="togglePatternComposer(event)">+เพิ่ม</button>
+          <textarea id="noteContentInput" placeholder="พิมพ์บันทึกหน้างานหรือรายละเอียดประกาศ..." required></textarea>
+          <div style="display: flex; justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary">บันทึกโน๊ต</button>
           </div>
-        </div>
-        <div class="pattern-composer-fields">
-          <input type="text" class="pattern-title-input" id="patternTitleInput" placeholder="หัวข้อของโน๊ต / Pattern...">
-          <textarea class="pattern-text-input" id="patternContentInput" placeholder="ข้อความที่จะโน๊ต..."></textarea>
-          <div style="display:flex; justify-content:flex-end;">
-            <button type="button" class="btn-top cat-multiview active" onclick="addPatternItem()">+ บันทึก Pattern</button>
-          </div>
-        </div>
+        </form>
+        <div id="notesList" style="display: flex; flex-direction: column; gap: 10px;"></div>
       </div>
+    </aside>
+  </div>
 
-      <div class="pattern-toolbar-row">
-        <div class="pattern-search-box">
-          <span class="pattern-search-badge">ค้นหา</span>
-          <input type="text" class="pattern-search-input" id="patternSearchInput" oninput="renderPatternList()" placeholder="ค้นหาจากข้อความหรือหัวข้อ...">
-        </div>
-        <div style="display:flex; gap:6px;">
-          <button class="note-mini-btn" onclick="setAllPatternFolded(true)">พับทั้งหมด</button>
-          <button class="note-mini-btn" onclick="setAllPatternFolded(false)">กางทั้งหมด</button>
+  <!-- ลิ้นชัก มัลติวิว 5 ช่อง -->
+  <div class="drawer-backdrop" id="multiviewBackdrop">
+    <aside class="drawer wide" role="dialog" aria-label="มัลติวิว 5 ช่อง">
+      <div class="drawer-header">
+        <h2 class="drawer-title">มัลติวิว 5 ช่อง</h2>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn" id="saveMultiviewBtn">บันทึก URL ทั้ง 5 ช่อง</button>
+          <button class="icon-btn" id="closeMultiviewDrawerBtn">ปิด ✕</button>
         </div>
       </div>
-
-      <div class="pattern-grid" id="patternList"></div>
-    </div>
-  </div>
-
-  <!-- ลิ้นชักมัลติวิว 5 ช่อง -->
-  <div class="multiview-drawer" id="multiviewDrawer">
-    <div class="multiview-toolbar">
-      <div class="multiview-subhint">🖥️ มัลติวิว 5 ช่อง • ลากเส้นคั่นระหว่างช่องเพื่อปรับขนาดได้</div>
-      <div class="multiview-ctrl-btns">
-        <button class="btn-top" onclick="resetWidths()" title="แบ่งความกว้าง 5 ช่องเท่ากัน">↔️ รีเซ็ตขนาดช่อง</button>
-        <button class="btn-top" onclick="openSettings()">⚙️ ตั้งค่าลิงก์เว็บ</button>
-        <button class="btn-top primary" onclick="refreshAll()">🔄 รีเฟรชทั้งหมด</button>
-        <button class="drawer-close" id="collapseMultiViewBtn" onclick="toggleCollapseMultiViewDrawer()">พับเก็บ</button>
-        <button class="drawer-close" onclick="closeMultiViewDrawer()">✕ ปิด</button>
+      <div class="drawer-content">
+        <p class="mv-hint">หมายเหตุ: บางเว็บไซต์ที่ตั้งค่าป้องกันการฝังหน้าเว็บ (X-Frame-Options / CSP) อาจไม่แสดงผลใน iframe และต้องเปิดดูในแท็บใหม่แทน</p>
+        <div class="multiview-grid" id="multiviewGrid"></div>
       </div>
-    </div>
-    <div class="split-container" id="splitContainer"></div>
+    </aside>
   </div>
 
-  <!-- ป๊อปอัพเลือกโทนสี -->
-  <div class="modal-bg" id="themeModal">
-    <div class="modal-box confirm-box">
-      <div class="modal-title">🎨 เลือกโทนสีหน้าเว็บ</div>
-      <div class="theme-list" id="themeListContainer"></div>
-      <div class="modal-btns">
-        <button class="btn-top" onclick="closeThemeModal()">ปิด</button>
+  <!-- โมดอล เพิ่ม/แก้ไข Pattern -->
+  <div class="modal-backdrop" id="patternModalBackdrop">
+    <div class="modal-box" role="dialog" aria-label="จัดการ Pattern">
+      <h3 id="patternModalTitle" style="font-size: 1.05rem; font-weight: 700;">เพิ่ม Pattern ใหม่</h3>
+      <div class="field-group">
+        <label for="patternPartSelect">เลือก PART</label>
+        <select id="patternPartSelect"></select>
       </div>
-    </div>
-  </div>
-
-  <!-- ป๊อปอัพเพิ่ม PART ใหม่ -->
-  <div class="modal-bg" id="addPartModal">
-    <div class="modal-box confirm-box">
-      <div class="modal-title" style="margin-bottom:10px;">+ เพิ่ม PART ใหม่</div>
-      <label class="modal-label">ชื่อ PART</label>
-      <input type="text" class="modal-input" id="newPartNameInput" placeholder="เช่น PART4 หรือ ชื่อหมวดหมู่..." onkeydown="if(event.key==='Enter'){confirmAddPart();}">
-      <div class="modal-btns">
-        <button class="btn-top" onclick="closeAddPartModal()">ยกเลิก</button>
-        <button class="btn-top cat-multiview active" onclick="confirmAddPart()">เพิ่ม PART</button>
+      <div class="field-group">
+        <label for="patternTitleInput">หัวข้อ / ชื่อ Pattern</label>
+        <input type="text" id="patternTitleInput" placeholder="เช่น แจ้งสถานะถอนเงิน / ตอบลูกค้าค้าง" />
+      </div>
+      <div class="field-group">
+        <label for="patternBodyInput">เนื้อหา Pattern</label>
+        <textarea id="patternBodyInput" rows="6" placeholder="พิมพ์ข้อความ Pattern ที่ต้องการใช้งาน..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="cancelPatternModalBtn">ยกเลิก</button>
+        <button class="btn btn-primary" id="savePatternModalBtn">บันทึก</button>
       </div>
     </div>
   </div>
 
-  <!-- ลิ้นชักโน๊ตหน้างานด้านขวา -->
-  <div class="note-drawer" id="noteDrawer">
-    <div class="drawer-header">
-      <span>📝 โน๊ตหน้างาน</span>
-      <div class="note-header-actions">
-        <button class="drawer-close" id="collapseNoteBtn" onclick="toggleCollapseNoteDrawer()">พับเก็บ</button>
-        <button class="drawer-close" onclick="closeWorkDrawer()">✕ ปิด</button>
+  <!-- โมดอล เพิ่ม PART -->
+  <div class="modal-backdrop" id="partModalBackdrop">
+    <div class="modal-box" role="dialog" aria-label="เพิ่ม PART ใหม่">
+      <h3 style="font-size: 1.05rem; font-weight: 700;">เพิ่มหมวดหมู่ PART ใหม่</h3>
+      <div class="field-group">
+        <label for="newPartNameInput">ชื่อ PART</label>
+        <input type="text" id="newPartNameInput" placeholder="เช่น PART 7 หรือ งานด่วน" />
       </div>
-    </div>
-    <div class="note-toolbar">
-      <input type="text" class="note-search-input" id="noteSearchInput" oninput="renderWorkNotes()" placeholder="🔎 ค้นหาจากข้อความ หัวข้อ หรือวันที่...">
-      <div class="note-bulk-btns">
-        <span id="noteCountLabel">0 รายการ</span>
-        <div style="display:flex; gap:4px;">
-          <button class="note-mini-btn" onclick="setAllWorkNotesFolded(true)">พับทั้งหมด</button>
-          <button class="note-mini-btn" onclick="setAllWorkNotesFolded(false)">กางทั้งหมด</button>
-        </div>
-      </div>
-      <div class="note-composer collapsed" id="workNoteComposer">
-        <div class="note-composer-head" onclick="toggleWorkNoteComposer()">
-          <span style="font-size: 12px; font-weight: 600; color: var(--accent-text);">เพิ่มโน๊ตหน้างานใหม่</span>
-          <button type="button" class="note-mini-btn" id="toggleWorkComposerBtn" onclick="toggleWorkNoteComposer(event)">+เพิ่ม</button>
-        </div>
-        <div class="note-composer-fields">
-          <div>
-            <label class="note-field-label" for="noteDateInput">วันที่ประกาศ</label>
-            <div class="note-date-row">
-              <input type="text" class="note-date-input" id="noteDateInput" placeholder="เช่น 17/12/2026 00:19">
-              <button type="button" class="note-mini-btn" onclick="setNewNoteDateNow()">เวลาปัจจุบัน</button>
-            </div>
-          </div>
-          <input type="text" class="note-title-input" id="noteTitleInput" placeholder="หัวข้อของโน๊ตหน้างาน...">
-          <textarea class="note-content-input" id="noteContentInput" placeholder="ข้อความที่จะโน๊ต..."></textarea>
-          <div style="display:flex; justify-content:flex-end;">
-            <button class="btn-top primary" onclick="addWorkNote()">+ เพิ่มโน๊ตหน้างาน</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="note-list" id="noteList"></div>
-  </div>
-
-  <!-- ลิ้นชักตัวเช็ก 90 วัน -->
-  <div class="checker-drawer" id="checkerDrawer">
-    <div class="drawer-header">
-      <span>⏱️ เช็ก 90 วัน — ตัวตรวจสอบสถานะเคลื่อนไหว</span>
-      <button class="drawer-close" onclick="toggleChecker()">✕ ปิด</button>
-    </div>
-    <div class="drawer-body">
-      <iframe id="checkerFrame" src="https://tontawantest.github.io/check-bank-90days/"></iframe>
-    </div>
-  </div>
-
-  <!-- ป๊อปอัพแก้ไขหัวข้อ วันที่ประกาศ (เฉพาะโน๊ตหน้างาน) และข้อความ -->
-  <div class="modal-bg" id="editItemModal">
-    <div class="modal-box">
-      <div class="modal-title" id="editItemModalTitle">✏️ แก้ไขรายการ</div>
-      <label class="modal-label">หัวข้อ</label>
-      <input type="text" class="modal-input" id="editItemTitleInput" placeholder="กรอกหัวข้อ...">
-      <div class="edit-date-wrap" id="editDateWrap">
-        <label class="modal-label">วันที่ประกาศ</label>
-        <div class="edit-date-row">
-          <input type="text" class="modal-input" id="editItemDateInput" placeholder="เช่น 13/12/2026 09:05 หรือ 9/12/2026">
-          <button type="button" class="note-mini-btn" onclick="setEditDateNow()">เวลาปัจจุบัน</button>
-        </div>
-      </div>
-      <label class="modal-label">ข้อความ</label>
-      <textarea class="modal-textarea" id="editItemContentInput" placeholder="กรอกข้อความ..."></textarea>
-      <div class="modal-btns">
-        <button class="btn-top" onclick="closeEditItemModal()">ยกเลิก</button>
-        <button class="btn-top primary" onclick="saveEditItem()">บันทึกการแก้ไข</button>
+      <div class="modal-footer">
+        <button class="btn" id="cancelPartModalBtn">ยกเลิก</button>
+        <button class="btn btn-primary" id="savePartModalBtn">เพิ่ม PART</button>
       </div>
     </div>
   </div>
 
-  <!-- ป๊อปอัพยืนยันการลบ -->
-  <div class="modal-bg" id="deleteConfirmModal">
-    <div class="modal-box confirm-box">
-      <div class="modal-title confirm-title" id="deleteConfirmTitle">⚠️ ยืนยันการลบ</div>
-      <div class="confirm-desc" id="deleteConfirmDesc">ต้องการลบรายการนี้จริงหรือเปล่า? เมื่อลบแล้วจะกู้คืนไม่ได้นะ</div>
-      <div class="confirm-preview" id="deleteConfirmPreview"></div>
-      <div class="modal-btns">
-        <button class="btn-top" onclick="closeDeleteConfirm()">ยกเลิก</button>
-        <button class="btn-top danger" id="deleteConfirmBtn" onclick="confirmDeleteItem()">ยืนยันลบ</button>
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toastBox"></div>
 
-  <!-- ป๊อปอัพแก้ไขชื่อและลิงก์เว็บ -->
-  <div class="modal-bg" id="settingsModal">
-    <div class="modal-box">
-      <div class="modal-title">⚙️ แก้ไขรายชื่อและลิงก์หน้าเว็บ (ทั้ง 5 ช่อง)</div>
-      <div id="editFields"></div>
-      <div class="modal-btns">
-        <button class="btn-top" onclick="resetDefault()">คืนค่าเริ่มต้น</button>
-        <button class="btn-top" onclick="closeSettings()">ยกเลิก</button>
-        <button class="btn-top primary" onclick="saveSettings()">บันทึกการตั้งค่า</button>
-      </div>
-    </div>
-  </div>
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTiO7GBo1rEW0L4cOYasyGh7omMPmrdOaupIMYCOxW1yXoD9k2KQou8DN7TJnpgrAG/exec";
 
-<script>
-  const STORAGE_SITES_KEY = 'myMultiSites5_v4';
-  const STORAGE_WIDTHS_KEY = 'myMultiWidths5_v4';
-  const STORAGE_WORK_NOTES_KEY = 'myMultiNotes5_work_v2';
-  const LEGACY_WORK_NOTES_KEY = 'myMultiNotes5_work_v1';
-  const LEGACY_NOTES_KEY = 'myMultiNotes5_v1';
-  const STORAGE_PATTERN_PARTS_KEY = 'myMultiPatternParts5_v1';
-  const STORAGE_PATTERN_META_KEY = 'myMultiPatternMeta5_v1';
-  const STORAGE_THEME_KEY = 'myMultiTheme5_v1';
+    const STORAGE_KEY = "pattern_dashboard_state_v1";
+    const DEFAULT_PARTS = ["ALL", "PART 1", "PART 2", "PART 3", "PART 4", "PART 5", "PART 6"];
 
-  const THEMES = [
-    {
-      id: 'cyber',
-      name: 'โทนปัจจุบัน (Cyber Dark & Neon)',
-      sub: 'พื้นเข้มตัดนีออนฟ้า-เขียวเดิม',
-      colors: ['#060b14', '#0b1322', '#00f0ff', '#86efac']
-    },
-    {
-      id: 'charcoal-sage',
-      name: '1. Warm Charcoal & Sage',
-      sub: 'ถ่านอุ่นเข้มนุ่ม + เขียวเสจหม่น สบายตากะกลางคืน',
-      colors: ['#111418', '#181e1c', '#86c7a3', '#e7ece9']
-    },
-    {
-      id: 'slate-teal',
-      name: '2. Deep Slate & Muted Teal',
-      sub: 'สลีทน้ำเงินเข้ม + ฟ้าอมเขียวตุ่น คอนทราสต์นุ่ม',
-      colors: ['#0e151f', '#15202e', '#6bb8c4', '#dce6f0']
-    },
-    {
-      id: 'paper-olive',
-      name: '3. Soft Paper & Forest Olive',
-      sub: 'กระดาษนวลสว่าง + เขียวมะกอก อ่านยาวกลางวันสบายตา',
-      colors: ['#ebf0ec', '#f7faf8', '#2f6f4e', '#1e2923']
-    },
-    {
-      id: 'sand-espresso',
-      name: '4. Warm Sand & Espresso',
-      sub: 'ทรายอุ่นละมุน + เอสเปรสโซ่ ลดความตึงเครียดของสายตา',
-      colors: ['#ede8df', '#f6f3ec', '#8c583a', '#2a211b']
-    }
-  ];
-
-  const STARTER_PART_IDS = ['PART1', 'PART2', 'PART3'];
-
-  const defaultSites = [
-    { name: "BAPEZADU", url: "https://bapezadu.com/register" },
-    { name: "NUFIVEVA", url: "https://nufiveva.com/register" },
-    { name: "VAZELITI", url: "https://vazeliti.com/register" },
-    { name: "KINGS28", url: "https://kings28.com/register" },
-    { name: "USUN68", url: "https://usun68.asia/register" }
-  ];
-
-  const defaultWidths = [20, 20, 20, 20, 20];
-
-  function safeParseJson(raw, fallback) {
-    if (!raw) return fallback;
-    try {
-      return JSON.parse(raw);
-    } catch (e) {
-      return fallback;
-    }
-  }
-
-  function formatNowThaiDateTime() {
-    const now = new Date();
-    const d = String(now.getDate()).padStart(2, '0');
-    const m = String(now.getMonth() + 1).padStart(2, '0');
-    const y = now.getFullYear();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    return `${d}/${m}/${y} ${hh}:${mm}`;
-  }
-
-  function syncNewNoteDateInput(forceNow = false) {
-    const dateInput = document.getElementById('noteDateInput');
-    if (!dateInput) return;
-    if (forceNow || !dateInput.value.trim()) {
-      dateInput.value = formatNowThaiDateTime();
-    }
-  }
-
-  function setNewNoteDateNow() {
-    const dateInput = document.getElementById('noteDateInput');
-    if (!dateInput) return;
-    dateInput.value = formatNowThaiDateTime();
-    dateInput.focus();
-  }
-
-  let currentTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'cyber';
-  if (!THEMES.some(t => t.id === currentTheme)) {
-    currentTheme = 'cyber';
-  }
-
-  function applyTheme(themeId) {
-    const valid = THEMES.some(t => t.id === themeId) ? themeId : 'cyber';
-    currentTheme = valid;
-    document.body.setAttribute('data-theme', valid);
-    localStorage.setItem(STORAGE_THEME_KEY, valid);
-    renderThemeModalList();
-  }
-
-  function openThemeModal() {
-    renderThemeModalList();
-    document.getElementById('themeModal').style.display = 'flex';
-  }
-
-  function closeThemeModal() {
-    document.getElementById('themeModal').style.display = 'none';
-  }
-
-  function renderThemeModalList() {
-    const container = document.getElementById('themeListContainer');
-    if (!container) return;
-    container.innerHTML = THEMES.map(t => {
-      const isActive = t.id === currentTheme;
-      const swatches = t.colors.map(c => `<span class="theme-swatch" style="background:${c}"></span>`).join('');
-      return `
-        <button type="button" class="theme-option ${isActive ? 'active' : ''}" onclick="selectThemeOption('${t.id}')">
-          <div>
-            <div class="theme-opt-name">${isActive ? '✓ ' : ''}${escapeHtml(t.name)}</div>
-            <div class="theme-opt-sub">${escapeHtml(t.sub)}</div>
-          </div>
-          <div class="theme-swatches">${swatches}</div>
-        </button>
-      `;
-    }).join('');
-  }
-
-  function selectThemeOption(themeId) {
-    applyTheme(themeId);
-    closeThemeModal();
-  }
-
-  let sites = safeParseJson(localStorage.getItem(STORAGE_SITES_KEY), null) || JSON.parse(JSON.stringify(defaultSites));
-  let widths = safeParseJson(localStorage.getItem(STORAGE_WIDTHS_KEY), null) || [...defaultWidths];
-
-  function normalizeItem(raw, fallbackDate = '') {
-    const firstLine = String(raw?.content || '').split(/\r?\n/)[0] || 'ไม่มีหัวข้อ';
-    return {
-      id: raw?.id || (Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
-      title: String(raw?.title || firstLine).trim() || 'ไม่มีหัวข้อ',
-      content: String(raw?.content || ''),
-      createdAt: String(raw?.createdAt || fallbackDate || formatNowThaiDateTime()),
-      folded: raw?.folded === undefined ? true : Boolean(raw.folded)
-    };
-  }
-
-  function loadInitialWorkNotes() {
-    const savedV2 = localStorage.getItem(STORAGE_WORK_NOTES_KEY);
-    if (savedV2 !== null) {
-      const parsed = safeParseJson(savedV2, []);
-      return Array.isArray(parsed) ? parsed.map(n => normalizeItem(n)) : [];
-    }
-    const savedV1 = localStorage.getItem(LEGACY_WORK_NOTES_KEY);
-    if (savedV1 !== null) {
-      const parsed = safeParseJson(savedV1, []);
-      return Array.isArray(parsed) ? parsed.map(n => normalizeItem(n)) : [];
-    }
-    const legacy = localStorage.getItem(LEGACY_NOTES_KEY);
-    if (legacy !== null) {
-      const parsed = safeParseJson(legacy, []);
-      return Array.isArray(parsed) ? parsed.map(n => normalizeItem(n)) : [];
-    }
-    return [];
-  }
-
-  function loadInitialPatternData() {
-    const savedParts = safeParseJson(localStorage.getItem(STORAGE_PATTERN_PARTS_KEY), {});
-    const savedMeta = safeParseJson(localStorage.getItem(STORAGE_PATTERN_META_KEY), null);
-
-    const parts = {};
-    let orderedIds = [];
-
-    if (savedMeta && Array.isArray(savedMeta.order) && savedMeta.order.length > 0) {
-      orderedIds = [...savedMeta.order];
-    } else {
-      orderedIds = [...STARTER_PART_IDS, ...Object.keys(savedParts).filter(k => !STARTER_PART_IDS.includes(k))];
-    }
-
-    STARTER_PART_IDS.forEach(sid => {
-      if (!orderedIds.includes(sid)) orderedIds.unshift(sid);
-    });
-
-    const labels = {};
-    orderedIds.forEach(id => {
-      parts[id] = Array.isArray(savedParts[id]) ? savedParts[id].map(item => normalizeItem(item)) : [];
-      labels[id] = (savedMeta && savedMeta.labels && savedMeta.labels[id]) ? String(savedMeta.labels[id]) : id;
-    });
-
-    return { parts, order: orderedIds, labels };
-  }
-
-  let workNotes = loadInitialWorkNotes();
-  saveWorkNotes();
-
-  const initialPattern = loadInitialPatternData();
-  let patternParts = initialPattern.parts;
-  let partOrder = initialPattern.order;
-  let partLabels = initialPattern.labels;
-  let currentPatternPart = partOrder[0] || 'PART1';
-  let editingTarget = null;
-  let pendingDelete = null;
-
-  function isStarterPart(partId) {
-    return STARTER_PART_IDS.includes(partId);
-  }
-
-  function getPartLabel(partId) {
-    return partLabels[partId] || partId;
-  }
-
-  function savePatternData() {
-    localStorage.setItem(STORAGE_PATTERN_PARTS_KEY, JSON.stringify(patternParts));
-    localStorage.setItem(STORAGE_PATTERN_META_KEY, JSON.stringify({
-      order: partOrder,
-      labels: partLabels
-    }));
-  }
-
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function highlightMatch(text, rawQuery) {
-    const source = String(text || '');
-    const q = String(rawQuery || '').trim();
-    if (!q) return escapeHtml(source);
-
-    const lowerSource = source.toLowerCase();
-    const lowerQ = q.toLowerCase();
-    let result = '';
-    let pos = 0;
-
-    while (true) {
-      const idx = lowerSource.indexOf(lowerQ, pos);
-      if (idx === -1) {
-        result += escapeHtml(source.slice(pos));
-        break;
-      }
-      result += escapeHtml(source.slice(pos, idx));
-      result += `<mark class="search-hl">${escapeHtml(source.slice(idx, idx + q.length))}</mark>`;
-      pos = idx + q.length;
-    }
-    return result;
-  }
-
-  function splitIntoDisplayLines(content, charsPerLine = 42) {
-    const text = String(content || '');
-    if (!text) return [];
-    const paragraphs = text.split(/\r?\n/);
-    const lines = [];
-
-    for (const para of paragraphs) {
-      if (para.length === 0) {
-        lines.push('');
-        continue;
-      }
-      let cursor = 0;
-      while (cursor < para.length) {
-        lines.push(para.slice(cursor, cursor + charsPerLine));
-        cursor += charsPerLine;
-      }
-    }
-    return lines;
-  }
-
-  function copyTextToClipboard(text, btnEl, event) {
-    if (event) event.stopPropagation();
-    const finishCopy = () => {
-      if (!btnEl) return;
-      const orig = btnEl.textContent;
-      btnEl.classList.add('copied');
-      btnEl.textContent = 'คัดลอกแล้ว';
-      setTimeout(() => {
-        btnEl.classList.remove('copied');
-        btnEl.textContent = orig;
-      }, 1500);
+    const DEFAULT_STATE = {
+      theme: "slate",
+      activePart: "ALL",
+      allCollapsed: false,
+      date90: new Date().toISOString().slice(0, 10),
+      parts: [...DEFAULT_PARTS],
+      patterns: [
+        {
+          id: "p-1",
+          part: "PART 1",
+          title: "ทักทายและรับเรื่องเบื้องต้น",
+          body: "สวัสดีค่ะ แอดมินรับเรื่องตรวจสอบให้เรียบร้อยแล้ว รอสักครู่นะคะ",
+          collapsed: false
+        },
+        {
+          id: "p-2",
+          part: "PART 2",
+          title: "แจ้งขอข้อมูลเพิ่มเติมเพื่อยืนยัน",
+          body: "รบกวนแจ้งรายละเอียดเพิ่มเติมและแคปหน้าจอรายการล่าสุดให้แอดมินตรวจสอบได้เลยค่ะ",
+          collapsed: false
+        }
+      ],
+      notes: [],
+      multiviewUrls: ["", "", "", "", ""],
+      updatedAt: 0
     };
 
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(finishCopy);
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
+    let state = loadLocalState();
+    let editingPatternId = null;
+    let isSyncing = false;
+    let syncDebounceTimer = null;
+
+    function loadLocalState() {
       try {
-        document.execCommand('copy');
-        finishCopy();
-      } catch (e) {}
-      document.body.removeChild(ta);
-    }
-  }
-
-  function syncTopActiveStates() {
-    const mvOpen = document.getElementById('multiviewDrawer')?.classList.contains('open');
-    const wOpen = document.getElementById('noteDrawer')?.classList.contains('open');
-    document.getElementById('topBtnMultiView')?.classList.toggle('active', Boolean(mvOpen));
-    document.getElementById('topBtnWork')?.classList.toggle('active', Boolean(wOpen));
-  }
-
-  function toggleChecker() {
-    const checkerDrawer = document.getElementById('checkerDrawer');
-    const noteDrawer = document.getElementById('noteDrawer');
-    const mvDrawer = document.getElementById('multiviewDrawer');
-    if (!checkerDrawer.classList.contains('open')) {
-      noteDrawer.classList.remove('open');
-      mvDrawer.classList.remove('open');
-      syncTopActiveStates();
-    }
-    checkerDrawer.classList.toggle('open');
-  }
-
-  /* ================== ลิ้นชักมัลติวิว 5 ช่อง ================== */
-  function toggleMultiViewDrawer() {
-    const mvDrawer = document.getElementById('multiviewDrawer');
-    if (mvDrawer.classList.contains('open')) {
-      closeMultiViewDrawer();
-    } else {
-      openMultiViewDrawer();
-    }
-  }
-
-  function openMultiViewDrawer() {
-    document.getElementById('noteDrawer').classList.remove('open');
-    document.getElementById('checkerDrawer').classList.remove('open');
-    const mvDrawer = document.getElementById('multiviewDrawer');
-    mvDrawer.classList.remove('collapsed');
-    updateCollapseMultiViewBtnText();
-    mvDrawer.classList.add('open');
-    syncTopActiveStates();
-  }
-
-  function closeMultiViewDrawer() {
-    document.getElementById('multiviewDrawer').classList.remove('open');
-    syncTopActiveStates();
-  }
-
-  function toggleCollapseMultiViewDrawer() {
-    const mvDrawer = document.getElementById('multiviewDrawer');
-    mvDrawer.classList.toggle('collapsed');
-    updateCollapseMultiViewBtnText();
-  }
-
-  function updateCollapseMultiViewBtnText() {
-    const mvDrawer = document.getElementById('multiviewDrawer');
-    const btn = document.getElementById('collapseMultiViewBtn');
-    if (btn) {
-      btn.textContent = mvDrawer.classList.contains('collapsed') ? 'กางออก' : 'พับเก็บ';
-    }
-  }
-
-  /* ================== แก้ไขหัวข้อ วันที่ประกาศ (โน๊ตหน้างาน) และข้อความ ================== */
-  function openEditItemModal(targetInfo, item) {
-    editingTarget = targetInfo;
-    const isWork = targetInfo.kind === 'work';
-    const label = targetInfo.kind === 'pattern'
-      ? `✏️ แก้ไข Patternใช้งาน (${getPartLabel(targetInfo.part)})`
-      : '✏️ แก้ไขโน๊ตหน้างาน';
-    document.getElementById('editItemModalTitle').textContent = label;
-    document.getElementById('editItemTitleInput').value = item.title || '';
-
-    const dateWrap = document.getElementById('editDateWrap');
-    const dateInput = document.getElementById('editItemDateInput');
-    if (isWork) {
-      dateWrap.classList.add('visible');
-      dateInput.value = item.createdAt || formatNowThaiDateTime();
-    } else {
-      dateWrap.classList.remove('visible');
-      dateInput.value = '';
-    }
-
-    document.getElementById('editItemContentInput').value = item.content || '';
-    document.getElementById('editItemModal').style.display = 'flex';
-  }
-
-  function setEditDateNow() {
-    const dateInput = document.getElementById('editItemDateInput');
-    if (dateInput) {
-      dateInput.value = formatNowThaiDateTime();
-      dateInput.focus();
-    }
-  }
-
-  function closeEditItemModal() {
-    editingTarget = null;
-    document.getElementById('editDateWrap').classList.remove('visible');
-    document.getElementById('editItemModal').style.display = 'none';
-  }
-
-  function saveEditItem() {
-    if (!editingTarget) return;
-    const newTitle = document.getElementById('editItemTitleInput').value.trim() || 'ไม่มีหัวข้อ';
-    const newContent = document.getElementById('editItemContentInput').value.trim();
-
-    if (editingTarget.kind === 'pattern') {
-      const list = patternParts[editingTarget.part] || [];
-      const target = list.find(item => item.id === editingTarget.id);
-      if (target) {
-        target.title = newTitle;
-        target.content = newContent;
-        savePatternData();
-        renderPatternList();
-      }
-    } else if (editingTarget.kind === 'work') {
-      const target = workNotes.find(item => item.id === editingTarget.id);
-      if (target) {
-        const rawDate = document.getElementById('editItemDateInput').value.trim();
-        target.title = newTitle;
-        target.createdAt = rawDate || target.createdAt || formatNowThaiDateTime();
-        target.content = newContent;
-        saveWorkNotes();
-        renderWorkNotes();
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          parts: Array.isArray(parsed.parts) && parsed.parts.length ? parsed.parts : [...DEFAULT_PARTS],
+          patterns: Array.isArray(parsed.patterns) ? parsed.patterns : [...DEFAULT_STATE.patterns],
+          notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+          multiviewUrls: Array.isArray(parsed.multiviewUrls) && parsed.multiviewUrls.length === 5
+            ? parsed.multiviewUrls
+            : ["", "", "", "", ""]
+        };
+      } catch (err) {
+        return structuredClone(DEFAULT_STATE);
       }
     }
-    closeEditItemModal();
-  }
 
-  /* ================== Patternใช้งาน & จัดการ PART ================== */
-  function renderPartTabs() {
-    const tabsContainer = document.getElementById('partTabsContainer');
-    if (!tabsContainer) return;
-
-    tabsContainer.innerHTML = partOrder.map(partId => {
-      const isActive = partId === currentPatternPart;
-      const canDelete = !isStarterPart(partId);
-      const delBtnHtml = canDelete
-        ? `<button type="button" class="part-tab-del" title="ลบ PART นี้" onclick="requestDeletePart('${partId}', event)">✕</button>`
-        : '';
-
-      return `
-        <div class="part-tab-wrap ${isActive ? 'active' : ''}">
-          <button type="button" class="part-tab-btn" onclick="switchPatternPart('${partId}')">${escapeHtml(getPartLabel(partId))}</button>
-          ${delBtnHtml}
-        </div>
-      `;
-    }).join('');
-
-    const renameInput = document.getElementById('renamePartInput');
-    if (renameInput) {
-      renameInput.value = getPartLabel(currentPatternPart);
+    function saveLocalState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    const hintEl = document.getElementById('partLockedHint');
-    if (hintEl) {
-      hintEl.textContent = isStarterPart(currentPatternPart)
-        ? '(PART ตั้งต้น 1–3 ลบไม่ได้ แต่เปลี่ยนชื่อได้)'
-        : '(สามารถเปลี่ยนชื่อหรือลบ PART นี้ได้)';
+    function showToast(message) {
+      const toast = document.getElementById("toastBox");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.remove("show"), 2400);
     }
 
-    const badge = document.getElementById('patternPartBadge');
-    if (badge) {
-      badge.textContent = `กำลังใช้งาน: ${getPartLabel(currentPatternPart)}`;
-    }
-  }
-
-  function openAddPartModal() {
-    const input = document.getElementById('newPartNameInput');
-    if (input) {
-      input.value = `PART${partOrder.length + 1}`;
-      document.getElementById('addPartModal').style.display = 'flex';
-      setTimeout(() => { input.focus(); input.select(); }, 30);
-    }
-  }
-
-  function closeAddPartModal() {
-    document.getElementById('addPartModal').style.display = 'none';
-  }
-
-  function confirmAddPart() {
-    const input = document.getElementById('newPartNameInput');
-    const rawName = (input?.value || '').trim();
-    const uniqueId = 'CUSTOM_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-    const label = rawName || `PART${partOrder.length + 1}`;
-
-    partOrder.push(uniqueId);
-    patternParts[uniqueId] = [];
-    partLabels[uniqueId] = label;
-    currentPatternPart = uniqueId;
-
-    savePatternData();
-    closeAddPartModal();
-    renderPartTabs();
-    renderPatternList();
-  }
-
-  function renameCurrentPart() {
-    const input = document.getElementById('renamePartInput');
-    if (!input || !currentPatternPart) return;
-    const newLabel = input.value.trim();
-    if (!newLabel) {
-      input.focus();
-      return;
-    }
-    partLabels[currentPatternPart] = newLabel;
-    savePatternData();
-    renderPartTabs();
-    renderPatternList();
-  }
-
-  function requestDeletePart(partId, event) {
-    if (event) event.stopPropagation();
-    if (isStarterPart(partId)) return;
-
-    const itemCount = (patternParts[partId] || []).length;
-    pendingDelete = { kind: 'part', part: partId, step: 1 };
-    document.getElementById('deleteConfirmTitle').textContent = '⚠️ ยืนยันการลบ PART (รอบที่ 1/2)';
-    document.getElementById('deleteConfirmDesc').textContent = 'ต้องการลบ PART นี้จริงหรือเปล่า? รายการโน๊ตทั้งหมดใน PART นี้จะถูกลบไปด้วยนะ';
-    document.getElementById('deleteConfirmPreview').textContent = `${getPartLabel(partId)} (${itemCount} รายการ)`;
-    document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบ PART';
-    document.getElementById('deleteConfirmModal').style.display = 'flex';
-  }
-
-  function togglePatternComposer(event) {
-    if (event) event.stopPropagation();
-    const composer = document.getElementById('patternComposer');
-    const btn = document.getElementById('toggleComposerBtn');
-    if (!composer) return;
-    const isCollapsed = composer.classList.toggle('collapsed');
-    if (btn) btn.textContent = isCollapsed ? '+เพิ่ม' : 'ปิด';
-  }
-
-  function switchPatternPart(partId) {
-    if (!partOrder.includes(partId)) return;
-    currentPatternPart = partId;
-    renderPartTabs();
-    renderPatternList();
-  }
-
-  function addPatternItem() {
-    const titleEl = document.getElementById('patternTitleInput');
-    const contentEl = document.getElementById('patternContentInput');
-    const title = titleEl.value.trim();
-    const content = contentEl.value.trim();
-
-    if (!title && !content) {
-      titleEl.focus();
-      return;
+    function setSyncStatus(mode, text) {
+      const badge = document.getElementById("syncBadge");
+      const label = document.getElementById("syncText");
+      badge.className = "sync-badge " + mode;
+      label.textContent = text;
     }
 
-    if (!Array.isArray(patternParts[currentPatternPart])) {
-      patternParts[currentPatternPart] = [];
+    async function pullFromCloud(silent = false) {
+      if (!GOOGLE_SCRIPT_URL) {
+        setSyncStatus("error", "ยังไม่ใส่ลิงก์ชีต");
+        return;
+      }
+      if (isSyncing) return;
+      isSyncing = true;
+      setSyncStatus("syncing", "กำลังดึงข้อมูล...");
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, { method: "GET", cache: "no-store" });
+        const rawText = await res.text();
+        const remote = JSON.parse(rawText || "{}");
+
+        if (remote && typeof remote === "object" && Array.isArray(remote.patterns)) {
+          const remoteTime = Number(remote.updatedAt || 0);
+          const localTime = Number(state.updatedAt || 0);
+          if (remoteTime >= localTime || localTime === 0) {
+            state = {
+              ...structuredClone(DEFAULT_STATE),
+              ...remote,
+              parts: Array.isArray(remote.parts) && remote.parts.length ? remote.parts : [...DEFAULT_PARTS],
+              multiviewUrls: Array.isArray(remote.multiviewUrls) && remote.multiviewUrls.length === 5
+                ? remote.multiviewUrls
+                : ["", "", "", "", ""],
+              updatedAt: remoteTime || Date.now()
+            };
+            saveLocalState();
+            renderAll();
+          }
+        }
+        setSyncStatus("synced", "ซิงค์แล้ว");
+        if (!silent) showToast("ดึงข้อมูลล่าสุดจาก Google Sheets แล้ว");
+      } catch (err) {
+        setSyncStatus("error", "ดึงข้อมูลไม่สำเร็จ");
+        if (!silent) showToast("เชื่อมต่อ Google Sheets ไม่สำเร็จ");
+      } finally {
+        isSyncing = false;
+      }
     }
 
-    patternParts[currentPatternPart].unshift({
-      id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-      title: title || 'ไม่มีหัวข้อ',
-      content,
-      createdAt: formatNowThaiDateTime(),
-      folded: true
-    });
-    savePatternData();
+    async function pushToCloud(silent = true) {
+      if (!GOOGLE_SCRIPT_URL) {
+        setSyncStatus("error", "ยังไม่ใส่ลิงก์ชีต");
+        return;
+      }
+      state.updatedAt = Date.now();
+      saveLocalState();
+      setSyncStatus("syncing", "กำลังซิงค์...");
 
-    titleEl.value = '';
-    contentEl.value = '';
-    renderPatternList();
-  }
-
-  function toggleFoldPatternItem(id, event) {
-    if (event) event.stopPropagation();
-    const list = patternParts[currentPatternPart] || [];
-    const target = list.find(item => item.id === id);
-    if (!target) return;
-    target.folded = !target.folded;
-    savePatternData();
-    renderPatternList();
-  }
-
-  function setAllPatternFolded(folded) {
-    const list = patternParts[currentPatternPart] || [];
-    list.forEach(item => { item.folded = folded; });
-    savePatternData();
-    renderPatternList();
-  }
-
-  function editPatternItem(id, event) {
-    if (event) event.stopPropagation();
-    const list = patternParts[currentPatternPart] || [];
-    const target = list.find(item => item.id === id);
-    if (!target) return;
-    openEditItemModal({ kind: 'pattern', part: currentPatternPart, id }, target);
-  }
-
-  function requestDeletePatternItem(id, event) {
-    if (event) event.stopPropagation();
-    const list = patternParts[currentPatternPart] || [];
-    const target = list.find(item => item.id === id);
-    if (!target) return;
-
-    pendingDelete = { kind: 'pattern', part: currentPatternPart, id };
-    document.getElementById('deleteConfirmTitle').textContent = '⚠️ ยืนยันการลบ';
-    document.getElementById('deleteConfirmDesc').textContent = 'ต้องการลบรายการนี้จริงหรือเปล่า? เมื่อลบแล้วจะกู้คืนไม่ได้นะ';
-    document.getElementById('deleteConfirmPreview').textContent = `${target.title} — ${target.content || '(ไม่มีข้อความ)'}`;
-    document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบ';
-    document.getElementById('deleteConfirmModal').style.display = 'flex';
-  }
-
-  function copyPatternItem(id, btnEl, event) {
-    const list = patternParts[currentPatternPart] || [];
-    const target = list.find(item => item.id === id);
-    if (!target) return;
-    copyTextToClipboard(target.content, btnEl, event);
-  }
-
-  function renderPatternList() {
-    const listEl = document.getElementById('patternList');
-    const countEl = document.getElementById('patternCountLabel');
-    const rawQuery = (document.getElementById('patternSearchInput')?.value || '').trim();
-    const query = rawQuery.toLowerCase();
-    const list = patternParts[currentPatternPart] || [];
-    const partName = getPartLabel(currentPatternPart);
-    if (!listEl) return;
-
-    const filtered = query
-      ? list.filter(item =>
-          String(item.title || '').toLowerCase().includes(query) ||
-          String(item.content || '').toLowerCase().includes(query)
-        )
-      : list;
-
-    if (countEl) {
-      countEl.textContent = query
-        ? `${partName}: ${filtered.length} / ${list.length} รายการ`
-        : `${partName}: ${list.length} รายการ`;
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(state)
+        });
+        setSyncStatus("synced", "ซิงค์แล้ว");
+        if (!silent) showToast("บันทึกและซิงค์ขึ้น Google Sheets เรียบร้อย");
+      } catch (err) {
+        setSyncStatus("error", "ซิงค์ไม่สำเร็จ");
+        if (!silent) showToast("ส่งข้อมูลขึ้น Google Sheets ไม่สำเร็จ");
+      }
     }
 
-    if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="note-empty" style="column-span: all;">${list.length === 0 ? `ยังไม่มีรายการใน ${escapeHtml(partName)} กด "+เพิ่ม" ที่กล่องเพิ่ม Pattern ด้านบนเพื่อบันทึกได้เลย` : `ไม่พบรายการใน ${escapeHtml(partName)} ที่ตรงกับคำค้นหา`}</div>`;
-      return;
+    function scheduleSync() {
+      saveLocalState();
+      setSyncStatus("syncing", "รอซิงค์...");
+      clearTimeout(syncDebounceTimer);
+      syncDebounceTimer = setTimeout(() => pushToCloud(true), 600);
     }
 
-    listEl.innerHTML = filtered.map(item => {
-      const contentStr = String(item.content || '');
-      const displayLines = splitIntoDisplayLines(contentStr, 42);
-      const needsFold = displayLines.length > 4;
-      const isFolded = needsFold ? Boolean(item.folded) : false;
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-      let bodyHtml;
-      if (isFolded) {
-        const firstFourText = displayLines.slice(0, 4).join('\n');
-        bodyHtml = `${highlightMatch(firstFourText, rawQuery)}\n<span class="pattern-more-dots">....</span>`;
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      const trimmed = query.trim();
+      if (!trimmed) return safe;
+      const regex = new RegExp(`(${escapeRegExp(escapeHtml(trimmed))})`, "gi");
+      return safe.replace(regex, "<mark>$1</mark>");
+    }
+
+    function applyTheme() {
+      document.body.setAttribute("data-theme", state.theme || "slate");
+      document.getElementById("themeSelect").value = state.theme || "slate";
+    }
+
+    function update90DayChecker() {
+      const input = document.getElementById("date90Input");
+      const badge = document.getElementById("date90Badge");
+      if (!state.date90) {
+        state.date90 = new Date().toISOString().slice(0, 10);
+      }
+      input.value = state.date90;
+
+      const start = new Date(state.date90 + "T00:00:00");
+      if (isNaN(start.getTime())) {
+        badge.textContent = "-";
+        return;
+      }
+
+      const target = new Date(start);
+      target.setDate(target.getDate() + 90);
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      const formattedTarget = target.toLocaleDateString("th-TH", { day: "2-digit", month: "short", year: "2-digit" });
+
+      badge.className = "checker-status";
+      if (diffDays < 0) {
+        badge.classList.add("expired");
+        badge.textContent = `เกิน ${Math.abs(diffDays)} วัน (${formattedTarget})`;
+      } else if (diffDays <= 14) {
+        badge.classList.add("warn");
+        badge.textContent = `อีก ${diffDays} วัน (${formattedTarget})`;
       } else {
-        bodyHtml = highlightMatch(contentStr, rawQuery);
+        badge.classList.add("ok");
+        badge.textContent = `อีก ${diffDays} วัน (${formattedTarget})`;
+      }
+    }
+
+    function renderPartTabs() {
+      const tabsContainer = document.getElementById("partTabs");
+      const partSelect = document.getElementById("patternPartSelect");
+
+      if (!state.parts.includes(state.activePart)) {
+        state.activePart = "ALL";
       }
 
-      const foldBtnHtml = needsFold
-        ? `<button class="note-mini-btn" onclick="toggleFoldPatternItem('${item.id}', event)">${isFolded ? 'กาง' : 'พับ'}</button>`
-        : '';
+      tabsContainer.innerHTML = state.parts.map((part) => {
+        const activeClass = state.activePart === part ? "active" : "";
+        const label = part === "ALL" ? "ทั้งหมด" : part;
+        return `<button class="part-tab ${activeClass}" data-part="${escapeHtml(part)}">${escapeHtml(label)}</button>`;
+      }).join("");
 
-      const headClickAttr = needsFold ? `onclick="toggleFoldPatternItem('${item.id}', event)"` : '';
+      const selectableParts = state.parts.filter((p) => p !== "ALL");
+      partSelect.innerHTML = selectableParts.map((part) =>
+        `<option value="${escapeHtml(part)}">${escapeHtml(part)}</option>`
+      ).join("");
 
-      return `
-        <div class="pattern-card">
-          <div class="pattern-card-top" ${headClickAttr}>
-            <div class="pattern-card-title" title="${escapeHtml(item.title)}">${highlightMatch(item.title, rawQuery)}</div>
-            <div class="pattern-card-btns">
-              <button class="note-mini-btn copy-btn" onclick="copyPatternItem('${item.id}', this, event)">คัดลอก</button>
-              ${foldBtnHtml}
-              <button class="note-mini-btn" onclick="editPatternItem('${item.id}', event)">แก้ไข</button>
-              <button class="note-mini-btn del" onclick="requestDeletePatternItem('${item.id}', event)">ลบ</button>
-            </div>
-          </div>
-          <div class="pattern-card-content">${bodyHtml}</div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  /* ================== โน๊ตหน้างาน ================== */
-  function toggleWorkDrawer() {
-    const noteDrawer = document.getElementById('noteDrawer');
-    if (noteDrawer.classList.contains('open')) {
-      closeWorkDrawer();
-    } else {
-      openWorkDrawer();
-    }
-  }
-
-  function openWorkDrawer() {
-    document.getElementById('multiviewDrawer').classList.remove('open');
-    document.getElementById('checkerDrawer').classList.remove('open');
-    const noteDrawer = document.getElementById('noteDrawer');
-    noteDrawer.classList.remove('collapsed');
-    updateCollapseBtnText();
-    syncNewNoteDateInput(false);
-    noteDrawer.classList.add('open');
-    syncTopActiveStates();
-    renderWorkNotes();
-  }
-
-  function closeWorkDrawer() {
-    document.getElementById('noteDrawer').classList.remove('open');
-    syncTopActiveStates();
-  }
-
-  function toggleCollapseNoteDrawer() {
-    const drawer = document.getElementById('noteDrawer');
-    drawer.classList.toggle('collapsed');
-    updateCollapseBtnText();
-  }
-
-  function updateCollapseBtnText() {
-    const drawer = document.getElementById('noteDrawer');
-    const btn = document.getElementById('collapseNoteBtn');
-    if (btn) {
-      btn.textContent = drawer.classList.contains('collapsed') ? 'กางออก' : 'พับเก็บ';
-    }
-  }
-
-  function toggleWorkNoteComposer(event) {
-    if (event) event.stopPropagation();
-    const composer = document.getElementById('workNoteComposer');
-    const btn = document.getElementById('toggleWorkComposerBtn');
-    if (!composer) return;
-    const isCollapsed = composer.classList.toggle('collapsed');
-    if (btn) btn.textContent = isCollapsed ? '+เพิ่ม' : 'ปิด';
-    if (!isCollapsed) {
-      syncNewNoteDateInput(false);
-      setTimeout(() => document.getElementById('noteTitleInput')?.focus(), 30);
-    }
-  }
-
-  function saveWorkNotes() {
-    localStorage.setItem(STORAGE_WORK_NOTES_KEY, JSON.stringify(workNotes));
-  }
-
-  function addWorkNote() {
-    const dateEl = document.getElementById('noteDateInput');
-    const titleEl = document.getElementById('noteTitleInput');
-    const contentEl = document.getElementById('noteContentInput');
-    const announcedAt = (dateEl?.value || '').trim() || formatNowThaiDateTime();
-    const title = titleEl.value.trim();
-    const content = contentEl.value.trim();
-
-    if (!title && !content) {
-      titleEl.focus();
-      return;
+      tabsContainer.querySelectorAll(".part-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activePart = btn.getAttribute("data-part");
+          renderPartTabs();
+          renderPatterns();
+          scheduleSync();
+        });
+      });
     }
 
-    workNotes.unshift({
-      id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-      title: title || 'ไม่มีหัวข้อ',
-      content,
-      createdAt: announcedAt,
-      folded: true
-    });
-    saveWorkNotes();
+    function renderPatterns() {
+      const grid = document.getElementById("patternGrid");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
 
-    titleEl.value = '';
-    contentEl.value = '';
-    if (dateEl) dateEl.value = formatNowThaiDateTime();
-    renderWorkNotes();
-  }
+      const filtered = state.patterns.filter((item) => {
+        const matchPart = state.activePart === "ALL" || item.part === state.activePart;
+        if (!matchPart) return false;
+        if (!query) return true;
+        return (
+          String(item.title || "").toLowerCase().includes(query) ||
+          String(item.body || "").toLowerCase().includes(query) ||
+          String(item.part || "").toLowerCase().includes(query)
+        );
+      });
 
-  function editWorkNote(id, event) {
-    if (event) event.stopPropagation();
-    const target = workNotes.find(n => n.id === id);
-    if (!target) return;
-    openEditItemModal({ kind: 'work', id }, target);
-  }
+      const collapseBtn = document.getElementById("toggleAllCollapseBtn");
+      collapseBtn.textContent = state.allCollapsed ? "กางทั้งหมด" : "พับทั้งหมด";
 
-  function toggleFoldWorkNote(id, event) {
-    if (event) event.stopPropagation();
-    const target = workNotes.find(n => n.id === id);
-    if (!target) return;
-    target.folded = !target.folded;
-    saveWorkNotes();
-    renderWorkNotes();
-  }
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">ไม่พบข้อมูล Pattern ตามเงื่อนไขที่เลือก</div>`;
+        return;
+      }
 
-  function setAllWorkNotesFolded(folded) {
-    workNotes.forEach(n => { n.folded = folded; });
-    saveWorkNotes();
-    renderWorkNotes();
-  }
-
-  function requestDeleteWorkNote(id, event) {
-    if (event) event.stopPropagation();
-    const target = workNotes.find(n => n.id === id);
-    if (!target) return;
-    pendingDelete = { kind: 'work', id };
-    const firstLine = String(target.content || '').split(/\r?\n/)[0] || '(ไม่มีข้อความ)';
-    document.getElementById('deleteConfirmTitle').textContent = '⚠️ ยืนยันการลบ';
-    document.getElementById('deleteConfirmDesc').textContent = 'ต้องการลบรายการนี้จริงหรือเปล่า? เมื่อลบแล้วจะกู้คืนไม่ได้นะ';
-    document.getElementById('deleteConfirmPreview').textContent = `${target.title || 'ไม่มีหัวข้อ'} — ${firstLine}`;
-    document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบ';
-    document.getElementById('deleteConfirmModal').style.display = 'flex';
-  }
-
-  function copyWorkNote(id, btnEl, event) {
-    const target = workNotes.find(n => n.id === id);
-    if (!target) return;
-    copyTextToClipboard(target.content, btnEl, event);
-  }
-
-  function renderWorkNotes() {
-    const listEl = document.getElementById('noteList');
-    const countEl = document.getElementById('noteCountLabel');
-    const rawQuery = (document.getElementById('noteSearchInput')?.value || '').trim();
-    const query = rawQuery.toLowerCase();
-    if (!listEl) return;
-
-    const filtered = query
-      ? workNotes.filter(n =>
-          String(n.title || '').toLowerCase().includes(query) ||
-          String(n.content || '').toLowerCase().includes(query) ||
-          String(n.createdAt || '').toLowerCase().includes(query)
-        )
-      : workNotes;
-
-    if (countEl) {
-      countEl.textContent = query
-        ? `${filtered.length} / ${workNotes.length} รายการ`
-        : `${workNotes.length} รายการ`;
-    }
-
-    if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="note-empty">${workNotes.length === 0 ? 'ยังไม่มีโน๊ตหน้างาน กด "+เพิ่ม" ที่กล่องเพิ่มโน๊ตหน้างานด้านบนได้เลย' : 'ไม่พบโน้ตที่ตรงกับคำค้นหา'}</div>`;
-      return;
-    }
-
-    listEl.innerHTML = filtered.map(n => {
-      const firstLine = String(n.content || '').split(/\r?\n/)[0] || '';
-      const dateStr = n.createdAt || formatNowThaiDateTime();
-      return `
-        <div class="note-item ${n.folded ? 'folded' : ''}">
-          <div class="note-item-head" onclick="toggleFoldWorkNote('${n.id}', event)">
-            <div class="note-item-meta">
-              <div class="note-item-title-row">
-                <div class="note-item-title" title="${escapeHtml(n.title)}">${highlightMatch(n.title, rawQuery)}</div>
-                <span class="note-item-date" title="วันที่ประกาศ: ${escapeHtml(dateStr)}">🗓️ ${highlightMatch(dateStr, rawQuery)}</span>
+      grid.innerHTML = filtered.map((item) => {
+        const isCollapsed = Boolean(item.collapsed || state.allCollapsed);
+        return `
+          <article class="pattern-card" data-id="${escapeHtml(item.id)}">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <span class="part-pill">${highlightText(item.part, query)}</span>
+                <h3 class="card-title">${highlightText(item.title, query)}</h3>
               </div>
-              <div class="note-item-preview" title="${escapeHtml(firstLine)}">${highlightMatch(firstLine, rawQuery)}</div>
+              <div class="card-actions">
+                <button class="icon-btn copy-btn" data-id="${escapeHtml(item.id)}" title="คัดลอกข้อความ">คัดลอก</button>
+                <button class="icon-btn toggle-btn" data-id="${escapeHtml(item.id)}" title="พับ/กาง">${isCollapsed ? "กาง" : "พับ"}</button>
+                <button class="icon-btn edit-btn" data-id="${escapeHtml(item.id)}" title="แก้ไข">แก้ไข</button>
+                <button class="icon-btn del-btn" data-id="${escapeHtml(item.id)}" title="ลบ">ลบ</button>
+              </div>
             </div>
-            <div class="note-item-btns">
-              <button class="note-mini-btn copy-btn" onclick="copyWorkNote('${n.id}', this, event)">คัดลอก</button>
-              <button class="note-mini-btn" onclick="editWorkNote('${n.id}', event)">แก้ไข</button>
-              <button class="note-mini-btn" onclick="toggleFoldWorkNote('${n.id}', event)">${n.folded ? 'กาง' : 'พับ'}</button>
-              <button class="note-mini-btn del" onclick="requestDeleteWorkNote('${n.id}', event)">ลบ</button>
-            </div>
+            <div class="card-body ${isCollapsed ? "collapsed" : ""}">${highlightText(item.body, query)}</div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const target = state.patterns.find((p) => p.id === btn.dataset.id);
+          if (!target) return;
+          try {
+            await navigator.clipboard.writeText(target.body);
+            showToast(`คัดลอก "${target.title}" แล้ว`);
+          } catch {
+            showToast("ไม่สามารถคัดลอกอัตโนมัติได้");
+          }
+        });
+      });
+
+      grid.querySelectorAll(".toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = state.patterns.find((p) => p.id === btn.dataset.id);
+          if (!target) return;
+          target.collapsed = !Boolean(target.collapsed || state.allCollapsed);
+          if (state.allCollapsed) state.allCollapsed = false;
+          renderPatterns();
+          scheduleSync();
+        });
+      });
+
+      grid.querySelectorAll(".edit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openPatternModal(btn.dataset.id));
+      });
+
+      grid.querySelectorAll(".del-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.patterns = state.patterns.filter((p) => p.id !== btn.dataset.id);
+          renderPatterns();
+          scheduleSync();
+          showToast("ลบ Pattern แล้ว");
+        });
+      });
+    }
+
+    function renderNotes() {
+      const list = document.getElementById("notesList");
+      const dateInput = document.getElementById("noteAnnounceDate");
+      if (!dateInput.value) {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+      }
+
+      if (!state.notes.length) {
+        list.innerHTML = `<div class="empty-state">ยังไม่มีบันทึกโน๊ตหน้างาน</div>`;
+        return;
+      }
+
+      list.innerHTML = state.notes.map((note) => `
+        <div class="note-item">
+          <div class="note-meta">
+            <span class="note-announce">วันที่ประกาศ: ${escapeHtml(note.announceDate || "-")}</span>
+            <span>บันทึกเมื่อ: ${escapeHtml(note.createdAtLabel || "")}</span>
+            <button class="icon-btn del-note-btn" data-id="${escapeHtml(note.id)}">ลบ</button>
           </div>
-          <div class="note-item-body">${highlightMatch(n.content, rawQuery)}</div>
+          <div class="note-text">${escapeHtml(note.content)}</div>
         </div>
-      `;
-    }).join('');
-  }
+      `).join("");
 
-  /* ================== ยืนยันการลบ ================== */
-  function closeDeleteConfirm() {
-    pendingDelete = null;
-    document.getElementById('deleteConfirmModal').style.display = 'none';
-  }
+      list.querySelectorAll(".del-note-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.notes = state.notes.filter((n) => n.id !== btn.dataset.id);
+          renderNotes();
+          scheduleSync();
+        });
+      });
+    }
 
-  function confirmDeleteItem() {
-    if (!pendingDelete) return;
-    if (pendingDelete.kind === 'part') {
-      const targetPart = pendingDelete.part;
-      if (isStarterPart(targetPart)) {
-        closeDeleteConfirm();
-        return;
+    function renderMultiview() {
+      const grid = document.getElementById("multiviewGrid");
+      grid.innerHTML = [0, 1, 2, 3, 4].map((idx) => {
+        const rawUrl = (state.multiviewUrls[idx] || "").trim();
+        const safeSrc = rawUrl && /^https?:\/\//i.test(rawUrl) ? escapeHtml(rawUrl) : "";
+        return `
+          <div class="mv-slot">
+            <div class="mv-bar">
+              <strong style="font-size: 0.82rem; min-width: 56px;">ช่อง ${idx + 1}</strong>
+              <input
+                type="url"
+                class="mv-url-input"
+                data-idx="${idx}"
+                value="${escapeHtml(rawUrl)}"
+                placeholder="https://example.com"
+              />
+              <button class="icon-btn mv-load-btn" data-idx="${idx}">โหลด</button>
+            </div>
+            <iframe class="mv-frame" id="mvFrame-${idx}" src="${safeSrc}" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".mv-load-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          const input = grid.querySelector(`.mv-url-input[data-idx="${idx}"]`);
+          const url = input.value.trim();
+          state.multiviewUrls[idx] = url;
+          const frame = document.getElementById(`mvFrame-${idx}`);
+          frame.src = /^https?:\/\//i.test(url) ? url : "";
+          scheduleSync();
+        });
+      });
+    }
+
+    function openPatternModal(patternId = null) {
+      editingPatternId = patternId;
+      const modal = document.getElementById("patternModalBackdrop");
+      const titleEl = document.getElementById("patternModalTitle");
+      const partSelect = document.getElementById("patternPartSelect");
+      const titleInput = document.getElementById("patternTitleInput");
+      const bodyInput = document.getElementById("patternBodyInput");
+
+      if (patternId) {
+        const found = state.patterns.find((p) => p.id === patternId);
+        if (!found) return;
+        titleEl.textContent = "แก้ไข Pattern";
+        partSelect.value = found.part;
+        titleInput.value = found.title;
+        bodyInput.value = found.body;
+      } else {
+        titleEl.textContent = "เพิ่ม Pattern ใหม่";
+        partSelect.value = state.activePart !== "ALL" ? state.activePart : (state.parts[1] || "PART 1");
+        titleInput.value = "";
+        bodyInput.value = "";
       }
 
-      if (pendingDelete.step === 1) {
-        pendingDelete.step = 2;
-        const itemCount = (patternParts[targetPart] || []).length;
-        document.getElementById('deleteConfirmTitle').textContent = '🚨 ย้ำอีกรอบ! แน่ใจนะว่าจะลบ PART นี้ (รอบที่ 2/2)';
-        document.getElementById('deleteConfirmDesc').textContent = 'ย้ำอีกครั้งค่ะ หากกดยืนยันรอบนี้ PART และโน๊ตข้างในจะถูกลบถาวรทันที';
-        document.getElementById('deleteConfirmPreview').textContent = `${getPartLabel(targetPart)} (${itemCount} รายการ)`;
-        document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบถาวร';
-        return;
-      }
+      modal.classList.add("open");
+      titleInput.focus();
+    }
 
-      partOrder = partOrder.filter(id => id !== targetPart);
-      delete patternParts[targetPart];
-      delete partLabels[targetPart];
-      if (currentPatternPart === targetPart) {
-        currentPatternPart = partOrder[0] || 'PART1';
-      }
-      savePatternData();
+    function closePatternModal() {
+      document.getElementById("patternModalBackdrop").classList.remove("open");
+      editingPatternId = null;
+    }
+
+    function renderAll() {
+      applyTheme();
+      update90DayChecker();
       renderPartTabs();
-      renderPatternList();
-    } else if (pendingDelete.kind === 'pattern') {
-      const p = pendingDelete.part;
-      patternParts[p] = (patternParts[p] || []).filter(item => item.id !== pendingDelete.id);
-      savePatternData();
-      renderPatternList();
-    } else if (pendingDelete.kind === 'work') {
-      workNotes = workNotes.filter(n => n.id !== pendingDelete.id);
-      saveWorkNotes();
-      renderWorkNotes();
+      renderPatterns();
+      renderNotes();
+      renderMultiview();
     }
-    closeDeleteConfirm();
-  }
 
-  /* ================== 5 ช่องเว็บ (ในลิ้นชักมัลติวิว 5 ช่อง) ================== */
-  function formatCleanDomain(url) {
-    return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-  }
-
-  function renderSplitView() {
-    const container = document.getElementById('splitContainer');
-    container.innerHTML = '';
-
-    sites.forEach((site, index) => {
-      const cleanDomain = formatCleanDomain(site.url);
-      const topBannerHtml = index === 4 ? `<div class="tmw-banner">truemoney wallet</div>` : '';
-
-      const card = document.createElement('div');
-      card.className = 'web-card';
-      card.id = `card-${index}`;
-      card.style.flexBasis = `${widths[index]}%`;
-      card.style.flexGrow = '0';
-      card.style.flexShrink = '1';
-
-      card.innerHTML = `
-        ${topBannerHtml}
-        <div class="card-header">
-          <div class="badge-num">${index + 1}</div>
-          <div class="site-name" id="name-label-${index}" title="${site.name}">${site.name}</div>
-          <button class="btn-card" onclick="resetOne(${index})" title="รีเซ็ตและรีเฟรชเฉพาะช่องนี้">
-            <svg class="reset-spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-              <polyline points="21 3 21 9 15 9"/>
-            </svg>
-            <span>RESET</span>
-          </button>
-        </div>
-        <div class="iframe-container">
-          <div class="iframe-shield"></div>
-          <iframe id="frame-${index}" src="${site.url}" loading="lazy"></iframe>
-        </div>
-        <div class="card-footer" id="footer-label-${index}" title="${site.url}">${cleanDomain}</div>
-      `;
-      container.appendChild(card);
-
-      if (index < sites.length - 1) {
-        const resizer = document.createElement('div');
-        resizer.className = 'resizer';
-        resizer.dataset.index = index;
-        initResize(resizer, index);
-        container.appendChild(resizer);
-      }
+    document.getElementById("themeSelect").addEventListener("change", (e) => {
+      state.theme = e.target.value;
+      applyTheme();
+      scheduleSync();
     });
-  }
 
-  function initResize(resizer, leftIndex) {
-    let startX = 0;
-    let startLeftWidth = 0;
-    let startRightWidth = 0;
-    let containerWidth = 0;
+    document.getElementById("date90Input").addEventListener("change", (e) => {
+      state.date90 = e.target.value;
+      update90DayChecker();
+      scheduleSync();
+    });
 
-    const onMouseDown = (e) => {
+    document.getElementById("searchInput").addEventListener("input", () => renderPatterns());
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      renderPatterns();
+    });
+
+    document.getElementById("toggleAllCollapseBtn").addEventListener("click", () => {
+      state.allCollapsed = !state.allCollapsed;
+      state.patterns.forEach((p) => { p.collapsed = state.allCollapsed; });
+      renderPatterns();
+      scheduleSync();
+    });
+
+    document.getElementById("openAddPatternBtn").addEventListener("click", () => openPatternModal(null));
+    document.getElementById("cancelPatternModalBtn").addEventListener("click", closePatternModal);
+
+    document.getElementById("savePatternModalBtn").addEventListener("click", () => {
+      const part = document.getElementById("patternPartSelect").value || "PART 1";
+      const title = document.getElementById("patternTitleInput").value.trim();
+      const body = document.getElementById("patternBodyInput").value.trim();
+      if (!title || !body) {
+        showToast("กรุณากรอกทั้งหัวข้อและเนื้อหา Pattern");
+        return;
+      }
+
+      if (editingPatternId) {
+        const target = state.patterns.find((p) => p.id === editingPatternId);
+        if (target) {
+          target.part = part;
+          target.title = title;
+          target.body = body;
+        }
+        showToast("อัปเดต Pattern แล้ว");
+      } else {
+        state.patterns.unshift({
+          id: "p-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          part,
+          title,
+          body,
+          collapsed: false
+        });
+        showToast("เพิ่ม Pattern ใหม่แล้ว");
+      }
+
+      closePatternModal();
+      renderPatterns();
+      scheduleSync();
+    });
+
+    document.getElementById("openAddPartBtn").addEventListener("click", () => {
+      document.getElementById("newPartNameInput").value = "";
+      document.getElementById("partModalBackdrop").classList.add("open");
+      document.getElementById("newPartNameInput").focus();
+    });
+
+    document.getElementById("cancelPartModalBtn").addEventListener("click", () => {
+      document.getElementById("partModalBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("savePartModalBtn").addEventListener("click", () => {
+      const name = document.getElementById("newPartNameInput").value.trim();
+      if (!name) return;
+      if (state.parts.includes(name)) {
+        showToast("มีชื่อ PART นี้อยู่แล้ว");
+        return;
+      }
+      state.parts.push(name);
+      state.activePart = name;
+      document.getElementById("partModalBackdrop").classList.remove("open");
+      renderPartTabs();
+      renderPatterns();
+      scheduleSync();
+      showToast(`เพิ่ม "${name}" แล้ว`);
+    });
+
+    document.getElementById("openNotesDrawerBtn").addEventListener("click", () => {
+      renderNotes();
+      document.getElementById("notesBackdrop").classList.add("open");
+    });
+
+    document.getElementById("closeNotesDrawerBtn").addEventListener("click", () => {
+      document.getElementById("notesBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("noteForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      startX = e.clientX;
-      const container = document.getElementById('splitContainer');
-      containerWidth = container.getBoundingClientRect().width;
+      const announceDate = document.getElementById("noteAnnounceDate").value;
+      const content = document.getElementById("noteContentInput").value.trim();
+      if (!content) return;
 
-      const leftCard = document.getElementById(`card-${leftIndex}`);
-      const rightCard = document.getElementById(`card-${leftIndex + 1}`);
+      state.notes.unshift({
+        id: "n-" + Date.now(),
+        announceDate,
+        content,
+        createdAtLabel: new Date().toLocaleString("th-TH", {
+          day: "2-digit",
+          month: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        })
+      });
 
-      startLeftWidth = leftCard.getBoundingClientRect().width;
-      startRightWidth = rightCard.getBoundingClientRect().width;
-
-      resizer.classList.add('dragging');
-      document.querySelectorAll('.iframe-shield').forEach(el => el.style.display = 'block');
-
-      document.addEventListener('mousemove', onMouseMove);
-      document.addEventListener('mouseup', onMouseUp);
-    };
-
-    const onMouseMove = (e) => {
-      const dx = e.clientX - startX;
-      const minPx = 140;
-
-      let newLeftPx = startLeftWidth + dx;
-      let newRightPx = startRightWidth - dx;
-
-      if (newLeftPx < minPx) {
-        newLeftPx = minPx;
-        newRightPx = startLeftWidth + startRightWidth - minPx;
-      } else if (newRightPx < minPx) {
-        newRightPx = minPx;
-        newLeftPx = startLeftWidth + startRightWidth - minPx;
-      }
-
-      const newLeftPct = (newLeftPx / containerWidth) * 100;
-      const newRightPct = (newRightPx / containerWidth) * 100;
-
-      widths[leftIndex] = newLeftPct;
-      widths[leftIndex + 1] = newRightPct;
-
-      document.getElementById(`card-${leftIndex}`).style.flexBasis = `${newLeftPct}%`;
-      document.getElementById(`card-${leftIndex + 1}`).style.flexBasis = `${newRightPct}%`;
-    };
-
-    const onMouseUp = () => {
-      resizer.classList.remove('dragging');
-      document.querySelectorAll('.iframe-shield').forEach(el => el.style.display = 'none');
-      localStorage.setItem(STORAGE_WIDTHS_KEY, JSON.stringify(widths));
-
-      document.removeEventListener('mousemove', onMouseMove);
-      document.removeEventListener('mouseup', onMouseUp);
-    };
-
-    resizer.addEventListener('mousedown', onMouseDown);
-  }
-
-  function resetWidths() {
-    widths = [...defaultWidths];
-    localStorage.setItem(STORAGE_WIDTHS_KEY, JSON.stringify(widths));
-    sites.forEach((_, i) => {
-      const card = document.getElementById(`card-${i}`);
-      if (card) card.style.flexBasis = '20%';
+      document.getElementById("noteContentInput").value = "";
+      renderNotes();
+      scheduleSync();
+      showToast("บันทึกโน๊ตหน้างานแล้ว");
     });
-  }
 
-  function resetOne(index) {
-    const fallbackSite = { ...defaultSites[index] };
-    const fallbackWidth = defaultWidths[index];
-
-    sites[index] = fallbackSite;
-    widths[index] = fallbackWidth;
-
-    localStorage.setItem(STORAGE_SITES_KEY, JSON.stringify(sites));
-    localStorage.setItem(STORAGE_WIDTHS_KEY, JSON.stringify(widths));
-
-    const card = document.getElementById(`card-${index}`);
-    if (card) card.style.flexBasis = `${fallbackWidth}%`;
-
-    const nameEl = document.getElementById(`name-label-${index}`);
-    if (nameEl) {
-      nameEl.textContent = fallbackSite.name;
-      nameEl.title = fallbackSite.name;
-    }
-
-    const footerEl = document.getElementById(`footer-label-${index}`);
-    if (footerEl) {
-      footerEl.textContent = formatCleanDomain(fallbackSite.url);
-      footerEl.title = fallbackSite.url;
-    }
-
-    const frame = document.getElementById(`frame-${index}`);
-    if (frame) {
-      frame.src = fallbackSite.url;
-    }
-  }
-
-  function refreshOne(index) {
-    const frame = document.getElementById(`frame-${index}`);
-    if (frame) {
-      frame.src = sites[index].url;
-    }
-  }
-
-  function refreshAll() {
-    sites.forEach((_, index) => refreshOne(index));
-  }
-
-  function openSettings() {
-    const fields = document.getElementById('editFields');
-    fields.innerHTML = '';
-    sites.forEach((site, i) => {
-      fields.innerHTML += `
-        <div class="edit-row">
-          <div class="edit-num">${i + 1}.</div>
-          <input type="text" class="name-in" id="name-${i}" value="${site.name}" placeholder="ชื่อเว็บ ${i + 1}">
-          <input type="text" class="url-in" id="url-${i}" value="${site.url}" placeholder="https://...">
-        </div>
-      `;
+    document.getElementById("openMultiviewDrawerBtn").addEventListener("click", () => {
+      renderMultiview();
+      document.getElementById("multiviewBackdrop").classList.add("open");
     });
-    document.getElementById('settingsModal').style.display = 'flex';
-  }
 
-  function closeSettings() {
-    document.getElementById('settingsModal').style.display = 'none';
-  }
+    document.getElementById("closeMultiviewDrawerBtn").addEventListener("click", () => {
+      document.getElementById("multiviewBackdrop").classList.remove("open");
+    });
 
-  function saveSettings() {
-    const updated = [];
-    for (let i = 0; i < 5; i++) {
-      let name = document.getElementById(`name-${i}`).value.trim() || `WEB ${i + 1}`;
-      let url = document.getElementById(`url-${i}`).value.trim();
-      if (url && !url.startsWith('http://') && !url.startsWith('https://')) {
-        url = 'https://' + url;
-      }
-      updated.push({ name, url: url || 'about:blank' });
-    }
-    sites = updated;
-    localStorage.setItem(STORAGE_SITES_KEY, JSON.stringify(sites));
-    closeSettings();
-    renderSplitView();
-  }
+    document.getElementById("saveMultiviewBtn").addEventListener("click", () => {
+      const inputs = document.querySelectorAll(".mv-url-input");
+      inputs.forEach((inp) => {
+        const idx = Number(inp.dataset.idx);
+        const url = inp.value.trim();
+        state.multiviewUrls[idx] = url;
+        const frame = document.getElementById(`mvFrame-${idx}`);
+        if (frame) frame.src = /^https?:\/\//i.test(url) ? url : "";
+      });
+      scheduleSync();
+      showToast("บันทึก URL มัลติวิวทั้ง 5 ช่องแล้ว");
+    });
 
-  function resetDefault() {
-    localStorage.removeItem(STORAGE_SITES_KEY);
-    sites = JSON.parse(JSON.stringify(defaultSites));
-    closeSettings();
-    renderSplitView();
-  }
+    document.getElementById("manualSyncBtn").addEventListener("click", async () => {
+      await pushToCloud(false);
+    });
 
-  applyTheme(currentTheme);
-  syncNewNoteDateInput(true);
-  renderSplitView();
-  renderWorkNotes();
-  renderPartTabs();
-  renderPatternList();
-</script>
-
+    renderAll();
+    pullFromCloud(true);
+  </script>
 </body>
 </html>
