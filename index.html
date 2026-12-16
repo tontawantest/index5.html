@@ -1675,14 +1675,14 @@
     </div>
   </div>
 
-  <!-- ป๊อปอัพแก้ไขหัวข้อ วันที่ (เฉพาะโน๊ตหน้างาน) และข้อความ -->
+  <!-- ป๊อปอัพแก้ไขหัวข้อ วันที่ประกาศ (เฉพาะโน๊ตหน้างาน) และข้อความ -->
   <div class="modal-bg" id="editItemModal">
     <div class="modal-box">
       <div class="modal-title" id="editItemModalTitle">✏️ แก้ไขรายการ</div>
       <label class="modal-label">หัวข้อ</label>
       <input type="text" class="modal-input" id="editItemTitleInput" placeholder="กรอกหัวข้อ...">
       <div class="edit-date-wrap" id="editDateWrap">
-        <label class="modal-label">วันที่บันทึก</label>
+        <label class="modal-label">วันที่ประกาศ</label>
         <div class="edit-date-row">
           <input type="text" class="modal-input" id="editItemDateInput" placeholder="เช่น 13/12/2026 09:05 หรือ 9/12/2026">
           <button type="button" class="note-mini-btn" onclick="setEditDateNow()">เวลาปัจจุบัน</button>
@@ -2067,7 +2067,7 @@
     }
   }
 
-  /* ================== แก้ไขหัวข้อ วันที่ (โน๊ตหน้างาน) และข้อความ ================== */
+  /* ================== แก้ไขหัวข้อ วันที่ประกาศ (โน๊ตหน้างาน) และข้อความ ================== */
   function openEditItemModal(targetInfo, item) {
     editingTarget = targetInfo;
     const isWork = targetInfo.kind === 'work';
@@ -2528,7 +2528,7 @@
             <div class="note-item-meta">
               <div class="note-item-title-row">
                 <div class="note-item-title" title="${escapeHtml(n.title)}">${highlightMatch(n.title, rawQuery)}</div>
-                <span class="note-item-date" title="วันที่บันทึก: ${escapeHtml(dateStr)}">🗓️ ${highlightMatch(dateStr, rawQuery)}</span>
+                <span class="note-item-date" title="วันที่ประกาศ: ${escapeHtml(dateStr)}">🗓️ ${highlightMatch(dateStr, rawQuery)}</span>
               </div>
               <div class="note-item-preview" title="${escapeHtml(firstLine)}">${highlightMatch(firstLine, rawQuery)}</div>
             </div>
