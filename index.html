@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>📋</text></svg>" />
   <title>Patternใช้งาน - หน้าหลักพร้อมใช้งาน - กดมัลติวิว 5 ช่องเพื่อเปิดลิ้นชักหน้าเว็บ</title>
   <style>
     :root {
@@ -127,7 +128,6 @@
       background: var(--bg-muted);
     }
 
-    /* แถบด้านบนสุดสไตล์คลาสสิก */
     .top-header {
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
@@ -204,12 +204,6 @@
       gap: 5px;
     }
 
-    .top-btn.active-drawer {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
     .theme-btn {
       padding: 4px 8px;
       font-size: 12px;
@@ -219,13 +213,11 @@
       border: 1px solid var(--border-strong);
     }
 
-    /* พื้นที่ทำงานหลัก */
     .workspace {
       padding: 10px 14px 24px;
       max-width: 100%;
     }
 
-    /* แถบแท็บ PART ด้านบน */
     .part-bar {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -295,7 +287,6 @@
       border: 1px dashed var(--border-strong);
     }
 
-    /* แถบเปลี่ยนชื่อ PART ที่เลือก */
     .rename-part-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -329,7 +320,6 @@
       color: var(--text-sub);
     }
 
-    /* แถบกำลังใช้งาน PART + เพิ่ม Pattern ใหม่ */
     .active-part-bar {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -378,7 +368,6 @@
       color: var(--text-sub);
     }
 
-    /* แถบค้นหา + ปุ่มพับทั้งหมด / กางทั้งหมด */
     .search-action-row {
       display: flex;
       align-items: center;
@@ -434,7 +423,6 @@
       border: 1px solid var(--border-strong);
     }
 
-    /* รายการ Pattern แนวนอนแบบแถว/การ์ดแนวนอนเหมือนต้นฉบับ */
     .pattern-list {
       display: flex;
       flex-wrap: wrap;
@@ -525,7 +513,6 @@
       font-size: 12.5px;
     }
 
-    /* ฟอร์มเพิ่ม/แก้ไข Pattern แบบอินไลน์หรือโมดอล */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -587,7 +574,6 @@
       gap: 6px;
     }
 
-    /* ลิ้นชักด้านขวา (เช็ก 90 วัน / โน๊ตหน้างาน) */
     .side-drawer-backdrop {
       position: fixed;
       inset: 38px 0 0 0;
@@ -638,7 +624,6 @@
       gap: 10px;
     }
 
-    /* กล่องเช็ก 90 วัน ในลิ้นชัก */
     .checker-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -698,7 +683,6 @@
       line-height: 1.6;
     }
 
-    /* รายการโน๊ตหน้างานในลิ้นชัก */
     .note-search-bar {
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
@@ -733,6 +717,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .note-row-card {
@@ -788,7 +774,6 @@
       display: block;
     }
 
-    /* มัลติวิว 5 ช่อง เต็มจอเหมือนภาพต้นฉบับ */
     .mv-overlay {
       position: fixed;
       inset: 38px 0 0 0;
@@ -911,7 +896,6 @@
   </style>
 </head>
 <body data-theme="warm">
-  <!-- แถบด้านบนสุด -->
   <header class="top-header">
     <div class="top-left">
       <span class="app-brand">📋 Patternใช้งาน</span>
@@ -926,13 +910,12 @@
       <button class="top-btn" id="openCheck90Btn">⏳ เช็ก 90 วัน</button>
       <button class="top-btn" id="openMultiviewBtn">🖥️ มัลติวิว 5 ช่อง</button>
       <button class="top-btn" id="openNotesBtn">📝 โน๊ตหน้างาน</button>
+      <button class="top-btn" id="downloadNotesTxtBtn" title="ดาวน์โหลดโน๊ตหน้างานเป็นไฟล์ .txt">⬇️ โหลดโน๊ต (.txt)</button>
       <button class="theme-btn" id="cycleThemeBtn" title="สลับโทนสีหน้าเว็บ">☀️ ธีม</button>
     </div>
   </header>
 
-  <!-- พื้นที่ทำงานหลัก -->
   <main class="workspace">
-    <!-- แถบเลือก PART ด้านบน -->
     <div class="part-bar">
       <div class="part-tabs-left" id="partTabsBar">
         <span class="part-label-main">📑 Patternใช้งาน</span>
@@ -942,7 +925,6 @@
       </div>
     </div>
 
-    <!-- แถบเปลี่ยนชื่อ PART ที่เลือก -->
     <div class="rename-part-box">
       <label for="renamePartInput">เปลี่ยนชื่อ PART ที่เลือก:</label>
       <input type="text" id="renamePartInput" placeholder="ชื่อ PART..." />
@@ -950,7 +932,6 @@
       <span class="rename-hint">(PART ตั้งต้น 1-3 ลบไม่ได้ แต่เปลี่ยนชื่อได้)</span>
     </div>
 
-    <!-- แถบกำลังใช้งาน PART + ปุ่มเพิ่ม Pattern ใหม่ -->
     <div class="active-part-bar">
       <div class="active-part-left">
         <span class="current-part-badge" id="currentPartBadge">กำลังใช้งาน: PART1</span>
@@ -962,7 +943,6 @@
       </div>
     </div>
 
-    <!-- แถบค้นหา + ปุ่มพับทั้งหมด / กางทั้งหมด -->
     <div class="search-action-row">
       <div class="search-strip">
         <span class="search-tag">ค้นหา</span>
@@ -973,11 +953,9 @@
       <button class="row-action-btn" id="expandAllBtn">กางทั้งหมด</button>
     </div>
 
-    <!-- รายการ Pattern -->
     <section class="pattern-list" id="patternListContainer"></section>
   </main>
 
-  <!-- ลิ้นชัก เช็ก 90 วัน -->
   <div class="side-drawer-backdrop" id="check90Backdrop">
     <aside class="side-drawer" style="width: min(440px, 100vw);">
       <div class="drawer-top">
@@ -1000,12 +978,12 @@
     </aside>
   </div>
 
-  <!-- ลิ้นชัก โน๊ตหน้างาน -->
   <div class="side-drawer-backdrop" id="notesBackdrop">
     <aside class="side-drawer">
       <div class="drawer-top">
         <div class="drawer-top-title">📝 โน๊ตหน้างาน</div>
         <div style="display: flex; gap: 5px;">
+          <button class="mini-btn" id="drawerDownloadNotesBtn">⬇️ โหลด .txt</button>
           <button class="mini-btn" id="drawerCollapseNotesBtn">พับเก็บ</button>
           <button class="mini-btn" id="closeNotesBtn">✕ ปิด</button>
         </div>
@@ -1035,7 +1013,6 @@
     </aside>
   </div>
 
-  <!-- มัลติวิว 5 ช่อง เต็มจอ -->
   <div class="mv-overlay" id="multiviewOverlay">
     <div class="mv-subbar">
       <div class="mv-subbar-left">
@@ -1052,10 +1029,9 @@
     <div class="mv-5-columns" id="mv5Columns"></div>
   </div>
 
-  <!-- โมดอล เพิ่ม/แก้ไข Pattern -->
   <div class="modal-overlay" id="patternModal">
     <div class="modal-card">
-      <div class="modal-head" id="patternModalTitle">เพิ่ม Pattern ใหม่</div>
+      <div class="modal-head" id="patternModalHeading">เพิ่ม Pattern ใหม่</div>
       <div class="m-field">
         <label for="patternModalPart">PART</label>
         <select id="patternModalPart"></select>
@@ -1075,7 +1051,6 @@
     </div>
   </div>
 
-  <!-- โมดอล เพิ่มโน๊ตหน้างาน -->
   <div class="modal-overlay" id="noteModal">
     <div class="modal-card">
       <div class="modal-head">เพิ่มโน๊ตหน้างานใหม่</div>
@@ -1098,7 +1073,6 @@
     </div>
   </div>
 
-  <!-- โมดอล เพิ่ม PART ใหม่ -->
   <div class="modal-overlay" id="partModal">
     <div class="modal-card">
       <div class="modal-head">เพิ่ม PART ใหม่</div>
@@ -1262,7 +1236,7 @@
     }
 
     function escRegex(s) {
-      return s.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     }
 
     function markMatch(text, query) {
@@ -1271,6 +1245,37 @@
       if (!q) return safe;
       const re = new RegExp(`(${escRegex(escHtml(q))})`, "gi");
       return safe.replace(re, "<mark>$1</mark>");
+    }
+
+    function downloadNotesAsTxt() {
+      const lines = [
+        "=== โน๊ตหน้างาน (Patternใช้งาน) ===",
+        `วันที่ส่งออก: ${new Date().toLocaleString("th-TH")}`,
+        `จำนวนโน๊ตทั้งหมด: ${appData.notes.length} รายการ`,
+        ""
+      ];
+
+      if (!appData.notes.length) {
+        lines.push("(ยังไม่มีโน๊ตหน้างาน)");
+      } else {
+        appData.notes.forEach((n, idx) => {
+          lines.push(`${idx + 1}. [${n.date || "-"}] ${n.title || "บันทึกหน้างาน"}`);
+          lines.push(String(n.body || ""));
+          lines.push("----------------------------------------");
+        });
+      }
+
+      const blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `โน๊ตหน้างาน-${stamp}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("ดาวน์โหลดไฟล์โน๊ต (.txt) แล้ว");
     }
 
     function applyTheme() {
@@ -1431,7 +1436,6 @@
               </div>
               <div style="display: flex; gap: 4px;">
                 <button class="mini-btn n-copy" data-id="${escHtml(n.id)}">คัดลอก</button>
-                <button class="mini-btn n-edit" data-id="${escHtml(n.id)}">แก้ไข</button>
                 <button class="mini-btn n-toggle" data-id="${escHtml(n.id)}">${isOpen ? "พับ" : "กาง"}</button>
                 <button class="mini-btn n-del" data-id="${escHtml(n.id)}">ลบ</button>
               </div>
@@ -1557,7 +1561,7 @@
     function openPatternEditor(id = null) {
       editingPatternId = id;
       const modal = document.getElementById("patternModal");
-      const titleEl = document.getElementById("patternModalTitle");
+      const titleEl = document.getElementById("patternModalHeading");
       const partSel = document.getElementById("patternModalPart");
       const tInp = document.getElementById("patternModalTitle");
       const bInp = document.getElementById("patternModalBody");
@@ -1588,8 +1592,9 @@
       renderMultiview5();
     }
 
-    // เหตุการณ์แถบด้านบน
     document.getElementById("manualSyncTopBtn").addEventListener("click", () => pushToSheet(false));
+    document.getElementById("downloadNotesTxtBtn").addEventListener("click", downloadNotesAsTxt);
+    document.getElementById("drawerDownloadNotesBtn").addEventListener("click", downloadNotesAsTxt);
 
     document.getElementById("cycleThemeBtn").addEventListener("click", () => {
       const idx = THEMES.indexOf(appData.theme);
@@ -1599,7 +1604,6 @@
       showToast(`ธีม: ${appData.theme}`);
     });
 
-    // ลิ้นชักเช็ก 90 วัน
     document.getElementById("openCheck90Btn").addEventListener("click", () => {
       document.getElementById("notesBackdrop").classList.remove("open");
       document.getElementById("multiviewOverlay").classList.remove("open");
@@ -1619,7 +1623,6 @@
       document.getElementById("check90ResultBox").textContent = 'กรอกวันที่ล่าสุดแล้วกด "ตรวจสอบเงื่อนไข"';
     });
 
-    // ลิ้นชักโน๊ตหน้างาน
     document.getElementById("openNotesBtn").addEventListener("click", () => {
       document.getElementById("check90Backdrop").classList.remove("open");
       document.getElementById("multiviewOverlay").classList.remove("open");
@@ -1678,7 +1681,6 @@
       showToast("เพิ่มโน๊ตหน้างานแล้ว");
     });
 
-    // มัลติวิว 5 ช่อง
     document.getElementById("openMultiviewBtn").addEventListener("click", () => {
       document.getElementById("check90Backdrop").classList.remove("open");
       document.getElementById("notesBackdrop").classList.remove("open");
@@ -1715,7 +1717,6 @@
       showToast("บันทึกลิงก์มัลติวิวทั้ง 5 ช่องแล้ว");
     });
 
-    // จัดการ PART และ Pattern
     document.getElementById("addPartTopBtn").addEventListener("click", () => {
       document.getElementById("partModalName").value = "";
       document.getElementById("partModal").classList.add("open");
