@@ -1,5 +1,4 @@
-# Parse pattern_cloud_sync_dashboard.html (from source 24) and apply all requested updates using Python
-base_html = r"""<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
@@ -425,33 +424,27 @@ base_html = r"""<!DOCTYPE html>
     }
 
     .pattern-list {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(280px, 1fr));
-      gap: 10px;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .pattern-list {
-        grid-template-columns: repeat(2, minmax(240px, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      .pattern-list {
-        grid-template-columns: 1fr;
-      }
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: flex-start;
     }
 
     .pattern-row-card {
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: 6px;
-      padding: 9px 12px;
+      padding: 8px 11px;
+      min-width: 280px;
+      max-width: 460px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 6px;
+    }
+
+    .pattern-row-card.expanded-body {
+      max-width: 620px;
     }
 
     .pattern-row-top {
@@ -510,7 +503,6 @@ base_html = r"""<!DOCTYPE html>
     }
 
     .empty-box {
-      grid-column: 1 / -1;
       width: 100%;
       background: var(--bg-card);
       border: 1px dashed var(--border-strong);
@@ -525,7 +517,7 @@ base_html = r"""<!DOCTYPE html>
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.45);
-      z-index: 95;
+      z-index: 90;
       display: none;
       align-items: center;
       justify-content: center;
@@ -537,9 +529,7 @@ base_html = r"""<!DOCTYPE html>
     }
 
     .modal-card {
-      width: min(540px, 100%);
-      max-height: 90vh;
-      overflow-y: auto;
+      width: min(480px, 100%);
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
@@ -555,9 +545,6 @@ base_html = r"""<!DOCTYPE html>
       font-size: 13.5px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
     .m-field {
@@ -648,24 +635,22 @@ base_html = r"""<!DOCTYPE html>
     }
 
     .checker-card h3 {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
     }
 
     .checker-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-sub);
     }
 
-    .checker-textarea {
+    .checker-input {
       width: 100%;
-      min-height: 76px;
-      padding: 9px 11px;
-      font-size: 13px;
-      border-radius: 8px;
-      border: 2px solid #3b82f6;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
       background: var(--bg-input);
-      resize: vertical;
     }
 
     .checker-actions {
@@ -676,93 +661,26 @@ base_html = r"""<!DOCTYPE html>
 
     .btn-blue {
       flex: 1;
-      padding: 8px 12px;
-      background: #1d64f2;
+      padding: 7px 12px;
+      background: #2563eb;
       color: #ffffff;
       border: none;
-      border-radius: 7px;
-      font-weight: 700;
-      font-size: 13px;
-    }
-
-    .btn-blue:hover {
-      background: #1650c7;
-    }
-
-    .btn-clear-soft {
-      padding: 8px 14px;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
+      border-radius: 6px;
       font-weight: 600;
       font-size: 12.5px;
     }
 
-    .result-box-active {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 12.5px;
+    .btn-blue:hover {
+      background: #1d4ed8;
     }
 
-    .result-box-inactive {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 12.5px;
-    }
-
-    .inner-template-box {
-      background: #ffffff;
-      border: 1px solid #fca5a5;
-      border-radius: 8px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .result-box-inactive .inner-template-box {
-      border-color: #86efac;
-    }
-
-    .btn-copy-red {
-      width: 100%;
-      padding: 8px 10px;
-      background: #dc2626;
-      color: #ffffff;
-      border: none;
+    .checker-result {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
       border-radius: 6px;
-      font-weight: 700;
+      padding: 10px 12px;
       font-size: 12.5px;
-    }
-
-    .btn-copy-red:hover {
-      background: #b91c1c;
-    }
-
-    .btn-copy-green {
-      width: 100%;
-      padding: 8px 10px;
-      background: #15803d;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 12.5px;
-    }
-
-    .btn-copy-green:hover {
-      background: #166534;
+      line-height: 1.6;
     }
 
     .note-search-bar {
@@ -799,6 +717,8 @@ base_html = r"""<!DOCTYPE html>
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .note-row-card {
@@ -914,7 +834,7 @@ base_html = r"""<!DOCTYPE html>
     }
 
     .mv-col-head {
-      padding: 6px 8px;
+      padding: 5px 8px;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -925,15 +845,22 @@ base_html = r"""<!DOCTYPE html>
       font-weight: 700;
     }
 
-    .mv-col-suburl {
-      padding: 3px 8px;
+    .mv-col-urlbar {
+      padding: 4px 6px;
       background: var(--bg-card);
       border-bottom: 1px solid var(--border);
-      font-size: 10.5px;
-      color: var(--text-sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      display: flex;
+      gap: 4px;
+    }
+
+    .mv-col-urlbar input {
+      flex: 1;
+      min-width: 0;
+      padding: 3px 6px;
+      font-size: 11px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
     }
 
     .mv-col-iframe {
@@ -941,19 +868,6 @@ base_html = r"""<!DOCTYPE html>
       width: 100%;
       border: none;
       background: #ffffff;
-    }
-
-    .mv-edit-row {
-      display: grid;
-      grid-template-columns: 24px 130px 1fr;
-      gap: 8px;
-      align-items: center;
-    }
-
-    @media (max-width: 520px) {
-      .mv-edit-row {
-        grid-template-columns: 1fr;
-      }
     }
 
     .toast-msg {
@@ -979,6 +893,144 @@ base_html = r"""<!DOCTYPE html>
       opacity: 1;
       transform: translateY(0);
     }
+
+    .pattern-row-card.expanded-body {
+      flex: 1 1 100%;
+      max-width: 100%;
+    }
+    .mv-col-head-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+    }
+    .mv-col-name-input {
+      width: 100%;
+      max-width: 140px;
+      padding: 2px 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+    }
+    .mv-col-name-input:hover, .mv-col-name-input:focus {
+      border-color: var(--border-strong);
+      background: var(--bg-input);
+      outline: none;
+    }
+    .mv-col {
+      position: relative;
+    }
+    .mv-resize-handle {
+      position: absolute;
+      top: 0;
+      right: -3px;
+      width: 6px;
+      height: 100%;
+      cursor: col-resize;
+      z-index: 5;
+      background: transparent;
+      transition: background 0.15s;
+    }
+    .mv-resize-handle:hover, .mv-resize-handle.resizing {
+      background: var(--accent);
+    }
+    .mv-settings-row {
+      display: grid;
+      grid-template-columns: 32px 150px 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+    .mv-settings-num {
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+    }
+    .c90-time-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .c90-time-input {
+      flex: 1 1 110px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+    }
+    .c90-box-active {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 12px;
+      color: #7f1d1d;
+    }
+    body[data-theme="dark"] .c90-box-active {
+      background: rgba(185, 28, 28, 0.18);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+    .c90-box-inactive {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 12px;
+      color: #14532d;
+    }
+    body[data-theme="dark"] .c90-box-inactive {
+      background: rgba(22, 163, 74, 0.18);
+      border-color: rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+    }
+    .c90-msg-card {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      color: #1f2937;
+      white-space: pre-line;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    body[data-theme="dark"] .c90-msg-card {
+      background: rgba(17, 24, 39, 0.78);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #f3f4f6;
+    }
+    .c90-copy-btn-red {
+      margin-top: 8px;
+      width: 100%;
+      padding: 7px 12px;
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .c90-copy-btn-red:hover {
+      background: #b91c1c;
+    }
+    .c90-copy-btn-green {
+      margin-top: 8px;
+      width: 100%;
+      padding: 7px 12px;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .c90-copy-btn-green:hover {
+      background: #15803d;
+    }
+
   </style>
 </head>
 <body data-theme="warm">
@@ -996,6 +1048,7 @@ base_html = r"""<!DOCTYPE html>
       <button class="top-btn" id="openCheck90Btn">⏳ เช็ก 90 วัน</button>
       <button class="top-btn" id="openMultiviewBtn">🖥️ มัลติวิว 5 ช่อง</button>
       <button class="top-btn" id="openNotesBtn">📝 โน๊ตหน้างาน</button>
+      <button class="top-btn" id="downloadNotesTxtBtn" title="ดาวน์โหลดโน๊ตหน้างานเป็นไฟล์ .txt">⬇️ โหลดโน๊ต (.txt)</button>
       <button class="theme-btn" id="cycleThemeBtn" title="สลับโทนสีหน้าเว็บ">☀️ ธีม</button>
     </div>
   </header>
@@ -1050,13 +1103,17 @@ base_html = r"""<!DOCTYPE html>
       <div class="drawer-body">
         <div class="checker-card">
           <h3>ตรวจสอบสถานะเคลื่อนไหว (90 วัน)</h3>
-          <div class="checker-sub">เวลาไทย (UTC+7) — กรอกวันที่ล่าสุด (รองรับ YYYY-MM-DD, DD/MM/YYYY หรือเลือกวันที่)</div>
-          <textarea id="check90DateInput" class="checker-textarea" placeholder="เช่น 21/11/2026 20:32 หรือ 16/8/2026 20:32"></textarea>
+          <div class="checker-sub">เวลาไทย (UTC+7) — กรอกวัน/เวลาล่าสุด เช่น <code>21/11/2026 20:32</code> หรือ <code>2026-09-20</code></div>
+          <input type="text" id="check90DateInput" class="checker-input" placeholder="เช่น 21/11/2026 20:32 หรือ 2026-09-20" />
+          <div class="c90-time-row">
+            <input type="date" id="check90DatePicker" class="c90-time-input" />
+            <input type="time" id="check90TimePicker" class="c90-time-input" value="00:00" step="60" />
+          </div>
           <div class="checker-actions">
             <button class="btn-blue" id="runCheck90Btn">ตรวจสอบเงื่อนไข</button>
-            <button class="btn-clear-soft" id="clearCheck90Btn">ล้าง</button>
+            <button class="mini-btn" id="clearCheck90Btn" style="padding: 7px 11px;">ล้าง</button>
           </div>
-          <div id="check90ResultBox"></div>
+          <div class="checker-result" id="check90ResultBox">กรอกวันที่ล่าสุดแล้วกด "ตรวจสอบเงื่อนไข"</div>
         </div>
       </div>
     </aside>
@@ -1067,6 +1124,7 @@ base_html = r"""<!DOCTYPE html>
       <div class="drawer-top">
         <div class="drawer-top-title">📝 โน๊ตหน้างาน</div>
         <div style="display: flex; gap: 5px;">
+          <button class="mini-btn" id="drawerDownloadNotesBtn">⬇️ โหลด .txt</button>
           <button class="mini-btn" id="drawerCollapseNotesBtn">พับเก็บ</button>
           <button class="mini-btn" id="closeNotesBtn">✕ ปิด</button>
         </div>
@@ -1103,27 +1161,13 @@ base_html = r"""<!DOCTYPE html>
       </div>
       <div class="mv-subbar-actions">
         <button class="mini-btn" id="resetMvSizesBtn">↻ รีเซ็ตขนาดช่อง</button>
-        <button class="mini-btn" id="openMvSettingsBtn">⚙️ ตั้งค่าลิงก์เว็บ</button>
+        <button class="mini-btn" id="saveMvUrlsBtn">⚙️ ตั้งค่าลิงก์เว็บ</button>
         <button class="mini-btn" id="reloadAllMvBtn">🔄 รีเฟรชทั้งหมด</button>
         <button class="mini-btn" id="hideMvBtn">ซ่อนเก็บ</button>
         <button class="mini-btn" id="closeMvBtn">✕ ปิด</button>
       </div>
     </div>
     <div class="mv-5-columns" id="mv5Columns"></div>
-  </div>
-
-  <div class="modal-overlay" id="mvSettingsModal">
-    <div class="modal-card" style="width: min(620px, 100%);">
-      <div class="modal-head">
-        <span>⚙️ แก้ไขรายชื่อและลิงก์หน้าเว็บ (ทั้ง 5 ช่อง)</span>
-        <button class="mini-btn" id="closeMvSettingsTopBtn">✕</button>
-      </div>
-      <div id="mvSettingsRows" style="display: flex; flex-direction: column; gap: 8px;"></div>
-      <div class="modal-foot">
-        <button class="mini-btn" id="cancelMvSettingsBtn">ยกเลิก</button>
-        <button class="btn-blue" style="flex: 0; padding: 6px 14px;" id="saveMvSettingsBtn">บันทึกลิงก์ทั้ง 5 ช่อง</button>
-      </div>
-    </div>
   </div>
 
   <div class="modal-overlay" id="patternModal">
@@ -1135,11 +1179,11 @@ base_html = r"""<!DOCTYPE html>
       </div>
       <div class="m-field">
         <label for="patternModalTitle">หัวข้อ Pattern</label>
-        <input type="text" id="patternModalTitle" placeholder="เช่น รายชื่อ MY ufa หรือ omi" />
+        <input type="text" id="patternModalTitle" placeholder="เช่น ❤️ สวัสดีจ้าคุณพี่" />
       </div>
       <div class="m-field">
         <label for="patternModalBody">ข้อความ Pattern</label>
-        <textarea id="patternModalBody" rows="5" placeholder="พิมพ์ข้อความหรือลิงก์ที่ต้องการคัดลอกใช้งาน..."></textarea>
+        <textarea id="patternModalBody" rows="5" placeholder="พิมพ์ข้อความที่ต้องการคัดลอกใช้งาน..."></textarea>
       </div>
       <div class="modal-foot">
         <button class="mini-btn" id="cancelPatternModalBtn">ยกเลิก</button>
@@ -1150,7 +1194,7 @@ base_html = r"""<!DOCTYPE html>
 
   <div class="modal-overlay" id="noteModal">
     <div class="modal-card">
-      <div class="modal-head" id="noteModalHeading">เพิ่มโน๊ตหน้างานใหม่</div>
+      <div class="modal-head">เพิ่มโน๊ตหน้างานใหม่</div>
       <div class="m-field">
         <label for="noteModalTitle">หัวข้อโน๊ต</label>
         <input type="text" id="noteModalTitle" placeholder="เช่น สรุปประชุม / แจ้งยอด / อัปเดตหน้างาน" />
@@ -1184,21 +1228,57 @@ base_html = r"""<!DOCTYPE html>
     </div>
   </div>
 
+  
+  <div class="modal-overlay" id="mvSettingsModal">
+    <div class="modal-card" style="width: min(640px, 100%);">
+      <div class="modal-head">⚙️ แก้ไขรายชื่อและลิงก์หน้าเว็บ (ทั้ง 5 ช่อง)</div>
+      <div style="font-size: 11.5px; color: var(--text-sub);">ค่าที่บันทึกจะถูกเก็บเป็นค่าตั้งต้นในเบราว์เซอร์และซิงค์ขึ้น Google Sheets</div>
+      <div id="mvSettingsRows" style="display: flex; flex-direction: column; gap: 8px; max-height: 65vh; overflow-y: auto;"></div>
+      <div class="modal-foot">
+        <button class="mini-btn" id="cancelMvSettingsBtn">ยกเลิก</button>
+        <button class="btn-blue" style="flex: 0; padding: 5px 14px;" id="saveMvSettingsModalBtn">บันทึกลิงก์</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="editNoteModal">
+    <div class="modal-card">
+      <div class="modal-head">✏️ แก้ไขโน๊ตหน้างาน</div>
+      <div class="m-field">
+        <label for="editNoteTitle">หัวข้อโน๊ต</label>
+        <input type="text" id="editNoteTitle" />
+      </div>
+      <div class="m-field">
+        <label for="editNoteDate">วันที่ประกาศ / วันที่บันทึก</label>
+        <input type="date" id="editNoteDate" />
+      </div>
+      <div class="m-field">
+        <label for="editNoteBody">รายละเอียดโน๊ต</label>
+        <textarea id="editNoteBody" rows="6"></textarea>
+      </div>
+      <div class="modal-foot">
+        <button class="mini-btn" id="cancelEditNoteModalBtn">ยกเลิก</button>
+        <button class="btn-blue" style="flex: 0; padding: 5px 12px;" id="saveEditNoteModalBtn">บันทึกการแก้ไข</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-msg" id="toastMsg"></div>
 
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTiO7GBo1rEW0L4cOYasyGh7omMPmrdOaupIMYCOxW1yXoD9k2KQou8DN7TJnpgrAG/exec";
 
-    const STORAGE_KEY = "pattern_classic_cloud_v2";
+    const STORAGE_KEY = "pattern_classic_cloud_v1";
     const THEMES = ["warm", "dark", "sage", "rose", "slate"];
     const PROTECTED_PARTS = ["PART1", "PART2", "PART3"];
 
-    const DEFAULT_MULTIVIEW_SLOTS = [
-      { name: "BAPEZADU", url: "https://bapezadu.com/register" },
-      { name: "NUFIVEVA", url: "https://nufiveva.com/register" },
-      { name: "VAZELITI", url: "https://vazeliti.com/register" },
-      { name: "KINGS28", url: "https://kings28.com/register" },
-      { name: "USUN68", url: "https://usun68.asia/register" }
+    const DEFAULT_MV_NAMES = ["BAPEZADU", "NUFIVEVA", "VAZELITI", "KINGS28", "USUN68"];
+    const DEFAULT_MV_URLS = [
+      "https://bapezadu.com/register",
+      "https://nufiveva.com/register",
+      "https://vazeliti.com/register",
+      "https://kings28.com/register",
+      "https://usun68.asia/register"
     ];
 
     const DEFAULT_DATA = {
@@ -1207,7 +1287,8 @@ base_html = r"""<!DOCTYPE html>
       parts: ["PART1", "PART2", "PART3"],
       patterns: [],
       notes: [],
-      multiviewSlots: DEFAULT_MULTIVIEW_SLOTS.map((s) => ({ ...s })),
+      multiviewNames: [...DEFAULT_MV_NAMES],
+      multiviewUrls: [...DEFAULT_MV_URLS],
       updatedAt: 0
     };
 
@@ -1215,27 +1296,9 @@ base_html = r"""<!DOCTYPE html>
       return JSON.parse(JSON.stringify(o));
     }
 
-    function normalizeMultiviewSlots(raw) {
-      if (Array.isArray(raw) && raw.length === 5) {
-        return raw.map((item, idx) => {
-          if (typeof item === "string") {
-            return {
-              name: item.trim() || DEFAULT_MULTIVIEW_SLOTS[idx].name,
-              url: item.trim() || DEFAULT_MULTIVIEW_SLOTS[idx].url
-            };
-          }
-          return {
-            name: (item && item.name ? String(item.name) : DEFAULT_MULTIVIEW_SLOTS[idx].name).trim(),
-            url: (item && item.url ? String(item.url) : DEFAULT_MULTIVIEW_SLOTS[idx].url).trim()
-          };
-        });
-      }
-      return DEFAULT_MULTIVIEW_SLOTS.map((s) => ({ ...s }));
-    }
-
     function loadLocalData() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("pattern_classic_cloud_v1");
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return cloneObj(DEFAULT_DATA);
         const parsed = JSON.parse(raw);
         const parts = Array.isArray(parsed.parts) && parsed.parts.length >= 3
@@ -1248,7 +1311,12 @@ base_html = r"""<!DOCTYPE html>
           activePart: parts.includes(parsed.activePart) ? parsed.activePart : parts[0],
           patterns: Array.isArray(parsed.patterns) ? parsed.patterns : [],
           notes: Array.isArray(parsed.notes) ? parsed.notes : [],
-          multiviewSlots: normalizeMultiviewSlots(parsed.multiviewSlots || parsed.multiviewUrls)
+          multiviewNames: Array.isArray(parsed.multiviewNames) && parsed.multiviewNames.length === 5
+            ? parsed.multiviewNames.map((n, i) => (n && String(n).trim()) ? String(n).trim() : DEFAULT_MV_NAMES[i])
+            : [...DEFAULT_MV_NAMES],
+          multiviewUrls: Array.isArray(parsed.multiviewUrls) && parsed.multiviewUrls.length === 5
+            ? parsed.multiviewUrls.map((u, i) => (u && String(u).trim()) ? String(u).trim() : DEFAULT_MV_URLS[i])
+            : [...DEFAULT_MV_URLS]
         };
       } catch {
         return cloneObj(DEFAULT_DATA);
@@ -1291,19 +1359,21 @@ base_html = r"""<!DOCTYPE html>
         if (remote && typeof remote === "object" && Array.isArray(remote.patterns)) {
           const rTime = Number(remote.updatedAt || 0);
           const lTime = Number(appData.updatedAt || 0);
-          if (rTime > lTime) {
+          if (rTime >= lTime || lTime === 0) {
             const parts = Array.isArray(remote.parts) && remote.parts.length >= 3
               ? remote.parts
               : ["PART1", "PART2", "PART3"];
-            const remoteSlots = Array.isArray(remote.multiviewSlots) || Array.isArray(remote.multiviewUrls)
-              ? normalizeMultiviewSlots(remote.multiviewSlots || remote.multiviewUrls)
-              : appData.multiviewSlots;
             appData = {
               ...cloneObj(DEFAULT_DATA),
               ...remote,
               parts,
               activePart: parts.includes(remote.activePart) ? remote.activePart : parts[0],
-              multiviewSlots: remoteSlots,
+              multiviewNames: Array.isArray(remote.multiviewNames) && remote.multiviewNames.length === 5
+                ? remote.multiviewNames.map((n, i) => (n && String(n).trim()) ? String(n).trim() : DEFAULT_MV_NAMES[i])
+                : (Array.isArray(appData.multiviewNames) ? appData.multiviewNames : [...DEFAULT_MV_NAMES]),
+              multiviewUrls: Array.isArray(remote.multiviewUrls) && remote.multiviewUrls.length === 5
+                ? remote.multiviewUrls.map((u, i) => (u && String(u).trim()) ? String(u).trim() : DEFAULT_MV_URLS[i])
+                : (Array.isArray(appData.multiviewUrls) ? appData.multiviewUrls : [...DEFAULT_MV_URLS]),
               updatedAt: rTime || Date.now()
             };
             saveLocalData();
@@ -1359,7 +1429,7 @@ base_html = r"""<!DOCTYPE html>
     }
 
     function escRegex(s) {
-      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\\\$&");
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     }
 
     function markMatch(text, query) {
@@ -1368,6 +1438,37 @@ base_html = r"""<!DOCTYPE html>
       if (!q) return safe;
       const re = new RegExp(`(${escRegex(escHtml(q))})`, "gi");
       return safe.replace(re, "<mark>$1</mark>");
+    }
+
+    function downloadNotesAsTxt() {
+      const lines = [
+        "=== โน๊ตหน้างาน (Patternใช้งาน) ===",
+        `วันที่ส่งออก: ${new Date().toLocaleString("th-TH")}`,
+        `จำนวนโน๊ตทั้งหมด: ${appData.notes.length} รายการ`,
+        ""
+      ];
+
+      if (!appData.notes.length) {
+        lines.push("(ยังไม่มีโน๊ตหน้างาน)");
+      } else {
+        appData.notes.forEach((n, idx) => {
+          lines.push(`${idx + 1}. [${n.date || "-"}] ${n.title || "บันทึกหน้างาน"}`);
+          lines.push(String(n.body || ""));
+          lines.push("----------------------------------------");
+        });
+      }
+
+      const blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `โน๊ตหน้างาน-${stamp}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("ดาวน์โหลดไฟล์โน๊ต (.txt) แล้ว");
     }
 
     function applyTheme() {
@@ -1445,7 +1546,7 @@ base_html = r"""<!DOCTYPE html>
       container.innerHTML = items.map((item) => {
         const isOpen = Boolean(item.expanded);
         return `
-          <div class="pattern-row-card" data-id="${escHtml(item.id)}">
+          <div class="pattern-row-card ${isOpen ? "expanded-body" : ""}" data-id="${escHtml(item.id)}">
             <div class="pattern-row-top">
               <div class="pattern-row-title">${markMatch(item.title, query)}</div>
               <div class="pattern-row-btns">
@@ -1497,32 +1598,6 @@ base_html = r"""<!DOCTYPE html>
       });
     }
 
-    function openNoteEditor(id = null) {
-      editingNoteId = id;
-      const modal = document.getElementById("noteModal");
-      const heading = document.getElementById("noteModalHeading");
-      const tInp = document.getElementById("noteModalTitle");
-      const dInp = document.getElementById("noteModalDate");
-      const bInp = document.getElementById("noteModalBody");
-
-      if (id) {
-        const n = appData.notes.find((x) => x.id === id);
-        if (!n) return;
-        heading.textContent = "แก้ไขโน๊ตหน้างาน";
-        tInp.value = n.title || "";
-        dInp.value = n.date || new Date().toISOString().slice(0, 10);
-        bInp.value = n.body || "";
-      } else {
-        heading.textContent = "เพิ่มโน๊ตหน้างานใหม่";
-        tInp.value = "";
-        dInp.value = new Date().toISOString().slice(0, 10);
-        bInp.value = "";
-      }
-
-      modal.classList.add("open");
-      tInp.focus();
-    }
-
     function renderNotesDrawer() {
       const container = document.getElementById("notesListContainer");
       const q = document.getElementById("noteSearchInput").value.trim().toLowerCase();
@@ -1554,8 +1629,8 @@ base_html = r"""<!DOCTYPE html>
               </div>
               <div style="display: flex; gap: 4px;">
                 <button class="mini-btn n-copy" data-id="${escHtml(n.id)}">คัดลอก</button>
-                <button class="mini-btn n-edit" data-id="${escHtml(n.id)}">แก้ไข</button>
                 <button class="mini-btn n-toggle" data-id="${escHtml(n.id)}">${isOpen ? "พับ" : "กาง"}</button>
+                <button class="mini-btn n-edit" data-id="${escHtml(n.id)}">แก้ไข</button>
                 <button class="mini-btn n-del" data-id="${escHtml(n.id)}">ลบ</button>
               </div>
             </div>
@@ -1577,10 +1652,6 @@ base_html = r"""<!DOCTYPE html>
         });
       });
 
-      container.querySelectorAll(".n-edit").forEach((btn) => {
-        btn.addEventListener("click", () => openNoteEditor(btn.dataset.id));
-      });
-
       container.querySelectorAll(".n-toggle").forEach((btn) => {
         btn.addEventListener("click", () => {
           const n = appData.notes.find((x) => x.id === btn.dataset.id);
@@ -1589,6 +1660,10 @@ base_html = r"""<!DOCTYPE html>
           renderNotesDrawer();
           queueSync();
         });
+      });
+
+      container.querySelectorAll(".n-edit").forEach((btn) => {
+        btn.addEventListener("click", () => openNoteEditor(btn.dataset.id));
       });
 
       container.querySelectorAll(".n-del").forEach((btn) => {
@@ -1601,141 +1676,266 @@ base_html = r"""<!DOCTYPE html>
       });
     }
 
+    let mvColWidths = [1, 1, 1, 1, 1];
+
+    function applyMvGridWidths() {
+      const wrap = document.getElementById("mv5Columns");
+      if (!wrap) return;
+      wrap.style.gridTemplateColumns = mvColWidths.map((fr) => `minmax(220px, ${fr}fr)`).join(" ");
+    }
+
     function renderMultiview5() {
       const wrap = document.getElementById("mv5Columns");
-      const slots = normalizeMultiviewSlots(appData.multiviewSlots);
-      appData.multiviewSlots = slots;
+      if (!Array.isArray(appData.multiviewNames) || appData.multiviewNames.length !== 5) {
+        appData.multiviewNames = [...DEFAULT_MV_NAMES];
+      }
+      if (!Array.isArray(appData.multiviewUrls) || appData.multiviewUrls.length !== 5) {
+        appData.multiviewUrls = [...DEFAULT_MV_URLS];
+      }
 
-      wrap.innerHTML = slots.map((slot, idx) => {
-        const validSrc = /^https?:\/\//i.test(slot.url) ? escHtml(slot.url) : "";
-        const labelName = slot.name || `ช่องที่ ${idx + 1}`;
+      wrap.innerHTML = [0, 1, 2, 3, 4].map((idx) => {
+        const name = appData.multiviewNames[idx] || DEFAULT_MV_NAMES[idx];
+        const url = (appData.multiviewUrls[idx] || DEFAULT_MV_URLS[idx] || "").trim();
+        const validSrc = /^https?:\/\//i.test(url) ? escHtml(url) : "";
         return `
-          <div class="mv-col">
+          <div class="mv-col" data-col-idx="${idx}">
             <div class="mv-col-head">
-              <span>${idx + 1}. ${escHtml(labelName)}</span>
+              <div class="mv-col-head-title">
+                <span>${idx + 1}.</span>
+                <input type="text" class="mv-col-name-input" data-idx="${idx}" value="${escHtml(name)}" title="แก้ไขชื่อช่อง" />
+              </div>
               <button class="mini-btn mv-reset-one" data-idx="${idx}">↻ RESET</button>
             </div>
-            <div class="mv-col-suburl" title="${escHtml(slot.url)}">${escHtml(slot.url)}</div>
+            <div class="mv-col-urlbar">
+              <input type="url" class="mv-col-input" data-idx="${idx}" value="${escHtml(url)}" placeholder="วางลิงก์เว็บ..." />
+              <button class="mini-btn mv-go-btn" data-idx="${idx}">ไป</button>
+            </div>
             <iframe class="mv-col-iframe" id="mvIframeSlot-${idx}" src="${validSrc}" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+            ${idx < 4 ? `<div class="mv-resize-handle" data-idx="${idx}" title="ลากเพื่อปรับความกว้างช่อง"></div>` : ""}
           </div>
         `;
       }).join("");
 
+      applyMvGridWidths();
+
+      wrap.querySelectorAll(".mv-col-name-input").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const idx = Number(inp.dataset.idx);
+          const val = inp.value.trim() || DEFAULT_MV_NAMES[idx];
+          appData.multiviewNames[idx] = val;
+          inp.value = val;
+          queueSync();
+        });
+      });
+
+      wrap.querySelectorAll(".mv-go-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          const inp = wrap.querySelector(`.mv-col-input[data-idx="${idx}"]`);
+          const url = inp.value.trim();
+          appData.multiviewUrls[idx] = url;
+          const frame = document.getElementById(`mvIframeSlot-${idx}`);
+          frame.src = /^https?:\/\//i.test(url) ? url : "";
+          queueSync();
+          showToast(`อัปเดตลิงก์ช่องที่ ${idx + 1} แล้ว`);
+        });
+      });
+
       wrap.querySelectorAll(".mv-reset-one").forEach((btn) => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.dataset.idx);
+          const defaultUrl = DEFAULT_MV_URLS[idx] || "";
+          const defaultName = DEFAULT_MV_NAMES[idx] || `ช่องที่ ${idx + 1}`;
+          appData.multiviewNames[idx] = defaultName;
+          appData.multiviewUrls[idx] = defaultUrl;
+          const nameInp = wrap.querySelector(`.mv-col-name-input[data-idx="${idx}"]`);
+          const urlInp = wrap.querySelector(`.mv-col-input[data-idx="${idx}"]`);
           const frame = document.getElementById(`mvIframeSlot-${idx}`);
-          if (frame && frame.src) frame.src = frame.src;
-          showToast(`รีเฟรช ${slots[idx].name || "ช่องที่ " + (idx + 1)} แล้ว`);
+          if (nameInp) nameInp.value = defaultName;
+          if (urlInp) urlInp.value = defaultUrl;
+          if (frame) frame.src = /^https?:\/\//i.test(defaultUrl) ? defaultUrl : "";
+          queueSync();
+          showToast(`รีเซ็ตช่องที่ ${idx + 1} เป็นค่าตั้งต้นแล้ว`);
+        });
+      });
+
+      wrap.querySelectorAll(".mv-resize-handle").forEach((handle) => {
+        handle.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          const idx = Number(handle.dataset.idx);
+          const colA = wrap.querySelector(`.mv-col[data-col-idx="${idx}"]`);
+          const colB = wrap.querySelector(`.mv-col[data-col-idx="${idx + 1}"]`);
+          if (!colA || !colB) return;
+
+          const startX = e.clientX;
+          const rectA = colA.getBoundingClientRect();
+          const rectB = colB.getBoundingClientRect();
+          const totalPx = rectA.width + rectB.width;
+          const sumFr = mvColWidths[idx] + mvColWidths[idx + 1];
+          handle.classList.add("resizing");
+
+          function onMove(ev) {
+            const dx = ev.clientX - startX;
+            const minPx = 220;
+            const nextA = Math.max(minPx, Math.min(totalPx - minPx, rectA.width + dx));
+            const ratioA = nextA / totalPx;
+            mvColWidths[idx] = Math.max(0.4, ratioA * sumFr);
+            mvColWidths[idx + 1] = Math.max(0.4, (1 - ratioA) * sumFr);
+            applyMvGridWidths();
+          }
+
+          function onUp() {
+            handle.classList.remove("resizing");
+            window.removeEventListener("mousemove", onMove);
+            window.removeEventListener("mouseup", onUp);
+          }
+
+          window.addEventListener("mousemove", onMove);
+          window.addEventListener("mouseup", onUp);
         });
       });
     }
 
     function openMvSettingsModal() {
-      const modal = document.getElementById("mvSettingsModal");
-      const rows = document.getElementById("mvSettingsRows");
-      const slots = normalizeMultiviewSlots(appData.multiviewSlots);
-
-      rows.innerHTML = slots.map((slot, idx) => `
-        <div class="mv-edit-row">
-          <strong style="color: var(--accent); font-size: 12px;">${idx + 1}.</strong>
-          <input type="text" class="mv-edit-name" data-idx="${idx}" value="${escHtml(slot.name)}" placeholder="ชื่อช่อง..." style="padding: 6px 8px; border-radius: 5px; border: 1px solid var(--border-strong); background: var(--bg-input); font-size: 12px;" />
-          <input type="url" class="mv-edit-url" data-idx="${idx}" value="${escHtml(slot.url)}" placeholder="https://..." style="padding: 6px 8px; border-radius: 5px; border: 1px solid var(--border-strong); background: var(--bg-input); font-size: 12px;" />
-        </div>
-      `).join("");
-
-      modal.classList.add("open");
+      const container = document.getElementById("mvSettingsRows");
+      container.innerHTML = [0, 1, 2, 3, 4].map((idx) => {
+        const nameVal = (appData.multiviewNames && appData.multiviewNames[idx]) || DEFAULT_MV_NAMES[idx];
+        const urlVal = (appData.multiviewUrls && appData.multiviewUrls[idx]) || DEFAULT_MV_URLS[idx];
+        return `
+          <div class="mv-settings-row">
+            <div class="mv-settings-num">${idx + 1}.</div>
+            <input type="text" class="mv-set-name" data-idx="${idx}" value="${escHtml(nameVal)}" placeholder="ชื่อเว็บ..." />
+            <input type="text" class="mv-set-url" data-idx="${idx}" value="${escHtml(urlVal)}" placeholder="https://..." />
+          </div>
+        `;
+      }).join("");
+      document.getElementById("mvSettingsModal").classList.add("open");
     }
 
-    function parseDateTimeThailand(raw) {
+    function openNoteEditor(id) {
+      const note = appData.notes.find((x) => x.id === id);
+      if (!note) return;
+      editingNoteId = id;
+      document.getElementById("editNoteTitle").value = note.title || "";
+      document.getElementById("editNoteDate").value = note.date || new Date().toISOString().slice(0, 10);
+      document.getElementById("editNoteBody").value = note.body || "";
+      document.getElementById("editNoteModal").classList.add("open");
+      document.getElementById("editNoteTitle").focus();
+    }
+
+    function parseFlexibleDate(raw) {
       const s = String(raw || "").trim();
       if (!s) return null;
 
-      let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
-      if (m) {
-        const day = Number(m[1]);
-        const month = Number(m[2]) - 1;
-        const year = Number(m[3]) > 2400 ? Number(m[3]) - 543 : Number(m[3]);
-        const hour = Number(m[4] || 0);
-        const min = Number(m[5] || 0);
-        const sec = Number(m[6] || 0);
-        const utcMs = Date.UTC(year, month, day, hour - 7, min, sec);
-        return isNaN(utcMs) ? null : new Date(utcMs);
+      // Match DD/MM/YYYY or DD-MM-YYYY with optional HH:mm[:ss]
+      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+      if (dmy) {
+        const day = Number(dmy[1]);
+        const month = Number(dmy[2]) - 1;
+        let year = Number(dmy[3]);
+        if (year > 2400) year -= 543;
+        const hh = dmy[4] !== undefined ? Number(dmy[4]) : 0;
+        const mm = dmy[5] !== undefined ? Number(dmy[5]) : 0;
+        const ss = dmy[6] !== undefined ? Number(dmy[6]) : 0;
+        const utcMs = Date.UTC(year, month, day, hh - 7, mm, ss);
+        const d = new Date(utcMs);
+        return isNaN(d.getTime()) ? null : d;
       }
 
-      m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
-      if (m) {
-        const year = Number(m[1]);
-        const month = Number(m[2]) - 1;
-        const day = Number(m[3]);
-        const hour = Number(m[4] || 0);
-        const min = Number(m[5] || 0);
-        const sec = Number(m[6] || 0);
-        const utcMs = Date.UTC(year, month, day, hour - 7, min, sec);
-        return isNaN(utcMs) ? null : new Date(utcMs);
+      // Match YYYY-MM-DD or YYYY/MM/DD with optional HH:mm[:ss]
+      const ymd = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})(?:[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+      if (ymd) {
+        let year = Number(ymd[1]);
+        if (year > 2400) year -= 543;
+        const month = Number(ymd[2]) - 1;
+        const day = Number(ymd[3]);
+        const hh = ymd[4] !== undefined ? Number(ymd[4]) : 0;
+        const mm = ymd[5] !== undefined ? Number(ymd[5]) : 0;
+        const ss = ymd[6] !== undefined ? Number(ymd[6]) : 0;
+        const utcMs = Date.UTC(year, month, day, hh - 7, mm, ss);
+        const d = new Date(utcMs);
+        return isNaN(d.getTime()) ? null : d;
       }
 
-      return null;
+      const d = new Date(s);
+      return isNaN(d.getTime()) ? null : d;
     }
 
-    function formatDisplayDateTime(d) {
-      const th = new Date(d.getTime() + 7 * 3600 * 1000);
-      const dd = String(th.getUTCDate()).padStart(2, "0");
-      const mm = String(th.getUTCMonth() + 1).padStart(2, "0");
-      const yyyy = th.getUTCFullYear();
-      const HH = String(th.getUTCHours()).padStart(2, "0");
-      const MM = String(th.getUTCMinutes()).padStart(2, "0");
-      return `${dd}/${mm}/${yyyy} ${HH}:${MM}`;
+    function formatThaiDateTime(dateObj) {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Bangkok",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(dateObj);
+      const get = (t) => (parts.find((p) => p.type === t) || {}).value || "00";
+      return `${get("day")}/${get("month")}/${get("year")} ${get("hour")}:${get("minute")}`;
     }
 
-    function formatDurationParts(ms) {
-      const totalMins = Math.max(0, Math.floor(Math.abs(ms) / 60000));
-      const days = Math.floor(totalMins / (60 * 24));
-      const hours = Math.floor((totalMins % (60 * 24)) / 60);
-      const mins = totalMins % 60;
-      return { days, hours, mins };
+    function formatDurationParts(msDiff) {
+      const totalMinutes = Math.max(0, Math.floor(Math.abs(msDiff) / 60000));
+      const days = Math.floor(totalMinutes / (60 * 24));
+      const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+      const minutes = totalMinutes % 60;
+      return `${days} วัน ${hours} ชั่วโมง ${minutes} นาที`;
+    }
+
+    function formatRemainingParts(msRem) {
+      const totalMinutes = Math.max(0, Math.floor(msRem / 60000));
+      const days = Math.floor(totalMinutes / (60 * 24));
+      const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+      const minutes = totalMinutes % 60;
+      return `${days} วัน ${hours} ชม. ${minutes} นาที`;
     }
 
     function runCheck90Logic() {
-      const raw = document.getElementById("check90DateInput").value.trim();
+      const textInp = document.getElementById("check90DateInput");
+      const datePick = document.getElementById("check90DatePicker");
+      const timePick = document.getElementById("check90TimePicker");
       const box = document.getElementById("check90ResultBox");
-      const start = parseDateTimeThailand(raw);
 
+      let raw = textInp.value.trim();
+      if (!raw && datePick.value) {
+        const tVal = (timePick && timePick.value) ? timePick.value : "00:00";
+        raw = `${datePick.value} ${tVal}`;
+      }
+
+      const start = parseFlexibleDate(raw);
       if (!start) {
-        box.innerHTML = `<div class="result-box-active"><div style="color: #b91c1c; font-weight: 700;">❌ รูปแบบวันที่/เวลาไม่ถูกต้อง</div><div>ตัวอย่างที่รองรับ: 21/11/2026 20:32 หรือ 16/8/2026 20:32</div></div>`;
+        box.innerHTML = `<span style="color: var(--danger); font-weight: 700;">รูปแบบวันที่ไม่ถูกต้อง</span> กรุณากรอกเช่น <code>21/11/2026 20:32</code> หรือ <code>2026-09-20</code>`;
         return;
       }
 
+      const NINETY_DAYS_MS = 90 * 24 * 3600 * 1000;
+      const expire = new Date(start.getTime() + NINETY_DAYS_MS);
       const now = new Date();
       const elapsedMs = now.getTime() - start.getTime();
-      const elapsed = formatDurationParts(elapsedMs);
-      const day90Ms = 90 * 24 * 3600 * 1000;
-      const expireDate = new Date(start.getTime() + day90Ms);
-      const remainMs = expireDate.getTime() - now.getTime();
+      const remMs = expire.getTime() - now.getTime();
 
       const displayInput = raw;
-      const expireStr = formatDisplayDateTime(expireDate);
+      const expireFormatted = formatThaiDateTime(expire);
+      const elapsedFormatted = formatDurationParts(elapsedMs);
 
-      if (remainMs > 0) {
-        const rem = formatDurationParts(remainMs);
+      if (remMs > 0) {
+        const remFormatted = formatRemainingParts(remMs);
         const copyText = `จากการตรวจสอบ คุณพี่เป็นสมาชิกกับน้องอยู่แล้วนะคะ\n\nไม่ทราบว่าจำ"ยูสเซอร์"และ"รหัสผ่าน"ที่เคยใช้งานได้ไหมคะ`;
         box.innerHTML = `
-          <div class="result-box-active">
-            <div><strong>ข้อมูล:</strong> ${escHtml(displayInput)}</div>
-            <div style="color: #dc2626; font-weight: 700;">❌ ยังมีการเคลื่อนไหวอยู่ ไม่เข้าเงื่อนไข ไม่สามารถย้ายได้</div>
-            <div style="color: #b91c1c; font-weight: 600;">ผ่านมาแล้ว ${elapsed.days} วัน ${elapsed.hours} ชั่วโมง ${elapsed.mins} นาที</div>
-            <div style="color: #b91c1c;">(ขาดอีก <strong>${rem.days} วัน ${rem.hours} ชม. ${rem.mins} นาที</strong> · ครบ 90 วันวันที่ ${expireStr} น.)</div>
-            <div class="inner-template-box">
-              <div>จากการตรวจสอบ คุณพี่เป็นสมาชิกกับน้องอยู่แล้วนะคะ</div>
-              <div>ไม่ทราบว่าจำ"ยูสเซอร์"และ"รหัสผ่าน"ที่เคยใช้งานได้ไหมคะ</div>
-              <button class="btn-copy-red" id="copyCheck90ActiveBtn">📋 คัดลอกข้อความ</button>
-            </div>
+          <div class="c90-box-active">
+            <div style="font-size: 12px; opacity: 0.9;">ข้อมูล: ${escHtml(displayInput)}</div>
+            <div style="font-weight: 700; font-size: 13px; margin-top: 4px;">❌ ยังมีการเคลื่อนไหวอยู่ ไม่เข้าเงื่อนไข ไม่สามารถย้ายได้</div>
+            <div style="margin-top: 4px;">ผ่านมาแล้ว <strong>${escHtml(elapsedFormatted)}</strong></div>
+            <div style="font-size: 12px; margin-top: 2px;">(ขาดอีก <strong>${escHtml(remFormatted)}</strong> · ครบ 90 วันวันที่ ${escHtml(expireFormatted)} น.)</div>
+            <div class="c90-msg-card">${escHtml(copyText)}</div>
+            <button type="button" class="c90-copy-btn-red" id="c90CopyBtn">📋 คัดลอกข้อความ</button>
           </div>
         `;
-        document.getElementById("copyCheck90ActiveBtn").addEventListener("click", async () => {
+        document.getElementById("c90CopyBtn").addEventListener("click", async () => {
           try {
             await navigator.clipboard.writeText(copyText);
-            showToast("คัดลอกข้อความแจ้งสถานะแล้ว");
+            showToast("คัดลอกข้อความแล้ว");
           } catch {
             showToast("คัดลอกไม่สำเร็จ");
           }
@@ -1743,23 +1943,19 @@ base_html = r"""<!DOCTYPE html>
       } else {
         const copyText = `ย้าย ไม่เคลื่อนไหวเกิน 3 เดือน\n-เคลื่อนไหวล่าสุด/\n-แหล่งที่มาเก่า/`;
         box.innerHTML = `
-          <div class="result-box-inactive">
-            <div><strong>ข้อมูล:</strong> ${escHtml(displayInput)}</div>
-            <div style="color: #15803d; font-weight: 700;">✅ ไม่เคลื่อนไหวเกิน 3 เดือน สามารถย้ายได้</div>
-            <div style="color: #166534; font-weight: 600;">ผ่านมาแล้วทั้งหมด <strong>${elapsed.days} วัน ${elapsed.hours} ชั่วโมง ${elapsed.mins} นาที</strong></div>
-            <div style="color: #166534;">(ครบ 90 วันตั้งแต่วันที่ ${expireStr} น.)</div>
-            <div class="inner-template-box">
-              <div>ย้าย ไม่เคลื่อนไหวเกิน 3 เดือน</div>
-              <div>-เคลื่อนไหวล่าสุด/</div>
-              <div>-แหล่งที่มาเก่า/</div>
-              <button class="btn-copy-green" id="copyCheck90InactiveBtn">📋 คัดลอกข้อความ</button>
-            </div>
+          <div class="c90-box-inactive">
+            <div style="font-size: 12px; opacity: 0.9;">ข้อมูล: ${escHtml(displayInput)}</div>
+            <div style="font-weight: 700; font-size: 13px; margin-top: 4px;">✅ ไม่เคลื่อนไหวเกิน 3 เดือน สามารถย้ายได้</div>
+            <div style="margin-top: 4px;">ผ่านมาแล้วทั้งหมด <strong>${escHtml(elapsedFormatted)}</strong></div>
+            <div style="font-size: 12px; margin-top: 2px;">(ครบ 90 วันตั้งแต่วันที่ ${escHtml(expireFormatted)} น.)</div>
+            <div class="c90-msg-card">${escHtml(copyText)}</div>
+            <button type="button" class="c90-copy-btn-green" id="c90CopyBtn">📋 คัดลอกข้อความ</button>
           </div>
         `;
-        document.getElementById("copyCheck90InactiveBtn").addEventListener("click", async () => {
+        document.getElementById("c90CopyBtn").addEventListener("click", async () => {
           try {
             await navigator.clipboard.writeText(copyText);
-            showToast("คัดลอกข้อความย้ายยูสแล้ว");
+            showToast("คัดลอกข้อความแล้ว");
           } catch {
             showToast("คัดลอกไม่สำเร็จ");
           }
@@ -1802,6 +1998,8 @@ base_html = r"""<!DOCTYPE html>
     }
 
     document.getElementById("manualSyncTopBtn").addEventListener("click", () => pushToSheet(false));
+    document.getElementById("downloadNotesTxtBtn").addEventListener("click", downloadNotesAsTxt);
+    document.getElementById("drawerDownloadNotesBtn").addEventListener("click", downloadNotesAsTxt);
 
     document.getElementById("cycleThemeBtn").addEventListener("click", () => {
       const idx = THEMES.indexOf(appData.theme);
@@ -1819,10 +2017,26 @@ base_html = r"""<!DOCTYPE html>
     document.getElementById("closeCheck90Btn").addEventListener("click", () => {
       document.getElementById("check90Backdrop").classList.remove("open");
     });
+    function syncDateAndTimeToInput() {
+      const dVal = document.getElementById("check90DatePicker").value;
+      const tVal = (document.getElementById("check90TimePicker").value || "00:00").trim();
+      if (!dVal) return;
+      const [y, m, d] = dVal.split("-");
+      document.getElementById("check90DateInput").value = `${d}/${m}/${y} ${tVal}`;
+      runCheck90Logic();
+    }
+
+    document.getElementById("check90DatePicker").addEventListener("change", syncDateAndTimeToInput);
+    document.getElementById("check90TimePicker").addEventListener("change", syncDateAndTimeToInput);
+    document.getElementById("check90DateInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runCheck90Logic();
+    });
     document.getElementById("runCheck90Btn").addEventListener("click", runCheck90Logic);
     document.getElementById("clearCheck90Btn").addEventListener("click", () => {
       document.getElementById("check90DateInput").value = "";
-      document.getElementById("check90ResultBox").innerHTML = "";
+      document.getElementById("check90DatePicker").value = "";
+      document.getElementById("check90TimePicker").value = "00:00";
+      document.getElementById("check90ResultBox").textContent = 'กรอกวันที่ล่าสุดแล้วกด "ตรวจสอบเงื่อนไข"';
     });
 
     document.getElementById("openNotesBtn").addEventListener("click", () => {
@@ -1852,10 +2066,15 @@ base_html = r"""<!DOCTYPE html>
       renderNotesDrawer();
       queueSync();
     });
-    document.getElementById("openNoteModalBtn").addEventListener("click", () => openNoteEditor(null));
+    document.getElementById("openNoteModalBtn").addEventListener("click", () => {
+      document.getElementById("noteModalTitle").value = "";
+      document.getElementById("noteModalDate").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("noteModalBody").value = "";
+      document.getElementById("noteModal").classList.add("open");
+      document.getElementById("noteModalTitle").focus();
+    });
     document.getElementById("cancelNoteModalBtn").addEventListener("click", () => {
       document.getElementById("noteModal").classList.remove("open");
-      editingNoteId = null;
     });
     document.getElementById("saveNoteModalBtn").addEventListener("click", () => {
       const title = document.getElementById("noteModalTitle").value.trim() || "บันทึกหน้างาน";
@@ -1865,30 +2084,17 @@ base_html = r"""<!DOCTYPE html>
         showToast("กรุณากรอกรายละเอียดโน๊ต");
         return;
       }
-
-      if (editingNoteId) {
-        const target = appData.notes.find((x) => x.id === editingNoteId);
-        if (target) {
-          target.title = title;
-          target.date = date;
-          target.body = body;
-        }
-        showToast("อัปเดตโน๊ตหน้างานแล้ว");
-      } else {
-        appData.notes.unshift({
-          id: "note-" + Date.now(),
-          title,
-          date,
-          body,
-          expanded: false
-        });
-        showToast("เพิ่มโน๊ตหน้างานแล้ว");
-      }
-
-      editingNoteId = null;
+      appData.notes.unshift({
+        id: "note-" + Date.now(),
+        title,
+        date,
+        body,
+        expanded: false
+      });
       document.getElementById("noteModal").classList.remove("open");
       renderNotesDrawer();
       queueSync();
+      showToast("เพิ่มโน๊ตหน้างานแล้ว");
     });
 
     document.getElementById("openMultiviewBtn").addEventListener("click", () => {
@@ -1911,29 +2117,59 @@ base_html = r"""<!DOCTYPE html>
       showToast("รีเฟรชทั้ง 5 ช่องแล้ว");
     });
     document.getElementById("resetMvSizesBtn").addEventListener("click", () => {
-      document.getElementById("mv5Columns").style.gridTemplateColumns = "repeat(5, minmax(220px, 1fr))";
+      mvColWidths = [1, 1, 1, 1, 1];
+      applyMvGridWidths();
       showToast("รีเซ็ตขนาดช่องแล้ว");
     });
-    document.getElementById("openMvSettingsBtn").addEventListener("click", openMvSettingsModal);
-    document.getElementById("closeMvSettingsTopBtn").addEventListener("click", () => {
-      document.getElementById("mvSettingsModal").classList.remove("open");
-    });
+    document.getElementById("saveMvUrlsBtn").addEventListener("click", openMvSettingsModal);
     document.getElementById("cancelMvSettingsBtn").addEventListener("click", () => {
       document.getElementById("mvSettingsModal").classList.remove("open");
     });
-    document.getElementById("saveMvSettingsBtn").addEventListener("click", () => {
-      const nameInputs = document.querySelectorAll(".mv-edit-name");
-      const urlInputs = document.querySelectorAll(".mv-edit-url");
-      const nextSlots = [0, 1, 2, 3, 4].map((idx) => {
-        const nVal = (nameInputs[idx] ? nameInputs[idx].value : "").trim() || DEFAULT_MULTIVIEW_SLOTS[idx].name;
-        const uVal = (urlInputs[idx] ? urlInputs[idx].value : "").trim();
-        return { name: nVal, url: uVal };
+    document.getElementById("saveMvSettingsModalBtn").addEventListener("click", () => {
+      const nameInputs = document.querySelectorAll(".mv-set-name");
+      const urlInputs = document.querySelectorAll(".mv-set-url");
+      appData.multiviewNames = [...DEFAULT_MV_NAMES];
+      appData.multiviewUrls = [...DEFAULT_MV_URLS];
+
+      nameInputs.forEach((inp) => {
+        const idx = Number(inp.dataset.idx);
+        appData.multiviewNames[idx] = inp.value.trim() || DEFAULT_MV_NAMES[idx];
       });
-      appData.multiviewSlots = nextSlots;
+      urlInputs.forEach((inp) => {
+        const idx = Number(inp.dataset.idx);
+        appData.multiviewUrls[idx] = inp.value.trim();
+      });
+
       document.getElementById("mvSettingsModal").classList.remove("open");
       renderMultiview5();
       queueSync();
-      showToast("บันทึกรายชื่อและลิงก์ทั้ง 5 ช่องแล้ว");
+      showToast("บันทึกรายชื่อและลิงก์มัลติวิวทั้ง 5 ช่องแล้ว");
+    });
+
+    document.getElementById("cancelEditNoteModalBtn").addEventListener("click", () => {
+      document.getElementById("editNoteModal").classList.remove("open");
+      editingNoteId = null;
+    });
+    document.getElementById("saveEditNoteModalBtn").addEventListener("click", () => {
+      if (!editingNoteId) return;
+      const title = document.getElementById("editNoteTitle").value.trim() || "บันทึกหน้างาน";
+      const date = document.getElementById("editNoteDate").value || new Date().toISOString().slice(0, 10);
+      const body = document.getElementById("editNoteBody").value.trim();
+      if (!body) {
+        showToast("กรุณากรอกรายละเอียดโน๊ต");
+        return;
+      }
+      const target = appData.notes.find((x) => x.id === editingNoteId);
+      if (target) {
+        target.title = title;
+        target.date = date;
+        target.body = body;
+      }
+      document.getElementById("editNoteModal").classList.remove("open");
+      editingNoteId = null;
+      renderNotesDrawer();
+      queueSync();
+      showToast("บันทึกการแก้ไขโน๊ตแล้ว");
     });
 
     document.getElementById("addPartTopBtn").addEventListener("click", () => {
@@ -2043,58 +2279,4 @@ base_html = r"""<!DOCTYPE html>
     pullFromSheet(true);
   </script>
 </body>
-</html>"""
-
-# Apply Python transformation to add download button + notes export helper and keep all existing structure intact
-updated_html = base_html.replace(
-    '<button class="top-btn" id="openNotesBtn">📝 โน๊ตหน้างาน</button>',
-    '<button class="top-btn" id="openNotesBtn">📝 โน๊ตหน้างาน</button>\n      <button class="top-btn" id="downloadNotesTxtBtn" title="ดาวน์โหลดโน๊ตหน้างานเป็นไฟล์ .txt">⬇️ โหลดโน๊ต (.txt)</button>'
-).replace(
-    '<button class="mini-btn" id="drawerCollapseNotesBtn">พับเก็บ</button>',
-    '<button class="mini-btn" id="drawerDownloadNotesBtn">⬇️ โหลด .txt</button>\n          <button class="mini-btn" id="drawerCollapseNotesBtn">พับเก็บ</button>'
-)
-
-download_fn = """    function downloadNotesAsTxt() {
-      const lines = [
-        "=== โน๊ตหน้างาน (Patternใช้งาน) ===",
-        `วันที่ส่งออก: ${new Date().toLocaleString("th-TH")}`,
-        `จำนวนโน๊ตทั้งหมด: ${appData.notes.length} รายการ`,
-        ""
-      ];
-      if (!appData.notes.length) {
-        lines.push("(ยังไม่มีโน๊ตหน้างาน)");
-      } else {
-        appData.notes.forEach((n, idx) => {
-          lines.push(`${idx + 1}. [${n.date || "-"}] ${n.title || "บันทึกหน้างาน"}`);
-          lines.push(String(n.body || ""));
-          lines.push("----------------------------------------");
-        });
-      }
-      const blob = new Blob(["\\ufeff" + lines.join("\\n")], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      const stamp = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = `โน๊ตหน้างาน-${stamp}.txt`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast("ดาวน์โหลดไฟล์โน๊ต (.txt) แล้ว");
-    }
-
-    function applyTheme() {"""
-
-updated_html = updated_html.replace("    function applyTheme() {", download_fn, 1).replace(
-    'document.getElementById("manualSyncTopBtn").addEventListener("click", () => pushToSheet(false));',
-    'document.getElementById("manualSyncTopBtn").addEventListener("click", () => pushToSheet(false));\n    document.getElementById("downloadNotesTxtBtn").addEventListener("click", downloadNotesAsTxt);\n    document.getElementById("drawerDownloadNotesBtn").addEventListener("click", downloadNotesAsTxt);'
-)
-
-with open("pattern_cloud_sync_dashboard_updated.html", "w", encoding="utf-8") as f:
-    f.write(updated_html)
-
-print("Updated HTML length:", len(updated_html))
-print("Has download button:", "downloadNotesTxtBtn" in updated_html)
-print("Has mv settings modal:", "mvSettingsModal" in updated_html)
-print("Has check90 logic:", "runCheck90Logic" in updated_html)
-print("Has edit note:", "openNoteEditor" in updated_html)
+</html>
