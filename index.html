@@ -942,9 +942,8 @@
     }
 
     function escapeRegExp(str) {
-      return str.replace(/[.*+?^${}()|[\]\]/g, "\$&");
-    }
-
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
     function highlightText(text, query) {
       const safe = escapeHtml(text);
       const trimmed = query.trim();
