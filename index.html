@@ -1209,6 +1209,22 @@
   .modal-input:focus {
     border-color: var(--accent);
   }
+  .edit-date-wrap {
+    display: none;
+    margin-bottom: 12px;
+  }
+  .edit-date-wrap.visible {
+    display: block;
+  }
+  .edit-date-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .edit-date-row .modal-input {
+    margin-bottom: 0;
+    flex: 1;
+  }
   .modal-textarea {
     width: 100%;
     min-height: 110px;
@@ -1659,12 +1675,19 @@
     </div>
   </div>
 
-  <!-- ป๊อปอัพแก้ไขหัวข้อและข้อความ -->
+  <!-- ป๊อปอัพแก้ไขหัวข้อ วันที่ (เฉพาะโน๊ตหน้างาน) และข้อความ -->
   <div class="modal-bg" id="editItemModal">
     <div class="modal-box">
       <div class="modal-title" id="editItemModalTitle">✏️ แก้ไขรายการ</div>
       <label class="modal-label">หัวข้อ</label>
       <input type="text" class="modal-input" id="editItemTitleInput" placeholder="กรอกหัวข้อ...">
+      <div class="edit-date-wrap" id="editDateWrap">
+        <label class="modal-label">วันที่บันทึก</label>
+        <div class="edit-date-row">
+          <input type="text" class="modal-input" id="editItemDateInput" placeholder="เช่น 13/12/2026 09:05 หรือ 9/12/2026">
+          <button type="button" class="note-mini-btn" onclick="setEditDateNow()">เวลาปัจจุบัน</button>
+        </div>
+      </div>
       <label class="modal-label">ข้อความ</label>
       <textarea class="modal-textarea" id="editItemContentInput" placeholder="กรอกข้อความ..."></textarea>
       <div class="modal-btns">
@@ -2044,20 +2067,41 @@
     }
   }
 
-  /* ================== แก้ไขหัวข้อและข้อความ ================== */
+  /* ================== แก้ไขหัวข้อ วันที่ (โน๊ตหน้างาน) และข้อความ ================== */
   function openEditItemModal(targetInfo, item) {
     editingTarget = targetInfo;
+    const isWork = targetInfo.kind === 'work';
     const label = targetInfo.kind === 'pattern'
       ? `✏️ แก้ไข Patternใช้งาน (${getPartLabel(targetInfo.part)})`
       : '✏️ แก้ไขโน๊ตหน้างาน';
     document.getElementById('editItemModalTitle').textContent = label;
     document.getElementById('editItemTitleInput').value = item.title || '';
+
+    const dateWrap = document.getElementById('editDateWrap');
+    const dateInput = document.getElementById('editItemDateInput');
+    if (isWork) {
+      dateWrap.classList.add('visible');
+      dateInput.value = item.createdAt || formatNowThaiDateTime();
+    } else {
+      dateWrap.classList.remove('visible');
+      dateInput.value = '';
+    }
+
     document.getElementById('editItemContentInput').value = item.content || '';
     document.getElementById('editItemModal').style.display = 'flex';
   }
 
+  function setEditDateNow() {
+    const dateInput = document.getElementById('editItemDateInput');
+    if (dateInput) {
+      dateInput.value = formatNowThaiDateTime();
+      dateInput.focus();
+    }
+  }
+
   function closeEditItemModal() {
     editingTarget = null;
+    document.getElementById('editDateWrap').classList.remove('visible');
     document.getElementById('editItemModal').style.display = 'none';
   }
 
@@ -2078,7 +2122,9 @@
     } else if (editingTarget.kind === 'work') {
       const target = workNotes.find(item => item.id === editingTarget.id);
       if (target) {
+        const rawDate = document.getElementById('editItemDateInput').value.trim();
         target.title = newTitle;
+        target.createdAt = rawDate || target.createdAt || formatNowThaiDateTime();
         target.content = newContent;
         saveWorkNotes();
         renderWorkNotes();
