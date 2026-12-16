@@ -444,7 +444,8 @@
     }
 
     .pattern-row-card.expanded-body {
-      max-width: 620px;
+      flex: 1 1 100%;
+      max-width: 100%;
     }
 
     .pattern-row-top {
@@ -683,6 +684,100 @@
       line-height: 1.6;
     }
 
+    .c90-time-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .c90-time-input {
+      flex: 1 1 110px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+    }
+
+    .c90-box-active {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 12px;
+      color: #7f1d1d;
+    }
+
+    body[data-theme="dark"] .c90-box-active {
+      background: rgba(185, 28, 28, 0.18);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
+    .c90-box-inactive {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 12px;
+      color: #14532d;
+    }
+
+    body[data-theme="dark"] .c90-box-inactive {
+      background: rgba(22, 163, 74, 0.18);
+      border-color: rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+    }
+
+    .c90-msg-card {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      color: #1f2937;
+      white-space: pre-line;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    body[data-theme="dark"] .c90-msg-card {
+      background: rgba(17, 24, 39, 0.78);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #f3f4f6;
+    }
+
+    .c90-copy-btn-red {
+      margin-top: 8px;
+      width: 100%;
+      padding: 7px 12px;
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .c90-copy-btn-red:hover {
+      background: #b91c1c;
+    }
+
+    .c90-copy-btn-green {
+      margin-top: 8px;
+      width: 100%;
+      padding: 7px 12px;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .c90-copy-btn-green:hover {
+      background: #15803d;
+    }
+
     .note-search-bar {
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
@@ -831,6 +926,7 @@
       flex-direction: column;
       min-height: 0;
       overflow: hidden;
+      position: relative;
     }
 
     .mv-col-head {
@@ -843,6 +939,60 @@
       gap: 6px;
       font-size: 11.5px;
       font-weight: 700;
+    }
+
+    .mv-col-head-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mv-col-name-input {
+      width: 100%;
+      max-width: 140px;
+      padding: 2px 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+    }
+
+    .mv-col-name-input:hover, .mv-col-name-input:focus {
+      border-color: var(--border-strong);
+      background: var(--bg-input);
+      outline: none;
+    }
+
+    .mv-resize-handle {
+      position: absolute;
+      top: 0;
+      right: -3px;
+      width: 6px;
+      height: 100%;
+      cursor: col-resize;
+      z-index: 5;
+      background: transparent;
+      transition: background 0.15s;
+    }
+
+    .mv-resize-handle:hover, .mv-resize-handle.resizing {
+      background: var(--accent);
+    }
+
+    .mv-settings-row {
+      display: grid;
+      grid-template-columns: 32px 150px 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mv-settings-num {
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
     }
 
     .mv-col-urlbar {
@@ -893,144 +1043,6 @@
       opacity: 1;
       transform: translateY(0);
     }
-
-    .pattern-row-card.expanded-body {
-      flex: 1 1 100%;
-      max-width: 100%;
-    }
-    .mv-col-head-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex: 1;
-      min-width: 0;
-    }
-    .mv-col-name-input {
-      width: 100%;
-      max-width: 140px;
-      padding: 2px 5px;
-      font-size: 11.5px;
-      font-weight: 700;
-      border-radius: 4px;
-      border: 1px solid transparent;
-      background: transparent;
-    }
-    .mv-col-name-input:hover, .mv-col-name-input:focus {
-      border-color: var(--border-strong);
-      background: var(--bg-input);
-      outline: none;
-    }
-    .mv-col {
-      position: relative;
-    }
-    .mv-resize-handle {
-      position: absolute;
-      top: 0;
-      right: -3px;
-      width: 6px;
-      height: 100%;
-      cursor: col-resize;
-      z-index: 5;
-      background: transparent;
-      transition: background 0.15s;
-    }
-    .mv-resize-handle:hover, .mv-resize-handle.resizing {
-      background: var(--accent);
-    }
-    .mv-settings-row {
-      display: grid;
-      grid-template-columns: 32px 150px 1fr;
-      gap: 8px;
-      align-items: center;
-    }
-    .mv-settings-num {
-      font-weight: 700;
-      color: var(--accent);
-      text-align: center;
-    }
-    .c90-time-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .c90-time-input {
-      flex: 1 1 110px;
-      padding: 7px 10px;
-      font-size: 12.5px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-input);
-    }
-    .c90-box-active {
-      background: #fef2f2;
-      border: 1px solid #fca5a5;
-      border-radius: 8px;
-      padding: 12px;
-      color: #7f1d1d;
-    }
-    body[data-theme="dark"] .c90-box-active {
-      background: rgba(185, 28, 28, 0.18);
-      border-color: rgba(248, 113, 113, 0.45);
-      color: #fecaca;
-    }
-    .c90-box-inactive {
-      background: #f0fdf4;
-      border: 1px solid #86efac;
-      border-radius: 8px;
-      padding: 12px;
-      color: #14532d;
-    }
-    body[data-theme="dark"] .c90-box-inactive {
-      background: rgba(22, 163, 74, 0.18);
-      border-color: rgba(74, 222, 128, 0.45);
-      color: #bbf7d0;
-    }
-    .c90-msg-card {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      color: #1f2937;
-      white-space: pre-line;
-      font-size: 12px;
-      line-height: 1.55;
-    }
-    body[data-theme="dark"] .c90-msg-card {
-      background: rgba(17, 24, 39, 0.78);
-      border-color: rgba(255, 255, 255, 0.14);
-      color: #f3f4f6;
-    }
-    .c90-copy-btn-red {
-      margin-top: 8px;
-      width: 100%;
-      padding: 7px 12px;
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 12px;
-    }
-    .c90-copy-btn-red:hover {
-      background: #b91c1c;
-    }
-    .c90-copy-btn-green {
-      margin-top: 8px;
-      width: 100%;
-      padding: 7px 12px;
-      background: #16a34a;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 12px;
-    }
-    .c90-copy-btn-green:hover {
-      background: #15803d;
-    }
-
   </style>
 </head>
 <body data-theme="warm">
@@ -1157,7 +1169,7 @@
   <div class="mv-overlay" id="multiviewOverlay">
     <div class="mv-subbar">
       <div class="mv-subbar-left">
-        <span>🖥️ มัลติวิว 5 ช่อง • คาดคั้น/ปรับขนาดช่องและลิงก์เว็บได้</span>
+        <span>🖥️ มัลติวิว 5 ช่อง • ลากปรับขนาดช่องและตั้งค่าลิงก์เว็บได้</span>
       </div>
       <div class="mv-subbar-actions">
         <button class="mini-btn" id="resetMvSizesBtn">↻ รีเซ็ตขนาดช่อง</button>
@@ -1228,7 +1240,6 @@
     </div>
   </div>
 
-  
   <div class="modal-overlay" id="mvSettingsModal">
     <div class="modal-card" style="width: min(640px, 100%);">
       <div class="modal-head">⚙️ แก้ไขรายชื่อและลิงก์หน้าเว็บ (ทั้ง 5 ช่อง)</div>
@@ -1328,6 +1339,7 @@
     let editingNoteId = null;
     let syncTimer = null;
     let isSyncing = false;
+    let mvColWidths = [1, 1, 1, 1, 1];
 
     function saveLocalData() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
@@ -1676,8 +1688,6 @@
       });
     }
 
-    let mvColWidths = [1, 1, 1, 1, 1];
-
     function applyMvGridWidths() {
       const wrap = document.getElementById("mv5Columns");
       if (!wrap) return;
@@ -1827,7 +1837,6 @@
       const s = String(raw || "").trim();
       if (!s) return null;
 
-      // Match DD/MM/YYYY or DD-MM-YYYY with optional HH:mm[:ss]
       const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
       if (dmy) {
         const day = Number(dmy[1]);
@@ -1842,7 +1851,6 @@
         return isNaN(d.getTime()) ? null : d;
       }
 
-      // Match YYYY-MM-DD or YYYY/MM/DD with optional HH:mm[:ss]
       const ymd = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})(?:[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
       if (ymd) {
         let year = Number(ymd[1]);
@@ -2017,6 +2025,7 @@
     document.getElementById("closeCheck90Btn").addEventListener("click", () => {
       document.getElementById("check90Backdrop").classList.remove("open");
     });
+
     function syncDateAndTimeToInput() {
       const dVal = document.getElementById("check90DatePicker").value;
       const tVal = (document.getElementById("check90TimePicker").value || "00:00").trim();
