@@ -1,4 +1,67 @@
-<!DOCTYPE html>
+```python
+with open("Patternใช้งาน-Sheets-Sync.html", "r", encoding="utf-8") as f:
+    src = f.read()
+
+print("Length:", len(src))
+for idx, line in enumerate(src.splitlines(), 1):
+    if any(bad in line for bad in ["\r", "\n"]) and "\\r?\\n" not in line:
+        print("Line", idx, repr(line))
+
+
+```
+
+```text
+Length: 97223
+
+
+```
+
+```python
+import re
+
+with open("Patternใช้งาน-Sheets-Sync.html", "r", encoding="utf-8") as f:
+    src = f.read()
+
+# Find literal newlines inside JS string literals or template literals
+script_match = re.search(r"<script>([\s\S]*?)</script>\s*</body>", src)
+if script_match:
+    js = script_match.group(1)
+    # Check for unescaped newlines inside single/double quoted strings
+    in_single = False
+    in_double = False
+    in_template = False
+    escaped = False
+    issues = []
+    for i, ch in enumerate(js):
+        if escaped:
+            escaped = False
+            continue
+        if ch == "\\":
+            escaped = True
+            continue
+        if not in_double and not in_template and ch == "'":
+            in_single = not in_single
+        elif not in_single and not in_template and ch == '"':
+            in_double = not in_double
+        elif not in_single and not in_double and ch == "`":
+            in_template = not in_template
+        elif ch in ("\n", "\r") and (in_single or in_double):
+            line_no = js[:i].count("\n") + 1
+            issues.append((line_no, in_single, in_double))
+    print("JS unescaped newline in quotes count:", len(issues), issues[:10])
+
+
+```
+
+```text
+JS unescaped newline in quotes count: 809 [(221, False, True), (222, False, True), (223, False, True), (224, False, True), (225, False, True), (226, False, True), (227, False, True), (228, False, True), (229, False, True), (230, False, True)]
+
+
+```
+
+```python
+# Re-write clean HTML and .gs files with proper escaping
+html_clean = r"""<!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
@@ -1678,9 +1741,7 @@
   }
 
   function normalizeItem(raw) {
-    const firstLine = String(raw?.content || '').split(/
-?
-/)[0] || 'ไม่มีหัวข้อ';
+    const firstLine = String(raw?.content || '').split(/\r?\n/)[0] || 'ไม่มีหัวข้อ';
     return {
       id: raw?.id || (Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
       title: String(raw?.title || firstLine).trim() || 'ไม่มีหัวข้อ',
@@ -1874,9 +1935,7 @@
     const text = String(content || '');
     if (!text) return [];
     const lines = [];
-    for (const para of text.split(/
-?
-/)) {
+    for (const para of text.split(/\r?\n/)) {
       if (!para.length) { lines.push(''); continue; }
       for (let i = 0; i < para.length; i += charsPerLine) lines.push(para.slice(i, i + charsPerLine));
     }
@@ -1987,9 +2046,7 @@
             const needsFold = lines.length > 4;
             const isFolded = needsFold ? Boolean(item.folded) : false;
             const bodyHtml = isFolded
-              ? `${highlightMatch(lines.slice(0, 4).join('
-'), rawQ)}
-<span class="pattern-more-dots">....</span>`
+              ? `${highlightMatch(lines.slice(0, 4).join('\n'), rawQ)}\n<span class="pattern-more-dots">....</span>`
               : highlightMatch(item.content, rawQ);
             return `
               <div class="wast-item-card">
@@ -2142,9 +2199,7 @@
       const needsFold = lines.length > 4;
       const isFolded = needsFold ? Boolean(item.folded) : false;
       const bodyHtml = isFolded
-        ? `${highlightMatch(lines.slice(0, 4).join('
-'), rawQ)}
-<span class="pattern-more-dots">....</span>`
+        ? `${highlightMatch(lines.slice(0, 4).join('\n'), rawQ)}\n<span class="pattern-more-dots">....</span>`
         : highlightMatch(item.content, rawQ);
       return `
         <div class="pattern-card">
@@ -2187,9 +2242,7 @@
     document.getElementById('noteCountLabel').textContent = `${filtered.length} / ${workNotes.length} รายการ`;
     if (!filtered.length) { listEl.innerHTML = `<div class="note-empty">ยังไม่มีโน๊ตหน้างาน</div>`; return; }
     listEl.innerHTML = filtered.map(n => {
-      const firstLine = String(n.content || '').split(/
-?
-/)[0] || '';
+      const firstLine = String(n.content || '').split(/\r?\n/)[0] || '';
       return `
         <div class="note-item ${n.folded ? 'folded' : ''}">
           <div class="note-item-head" onclick="toggleFoldWorkNote('${n.id}', event)">
@@ -2576,8 +2629,7 @@ function doPost(e) {
   }
 
   function downloadCurrentHtml() {
-    downloadFile('Patternใช้งาน-Sheets-Sync.html', '<!DOCTYPE html>
-' + document.documentElement.outerHTML, 'text/html;charset=utf-8');
+    downloadFile('Patternใช้งาน-Sheets-Sync.html', '<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'text/html;charset=utf-8');
   }
 
   function downloadAppsScriptGs() {
