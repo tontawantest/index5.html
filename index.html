@@ -995,6 +995,60 @@
     overflow-y: auto;
   }
 
+  .item-img-bar {
+    background: var(--bg-inner);
+    border-top: 1px dashed var(--accent-border-subtle);
+    padding: 6px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .item-img-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .item-img-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 2px;
+  }
+  .item-img-thumb-btn {
+    position: relative;
+    background: var(--bg-surface);
+    border: 1px solid var(--accent-border);
+    border-radius: 6px;
+    padding: 3px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .item-img-thumb-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+  }
+  .item-img-thumb-btn.copied {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
+  }
+  .item-img-thumb {
+    height: 58px;
+    width: auto;
+    max-width: 96px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+  }
+  .item-img-status {
+    font-size: 11px;
+    color: var(--accent-text);
+  }
+
   .multiview-drawer {
     display: none;
     position: fixed;
@@ -1383,7 +1437,7 @@
   <div class="top-bar">
     <div class="top-title">
       📋 Patternใช้งาน
-      <span class="top-hint">• โครงสร้างเดิม + เชื่อม Google Sheets</span>
+      <span class="top-hint">• โครงสร้างเดิม + เชื่อม Google Sheets & Drive</span>
     </div>
     <div class="top-actions">
       <button class="btn-top wast-btn" id="topBtnWast" onclick="toggleWastView()">
@@ -1412,7 +1466,7 @@
         <input type="text" class="sync-url-input" id="sheetWebAppUrl" value="https://script.google.com/macros/s/AKfycbxaSdTp07coCKFNgsUfLOOSm7D3w_KNHHQ16aR0FacQoOgtAvKF0Rgqniigb4Hv5vf3/exec" onchange="saveSheetUrl()">
         <button type="button" class="note-mini-btn" onclick="pullFromSheet()">⬇ ดึงจากชีต</button>
         <button type="button" class="note-mini-btn copy-btn" onclick="pushToSheet()">⬆ บันทึกลงชีต</button>
-        <span class="sync-status" id="syncStatusText">พร้อมเชื่อมชีต (แยกแถว)</span>
+        <span class="sync-status" id="syncStatusText">พร้อมเชื่อมชีตและ Drive</span>
       </div>
 
       <div class="part-rename-bar">
@@ -1632,6 +1686,8 @@
     </div>
   </div>
 
+  <input type="file" id="hubImageFileInput" accept="image/*" multiple style="display:none;" onchange="onHubImageFilesSelected(event)">
+
 <script>
   const STORAGE_SITES_KEY = 'myMultiSites5_v4';
   const STORAGE_WIDTHS_KEY = 'myMultiWidths5_v4';
@@ -1642,6 +1698,7 @@
   const STORAGE_THEME_KEY = 'myMultiTheme5_v1';
   const STORAGE_SHEET_URL_KEY = 'myMultiSheetWebAppUrl_v1';
   const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxaSdTp07coCKFNgsUfLOOSm7D3w_KNHHQ16aR0FacQoOgtAvKF0Rgqniigb4Hv5vf3/exec';
+  const DRIVE_IMAGE_FOLDER_ID = '1-IVXU0nD35U09MXmquXPiXX4G_jXw27h';
   const WAST_ZONES = ['168', '123', '888', '007', 'WIN'];
 
   const THEMES = [
@@ -1677,6 +1734,13 @@
     return `${d}/${m}/${y} ${hh}:${mm}`;
   }
 
+  function normalizeItemImages(rawImages) {
+    if (!Array.isArray(rawImages)) return [];
+    return rawImages
+      .map(x => (typeof x === 'string' ? x.trim() : String(x?.url || '').trim()))
+      .filter(Boolean);
+  }
+
   function normalizeItem(raw) {
     const firstLine = String(raw?.content || '').split(/\r?\n/)[0] || 'ไม่มีหัวข้อ';
     return {
@@ -1684,7 +1748,8 @@
       title: String(raw?.title || firstLine).trim() || 'ไม่มีหัวข้อ',
       content: String(raw?.content || ''),
       createdAt: String(raw?.createdAt || formatNowThaiDateTime()),
-      folded: raw?.folded === undefined ? true : Boolean(raw.folded)
+      folded: raw?.folded === undefined ? true : Boolean(raw.folded),
+      images: normalizeItemImages(raw?.images)
     };
   }
 
@@ -1762,6 +1827,9 @@
   let currentPatternPart = partOrder[0] || 'PART1';
   let editingTarget = null;
   let pendingDelete = null;
+
+  let pendingImageTarget = null;
+  const openImagePickerMap = {};
 
   function isStarterPart(id) { return STARTER_PART_IDS.includes(id); }
   function getPartLabel(id) { return partLabels[id] || id; }
@@ -1896,6 +1964,191 @@
     }
   }
 
+  function findTargetItem(target) {
+    if (!target) return null;
+    if (target.kind === 'wast') {
+      return (wastNotes[target.zone] || []).find(x => x.id === target.id) || null;
+    }
+    if (target.kind === 'pattern') {
+      return (patternParts[target.part] || []).find(x => x.id === target.id) || null;
+    }
+    if (target.kind === 'work') {
+      return workNotes.find(x => x.id === target.id) || null;
+    }
+    return null;
+  }
+
+  function saveTargetItem(target) {
+    if (!target) return;
+    if (target.kind === 'wast') saveWastNotes();
+    else if (target.kind === 'pattern') savePatternData();
+    else if (target.kind === 'work') saveWorkNotes();
+  }
+
+  function renderTargetItem(target) {
+    if (!target) return;
+    if (target.kind === 'wast') renderWastZones();
+    else if (target.kind === 'pattern') renderPatternList();
+    else if (target.kind === 'work') renderWorkNotes();
+  }
+
+  function getItemKey(kind, id, zoneOrPart = '') {
+    return `${kind}__${zoneOrPart}__${id}`;
+  }
+
+  function triggerAddImage(kind, id, zoneOrPart, event) {
+    if (event) event.stopPropagation();
+    pendingImageTarget = { kind, id, zone: zoneOrPart, part: zoneOrPart };
+    const input = document.getElementById('hubImageFileInput');
+    if (input) {
+      input.value = '';
+      input.click();
+    }
+  }
+
+  function toggleCopyImageTray(kind, id, zoneOrPart, event) {
+    if (event) event.stopPropagation();
+    const key = getItemKey(kind, id, zoneOrPart);
+    openImagePickerMap[key] = !openImagePickerMap[key];
+    renderTargetItem({ kind, id, zone: zoneOrPart, part: zoneOrPart });
+  }
+
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || '');
+        const base64 = res.includes(',') ? res.split(',')[1] : res;
+        resolve(base64);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function uploadSingleImageToDrive(file) {
+    const url = getSheetUrl();
+    if (!url) throw new Error('ยังไม่ได้ตั้งค่า Web App URL');
+    const base64 = await readFileAsBase64(file);
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'uploadImage',
+        folderId: DRIVE_IMAGE_FOLDER_ID,
+        fileName: file.name,
+        mimeType: file.type || 'image/png',
+        imageBase64: base64
+      })
+    });
+    const json = await res.json();
+    if (!json || json.status !== 'ok' || !json.url) {
+      throw new Error(json?.error || 'อัปโหลดรูปไม่สำเร็จ');
+    }
+    return json.url;
+  }
+
+  async function onHubImageFilesSelected(event) {
+    const files = Array.from(event?.target?.files || []);
+    const target = pendingImageTarget;
+    pendingImageTarget = null;
+    if (!files.length || !target) return;
+
+    const item = findTargetItem(target);
+    if (!item) return;
+    item.images = normalizeItemImages(item.images);
+
+    setSyncStatus(`กำลังอัปโหลดรูป (${files.length} ไฟล์) ไปที่ Drive...`);
+    let uploadedCount = 0;
+
+    for (const file of files) {
+      try {
+        const imgUrl = await uploadSingleImageToDrive(file);
+        item.images.push(imgUrl);
+        uploadedCount += 1;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    if (uploadedCount > 0) {
+      saveTargetItem(target);
+      openImagePickerMap[getItemKey(target.kind, target.id, target.zone || target.part || '')] = true;
+      renderTargetItem(target);
+      setSyncStatus(`อัปโหลดรูปสำเร็จ ${uploadedCount}/${files.length} รูป (กด "⬆ บันทึกลงชีต" เพื่อเก็บลิงก์ลงชีต)`);
+    } else {
+      setSyncStatus('อัปโหลดรูปไม่สำเร็จ (ตรวจ Folder ID และ Deploy เวอร์ชันใหม่ของ Web App)');
+    }
+  }
+
+  async function copyImageUrlToClipboard(imgUrl, btnEl, event) {
+    if (event) event.stopPropagation();
+    if (!imgUrl) return;
+    try {
+      const response = await fetch(imgUrl, { mode: 'cors' });
+      const blob = await response.blob();
+      const bitmap = await createImageBitmap(blob);
+      const canvas = document.createElement('canvas');
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(bitmap, 0, 0);
+
+      const pngBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      if (navigator.clipboard && window.ClipboardItem && pngBlob) {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+        if (btnEl) {
+          btnEl.classList.add('copied');
+          setTimeout(() => btnEl.classList.remove('copied'), 1300);
+        }
+        setSyncStatus('คัดลอกรูปลง Clipboard แล้ว กด Ctrl+V วางส่งได้เลย');
+        return;
+      }
+      throw new Error('ClipboardItem ไม่รองรับ');
+    } catch (err) {
+      copyTextToClipboard(imgUrl, null, event);
+      setSyncStatus('คัดลอกลิงก์รูปแทน (หากวางรูปตรงไม่ได้ให้เปิดผ่าน https/localhost)');
+    }
+  }
+
+  function renderItemImageFooter(kind, id, zoneOrPart, rawImages) {
+    const imgs = normalizeItemImages(rawImages);
+    const key = getItemKey(kind, id, zoneOrPart || '');
+    const isTrayOpen = Boolean(openImagePickerMap[key]);
+
+    if (!imgs.length) {
+      return `
+        <div class="item-img-bar">
+          <div class="item-img-actions">
+            <span class="item-img-status">ยังไม่มีรูป</span>
+            <button type="button" class="note-mini-btn" onclick="triggerAddImage('${kind}', '${id}', '${zoneOrPart || ''}', event)">+เพิ่มรูป</button>
+          </div>
+        </div>`;
+    }
+
+    const thumbsHtml = isTrayOpen
+      ? `<div class="item-img-thumbs">
+          ${imgs.map((url, idx) => `
+            <button type="button" class="item-img-thumb-btn" title="คลิกเพื่อคัดลอกรูปที่ ${idx + 1}" onclick="copyImageUrlToClipboard('${escapeHtml(url)}', this, event)">
+              <img src="${escapeHtml(url)}" alt="รูปที่ ${idx + 1}" class="item-img-thumb" loading="lazy">
+            </button>
+          `).join('')}
+        </div>`
+      : '';
+
+    return `
+      <div class="item-img-bar">
+        <div class="item-img-actions">
+          <span class="item-img-status">มี ${imgs.length} รูป ${isTrayOpen ? '• คลิกที่รูปเพื่อคัดลอก' : ''}</span>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="note-mini-btn copy-btn" onclick="toggleCopyImageTray('${kind}', '${id}', '${zoneOrPart || ''}', event)">คัดลอกรูป</button>
+            <button type="button" class="note-mini-btn" title="เพิ่มรูปอีก" onclick="triggerAddImage('${kind}', '${id}', '${zoneOrPart || ''}', event)">+เพิ่มรูป</button>
+          </div>
+        </div>
+        ${thumbsHtml}
+      </div>`;
+  }
+
   function syncTopActiveStates() {
     document.getElementById('topBtnMultiView')?.classList.toggle('active', Boolean(document.getElementById('multiviewDrawer')?.classList.contains('open')));
     document.getElementById('topBtnWork')?.classList.toggle('active', Boolean(document.getElementById('noteDrawer')?.classList.contains('open')));
@@ -1934,7 +2187,8 @@
       title: t.value.trim() || 'ไม่มีหัวข้อ',
       content: c.value.trim(),
       createdAt: formatNowThaiDateTime(),
-      folded: true
+      folded: true,
+      images: []
     });
     saveWastNotes();
     t.value = '';
@@ -1997,6 +2251,7 @@
                   </div>
                 </div>
                 <div class="wast-item-body">${bodyHtml}</div>
+                ${renderItemImageFooter('wast', item.id, zone, item.images)}
               </div>`;
           }).join('')
         : `<div class="note-empty">ยังไม่มีแพทเทิร์นในช่อง ${escapeHtml(zone)}</div>`;
@@ -2100,7 +2355,8 @@
       title: t.value.trim() || 'ไม่มีหัวข้อ',
       content: c.value.trim(),
       createdAt: formatNowThaiDateTime(),
-      folded: true
+      folded: true,
+      images: []
     });
     savePatternData(); t.value = ''; c.value = ''; renderPatternList();
   }
@@ -2150,6 +2406,7 @@
             </div>
           </div>
           <div class="pattern-card-content">${bodyHtml}</div>
+          ${renderItemImageFooter('pattern', item.id, currentPatternPart, item.images)}
         </div>`;
     }).join('');
   }
@@ -2163,7 +2420,8 @@
       title: t.value.trim() || 'ไม่มีหัวข้อ',
       content: c.value.trim(),
       createdAt: formatNowThaiDateTime(),
-      folded: true
+      folded: true,
+      images: []
     });
     saveWorkNotes(); t.value = ''; c.value = ''; renderWorkNotes();
   }
@@ -2412,229 +2670,6 @@
     closeSettings();
     renderLayout();
   }
-
-  const gsScriptCode = `function doGet(e) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  const lastRow = sheet.getLastRow();
-
-  if (lastRow <= 1) {
-    return ContentService
-      .createTextOutput(JSON.stringify({
-        parts: {},
-        meta: null,
-        workNotes: [],
-        wastNotes: { '168': [], '123': [], '888': [], '007': [], 'WIN': [] }
-      }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-
-  const values = sheet.getRange(2, 1, lastRow - 1, 8).getValues();
-  const parts = {};
-  const labels = {};
-  const order = [];
-  const workNotes = [];
-  const wastNotes = { '168': [], '123': [], '888': [], '007': [], 'WIN': [] };
-  const validWastZones = ['168', '123', '888', '007', 'WIN'];
-
-  values.forEach(row => {
-    const type = String(row[0] || '').trim().toLowerCase();
-    const partId = String(row[1] || '').trim();
-    const partLabel = String(row[2] || '').trim();
-    const id = String(row[3] || '').trim();
-    const title = String(row[4] || '');
-    const content = String(row[5] || '');
-    const createdAt = String(row[6] || '');
-    const folded = row[7] === true || String(row[7]).toLowerCase() === 'true';
-
-    if (type === 'pattern') {
-      const pid = partId || 'PART1';
-      if (!order.includes(pid)) order.push(pid);
-      if (!parts[pid]) parts[pid] = [];
-      if (partLabel) labels[pid] = partLabel;
-      if (id || title || content) {
-        parts[pid].push({ id, title, content, createdAt, folded });
-      }
-    } else if (type === 'work') {
-      if (id || title || content) {
-        workNotes.push({ id, title, content, createdAt, folded });
-      }
-    } else if (type === 'wast') {
-      const upperPart = partId.toUpperCase();
-      const zone = validWastZones.includes(upperPart) ? upperPart : null;
-      if (zone && (id || title || content)) {
-        wastNotes[zone].push({ id, title, content, createdAt, folded });
-      }
-    }
-  });
-
-  return ContentService
-    .createTextOutput(JSON.stringify({
-      parts,
-      meta: order.length ? { order, labels } : null,
-      workNotes,
-      wastNotes
-    }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function doPost(e) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  const data = JSON.parse(e.postData.contents || '{}');
-
-  const headers = ['type', 'part_id', 'part_label', 'id', 'title', 'content', 'created_at', 'folded'];
-  const rows = [];
-
-  const parts = data.parts || {};
-  const meta = data.meta || {};
-  const order = Array.isArray(meta.order) ? meta.order : Object.keys(parts);
-  const labels = meta.labels || {};
-
-  order.forEach(pid => {
-    const list = Array.isArray(parts[pid]) ? parts[pid] : [];
-    const plabel = labels[pid] || pid;
-    if (list.length === 0) {
-      rows.push(['pattern', pid, plabel, '', '', '', '', true]);
-    } else {
-      list.forEach(item => {
-        rows.push([
-          'pattern',
-          pid,
-          plabel,
-          item.id || '',
-          item.title || '',
-          item.content || '',
-          item.createdAt || '',
-          item.folded !== false
-        ]);
-      });
-    }
-  });
-
-  const workNotes = Array.isArray(data.workNotes) ? data.workNotes : [];
-  workNotes.forEach(note => {
-    rows.push([
-      'work',
-      '',
-      '',
-      note.id || '',
-      note.title || '',
-      note.content || '',
-      note.createdAt || '',
-      note.folded !== false
-    ]);
-  });
-
-  const wastNotes = data.wastNotes || {};
-  ['168', '123', '888', '007', 'WIN'].forEach(zone => {
-    const list = Array.isArray(wastNotes[zone]) ? wastNotes[zone] : [];
-    list.forEach(item => {
-      rows.push([
-        'wast',
-        String(zone),
-        String(zone),
-        item.id || '',
-        item.title || '',
-        item.content || '',
-        item.createdAt || '',
-        item.folded !== false
-      ]);
-    });
-  });
-
-  sheet.clearContents();
-  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
-  if (rows.length > 0) {
-    sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
-  }
-
-  return ContentService
-    .createTextOutput(JSON.stringify({ status: 'ok', count: rows.length }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-`;
-
-  function downloadFile(filename, text, mimeType) {
-    const blob = new Blob([text], { type: mimeType });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  function downloadCurrentHtml() {
-    downloadFile('Patternใช้งาน-Sheets-Sync.html', '<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'text/html;charset=utf-8');
-  }
-
-  function downloadAppsScriptGs() {
-    downloadFile('รหัส.gs', gsScriptCode, 'text/plain;charset=utf-8');
-  }
-
-  function openDownloadPopup() {
-    const w = 440, h = 250;
-    const left = Math.max(0, Math.round((screen.width - w) / 2));
-    const top = Math.max(0, Math.round((screen.height - h) / 2));
-    const pop = window.open('', 'DownloadFilesPopup', `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=no`);
-    if (!pop) {
-      downloadCurrentHtml();
-      return;
-    }
-    pop.document.write(`<!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="UTF-8">
-<title>ดาวน์โหลดไฟล์อัปเดต</title>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  body { margin:0; padding:18px; font-family:'Prompt',sans-serif; background:#0b1322; color:#f8fafc; display:flex; flex-direction:column; gap:12px; }
-  h3 { margin:0; font-size:15px; color:#86efac; }
-  p { margin:0; font-size:12px; color:#cbd5e1; line-height:1.5; }
-  .btns { display:flex; gap:10px; margin-top:4px; }
-  button { flex:1; padding:10px 12px; border-radius:8px; border:1px solid #38bdf8; background:#0f1c2e; color:#e0f2fe; font-weight:600; font-size:12.5px; cursor:pointer; }
-  button.primary { background:#00f0ff; color:#04101c; border-color:#67e8f9; }
-  button:hover { opacity:0.9; }
-</style>
-</head>
-<body>
-  <h3>📦 ดาวน์โหลดไฟล์พร้อมใช้งาน</h3>
-  <p>กดปุ่มด้านล่างเพื่อดาวน์โหลดไฟล์ HTML ตัวใหม่ (ใส่ Web App URL ใหม่แล้ว) หรือไฟล์ Apps Script ที่แก้โซน 007 แล้ว</p>
-  <div class="btns">
-    <button class="primary" onclick="window.opener && window.opener.downloadCurrentHtml()">⬇ ดาวน์โหลด .html</button>
-    <button onclick="window.opener && window.opener.downloadAppsScriptGs()">⬇ ดาวน์โหลด รหัส.gs</button>
-  </div>
-</body>
-</html>`);
-  }
-
-  (function injectDownloadControls() {
-    const syncBar = document.querySelector('.sync-bar');
-    if (syncBar) {
-      const btnHtml = document.createElement('button');
-      btnHtml.type = 'button';
-      btnHtml.className = 'note-mini-btn';
-      btnHtml.textContent = '💾 โหลดไฟล์ .html';
-      btnHtml.onclick = downloadCurrentHtml;
-
-      const btnGs = document.createElement('button');
-      btnGs.type = 'button';
-      btnGs.className = 'note-mini-btn';
-      btnGs.textContent = '💾 โหลด รหัส.gs';
-      btnGs.onclick = downloadAppsScriptGs;
-
-      const btnPop = document.createElement('button');
-      btnPop.type = 'button';
-      btnPop.className = 'note-mini-btn';
-      btnPop.textContent = '🪟 หน้าต่างดาวน์โหลด';
-      btnPop.onclick = openDownloadPopup;
-
-      syncBar.appendChild(btnHtml);
-      syncBar.appendChild(btnGs);
-      syncBar.appendChild(btnPop);
-    }
-  })();
 
   const savedSheetUrl = localStorage.getItem(STORAGE_SHEET_URL_KEY);
   if (savedSheetUrl) {
