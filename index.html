@@ -1409,7 +1409,7 @@
     <div class="pattern-body">
       <div class="sync-bar">
         <span style="color: var(--accent-text); font-weight: 600;">Google Sheets Web App URL:</span>
-        <input type="text" class="sync-url-input" id="sheetWebAppUrl" value="https://script.google.com/macros/s/AKfycbx92YAag_qxIqFbfqwNkZkSDZVq3Hy4oh_ljXfzaAzXHTgR4DB00pki15c392ZSh_ec/exec" onchange="saveSheetUrl()">
+        <input type="text" class="sync-url-input" id="sheetWebAppUrl" value="https://script.google.com/macros/s/AKfycbxaSdTp07coCKFNgsUfLOOSm7D3w_KNHHQ16aR0FacQoOgtAvKF0Rgqniigb4Hv5vf3/exec" onchange="saveSheetUrl()">
         <button type="button" class="note-mini-btn" onclick="pullFromSheet()">⬇ ดึงจากชีต</button>
         <button type="button" class="note-mini-btn copy-btn" onclick="pushToSheet()">⬆ บันทึกลงชีต</button>
         <span class="sync-status" id="syncStatusText">พร้อมเชื่อมชีต (แยกแถว)</span>
@@ -1641,7 +1641,7 @@
   const STORAGE_WAST_NOTES_KEY = 'myMultiWastNotes5_v1';
   const STORAGE_THEME_KEY = 'myMultiTheme5_v1';
   const STORAGE_SHEET_URL_KEY = 'myMultiSheetWebAppUrl_v1';
-  const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbx92YAag_qxIqFbfqwNkZkSDZVq3Hy4oh_ljXfzaAzXHTgR4DB00pki15c392ZSh_ec/exec';
+  const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxaSdTp07coCKFNgsUfLOOSm7D3w_KNHHQ16aR0FacQoOgtAvKF0Rgqniigb4Hv5vf3/exec';
   const WAST_ZONES = ['168', '123', '888', '007', 'WIN'];
 
   const THEMES = [
@@ -1678,7 +1678,9 @@
   }
 
   function normalizeItem(raw) {
-    const firstLine = String(raw?.content || '').split(/\r?\n/)[0] || 'ไม่มีหัวข้อ';
+    const firstLine = String(raw?.content || '').split(/
+?
+/)[0] || 'ไม่มีหัวข้อ';
     return {
       id: raw?.id || (Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
       title: String(raw?.title || firstLine).trim() || 'ไม่มีหัวข้อ',
@@ -1872,7 +1874,9 @@
     const text = String(content || '');
     if (!text) return [];
     const lines = [];
-    for (const para of text.split(/\r?\n/)) {
+    for (const para of text.split(/
+?
+/)) {
       if (!para.length) { lines.push(''); continue; }
       for (let i = 0; i < para.length; i += charsPerLine) lines.push(para.slice(i, i + charsPerLine));
     }
@@ -1983,7 +1987,9 @@
             const needsFold = lines.length > 4;
             const isFolded = needsFold ? Boolean(item.folded) : false;
             const bodyHtml = isFolded
-              ? `${highlightMatch(lines.slice(0, 4).join('\n'), rawQ)}\n<span class="pattern-more-dots">....</span>`
+              ? `${highlightMatch(lines.slice(0, 4).join('
+'), rawQ)}
+<span class="pattern-more-dots">....</span>`
               : highlightMatch(item.content, rawQ);
             return `
               <div class="wast-item-card">
@@ -2136,7 +2142,9 @@
       const needsFold = lines.length > 4;
       const isFolded = needsFold ? Boolean(item.folded) : false;
       const bodyHtml = isFolded
-        ? `${highlightMatch(lines.slice(0, 4).join('\n'), rawQ)}\n<span class="pattern-more-dots">....</span>`
+        ? `${highlightMatch(lines.slice(0, 4).join('
+'), rawQ)}
+<span class="pattern-more-dots">....</span>`
         : highlightMatch(item.content, rawQ);
       return `
         <div class="pattern-card">
@@ -2179,7 +2187,9 @@
     document.getElementById('noteCountLabel').textContent = `${filtered.length} / ${workNotes.length} รายการ`;
     if (!filtered.length) { listEl.innerHTML = `<div class="note-empty">ยังไม่มีโน๊ตหน้างาน</div>`; return; }
     listEl.innerHTML = filtered.map(n => {
-      const firstLine = String(n.content || '').split(/\r?\n/)[0] || '';
+      const firstLine = String(n.content || '').split(/
+?
+/)[0] || '';
       return `
         <div class="note-item ${n.folded ? 'folded' : ''}">
           <div class="note-item-head" onclick="toggleFoldWorkNote('${n.id}', event)">
@@ -2300,115 +2310,357 @@
     } else if (pendingDelete.kind === 'wast') {
       wastNotes[pendingDelete.zone] = (wastNotes[pendingDelete.zone] || []).filter(x => x.id !== pendingDelete.id);
       saveWastNotes(); renderWastZones();
-    } else {
+    } else if (pendingDelete.kind === 'work') {
       workNotes = workNotes.filter(x => x.id !== pendingDelete.id);
       saveWorkNotes(); renderWorkNotes();
     }
     closeDeleteConfirm();
   }
 
-  function formatCleanDomain(u) { return u.replace(/^https?:\/\//, '').replace(/\/$/, ''); }
-  function renderSplitView() {
+  function renderLayout() {
     const container = document.getElementById('splitContainer');
     container.innerHTML = '';
-    sites.forEach((site, i) => {
+    sites.forEach((site, idx) => {
       const card = document.createElement('div');
-      card.className = 'web-card'; card.id = `card-${i}`;
-      card.style.flexBasis = `${widths[i]}%`; card.style.flexGrow = '0'; card.style.flexShrink = '1';
+      card.className = 'web-card';
+      card.style.flex = `${widths[idx] || 20} 1 0`;
       card.innerHTML = `
-        ${i === 4 ? `<div class="tmw-banner">truemoney wallet</div>` : ''}
+        <div class="tmw-banner">⚠️ โหมดมัลติวิว 5 ช่อง</div>
         <div class="card-header">
-          <div class="badge-num">${i + 1}</div>
-          <div class="site-name" id="name-label-${i}">${escapeHtml(site.name)}</div>
-          <button class="btn-card" onclick="resetOne(${i})">RESET</button>
+          <div class="badge-num">${idx + 1}</div>
+          <div class="site-name">${escapeHtml(site.name)}</div>
+          <button class="btn-card" onclick="refreshOne(${idx})">🔄</button>
+          <a class="btn-card" href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer">↗</a>
         </div>
         <div class="iframe-container">
-          <div class="iframe-shield"></div>
-          <iframe id="frame-${i}" src="${escapeHtml(site.url)}" loading="lazy"></iframe>
+          <div class="iframe-shield" id="shield-${idx}"></div>
+          <iframe id="frame-${idx}" src="${escapeHtml(site.url)}"></iframe>
         </div>
-        <div class="card-footer" id="footer-label-${i}">${escapeHtml(formatCleanDomain(site.url))}</div>`;
+        <div class="card-footer">${escapeHtml(site.url)}</div>`;
       container.appendChild(card);
-      if (i < sites.length - 1) {
+
+      if (idx < sites.length - 1) {
         const resizer = document.createElement('div');
         resizer.className = 'resizer';
-        initResize(resizer, i);
+        resizer.addEventListener('mousedown', (e) => initResize(e, idx, resizer));
         container.appendChild(resizer);
       }
     });
   }
-  function initResize(resizer, leftIndex) {
-    let startX = 0, startL = 0, startR = 0, totalW = 0;
-    const onMove = (e) => {
-      const dx = e.clientX - startX, minPx = 140;
-      let lPx = startL + dx, rPx = startR - dx;
-      if (lPx < minPx) { lPx = minPx; rPx = startL + startR - minPx; }
-      else if (rPx < minPx) { rPx = minPx; lPx = startL + startR - minPx; }
-      widths[leftIndex] = (lPx / totalW) * 100;
-      widths[leftIndex + 1] = (rPx / totalW) * 100;
-      document.getElementById(`card-${leftIndex}`).style.flexBasis = `${widths[leftIndex]}%`;
-      document.getElementById(`card-${leftIndex + 1}`).style.flexBasis = `${widths[leftIndex + 1]}%`;
-    };
-    const onUp = () => {
+
+  function initResize(e, idx, resizer) {
+    e.preventDefault();
+    const cards = [...document.querySelectorAll('.web-card')];
+    const leftCard = cards[idx], rightCard = cards[idx + 1];
+    if (!leftCard || !rightCard) return;
+    const startX = e.clientX;
+    const leftStartW = leftCard.getBoundingClientRect().width;
+    const rightStartW = rightCard.getBoundingClientRect().width;
+    const totalW = leftStartW + rightStartW;
+    resizer.classList.add('dragging');
+    document.querySelectorAll('.iframe-shield').forEach(s => s.style.display = 'block');
+
+    function onMove(ev) {
+      const delta = ev.clientX - startX;
+      const newLeft = Math.max(140, Math.min(totalW - 140, leftStartW + delta));
+      const newRight = totalW - newLeft;
+      const sumFlex = (parseFloat(leftCard.style.flex) || 20) + (parseFloat(rightCard.style.flex) || 20);
+      leftCard.style.flex = `${(newLeft / totalW) * sumFlex} 1 0`;
+      rightCard.style.flex = `${(newRight / totalW) * sumFlex} 1 0`;
+    }
+    function onUp() {
       resizer.classList.remove('dragging');
-      document.querySelectorAll('.iframe-shield').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.iframe-shield').forEach(s => s.style.display = 'none');
+      const allCards = [...document.querySelectorAll('.web-card')];
+      const totalFlex = allCards.reduce((acc, c) => acc + (parseFloat(c.style.flex) || 20), 0);
+      widths = allCards.map(c => ((parseFloat(c.style.flex) || 20) / totalFlex) * 100);
       localStorage.setItem(STORAGE_WIDTHS_KEY, JSON.stringify(widths));
-      document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onUp);
-    };
-    resizer.addEventListener('mousedown', (e) => {
-      e.preventDefault(); startX = e.clientX;
-      totalW = document.getElementById('splitContainer').getBoundingClientRect().width;
-      startL = document.getElementById(`card-${leftIndex}`).getBoundingClientRect().width;
-      startR = document.getElementById(`card-${leftIndex + 1}`).getBoundingClientRect().width;
-      resizer.classList.add('dragging');
-      document.querySelectorAll('.iframe-shield').forEach(el => el.style.display = 'block');
-      document.addEventListener('mousemove', onMove); document.addEventListener('mouseup', onUp);
-    });
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    }
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
   }
+
+  function refreshOne(idx) {
+    const f = document.getElementById(`frame-${idx}`);
+    if (f) f.src = sites[idx].url;
+  }
+  function refreshAll() { sites.forEach((_, i) => refreshOne(i)); }
   function resetWidths() {
-    widths = [...defaultWidths]; localStorage.setItem(STORAGE_WIDTHS_KEY, JSON.stringify(widths));
-    sites.forEach((_, i) => { const c = document.getElementById(`card-${i}`); if (c) c.style.flexBasis = '20%'; });
-  }
-  function resetOne(i) {
-    sites[i] = { ...defaultSites[i] }; widths[i] = defaultWidths[i];
-    localStorage.setItem(STORAGE_SITES_KEY, JSON.stringify(sites));
+    widths = [...defaultWidths];
     localStorage.setItem(STORAGE_WIDTHS_KEY, JSON.stringify(widths));
-    renderSplitView();
+    renderLayout();
   }
-  function refreshAll() { sites.forEach((s, i) => { const f = document.getElementById(`frame-${i}`); if (f) f.src = s.url; }); }
   function openSettings() {
-    document.getElementById('editFields').innerHTML = sites.map((s, i) => `
+    const box = document.getElementById('editFields');
+    box.innerHTML = sites.map((s, i) => `
       <div class="edit-row">
-        <div class="edit-num">${i + 1}.</div>
-        <input type="text" class="name-in" id="name-${i}" value="${escapeHtml(s.name)}">
-        <input type="text" class="url-in" id="url-${i}" value="${escapeHtml(s.url)}">
+        <span class="edit-num">${i + 1}</span>
+        <input type="text" class="name-in" id="editName-${i}" value="${escapeHtml(s.name)}" placeholder="ชื่อเว็บ">
+        <input type="text" class="url-in" id="editUrl-${i}" value="${escapeHtml(s.url)}" placeholder="https://...">
       </div>`).join('');
     document.getElementById('settingsModal').style.display = 'flex';
   }
   function closeSettings() { document.getElementById('settingsModal').style.display = 'none'; }
   function saveSettings() {
-    sites = Array.from({ length: 5 }, (_, i) => {
-      let name = document.getElementById(`name-${i}`).value.trim() || `WEB ${i + 1}`;
-      let url = document.getElementById(`url-${i}`).value.trim();
-      if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
-      return { name, url: url || 'about:blank' };
+    sites = sites.map((s, i) => {
+      const name = (document.getElementById(`editName-${i}`)?.value || '').trim() || `ช่อง ${i + 1}`;
+      let url = (document.getElementById(`editUrl-${i}`)?.value || '').trim() || 'about:blank';
+      if (url !== 'about:blank' && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+      return { name, url };
     });
     localStorage.setItem(STORAGE_SITES_KEY, JSON.stringify(sites));
-    closeSettings(); renderSplitView();
+    closeSettings();
+    renderLayout();
   }
   function resetDefault() {
-    localStorage.removeItem(STORAGE_SITES_KEY);
     sites = JSON.parse(JSON.stringify(defaultSites));
-    closeSettings(); renderSplitView();
+    widths = [...defaultWidths];
+    localStorage.setItem(STORAGE_SITES_KEY, JSON.stringify(sites));
+    localStorage.setItem(STORAGE_WIDTHS_KEY, JSON.stringify(widths));
+    closeSettings();
+    renderLayout();
   }
 
-  document.getElementById('sheetWebAppUrl').value = localStorage.getItem(STORAGE_SHEET_URL_KEY) || DEFAULT_SHEET_URL;
+  const gsScriptCode = `function doGet(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const lastRow = sheet.getLastRow();
+
+  if (lastRow <= 1) {
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        parts: {},
+        meta: null,
+        workNotes: [],
+        wastNotes: { '168': [], '123': [], '888': [], '007': [], 'WIN': [] }
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  const values = sheet.getRange(2, 1, lastRow - 1, 8).getValues();
+  const parts = {};
+  const labels = {};
+  const order = [];
+  const workNotes = [];
+  const wastNotes = { '168': [], '123': [], '888': [], '007': [], 'WIN': [] };
+  const validWastZones = ['168', '123', '888', '007', 'WIN'];
+
+  values.forEach(row => {
+    const type = String(row[0] || '').trim().toLowerCase();
+    const partId = String(row[1] || '').trim();
+    const partLabel = String(row[2] || '').trim();
+    const id = String(row[3] || '').trim();
+    const title = String(row[4] || '');
+    const content = String(row[5] || '');
+    const createdAt = String(row[6] || '');
+    const folded = row[7] === true || String(row[7]).toLowerCase() === 'true';
+
+    if (type === 'pattern') {
+      const pid = partId || 'PART1';
+      if (!order.includes(pid)) order.push(pid);
+      if (!parts[pid]) parts[pid] = [];
+      if (partLabel) labels[pid] = partLabel;
+      if (id || title || content) {
+        parts[pid].push({ id, title, content, createdAt, folded });
+      }
+    } else if (type === 'work') {
+      if (id || title || content) {
+        workNotes.push({ id, title, content, createdAt, folded });
+      }
+    } else if (type === 'wast') {
+      const upperPart = partId.toUpperCase();
+      const zone = validWastZones.includes(upperPart) ? upperPart : null;
+      if (zone && (id || title || content)) {
+        wastNotes[zone].push({ id, title, content, createdAt, folded });
+      }
+    }
+  });
+
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      parts,
+      meta: order.length ? { order, labels } : null,
+      workNotes,
+      wastNotes
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const data = JSON.parse(e.postData.contents || '{}');
+
+  const headers = ['type', 'part_id', 'part_label', 'id', 'title', 'content', 'created_at', 'folded'];
+  const rows = [];
+
+  const parts = data.parts || {};
+  const meta = data.meta || {};
+  const order = Array.isArray(meta.order) ? meta.order : Object.keys(parts);
+  const labels = meta.labels || {};
+
+  order.forEach(pid => {
+    const list = Array.isArray(parts[pid]) ? parts[pid] : [];
+    const plabel = labels[pid] || pid;
+    if (list.length === 0) {
+      rows.push(['pattern', pid, plabel, '', '', '', '', true]);
+    } else {
+      list.forEach(item => {
+        rows.push([
+          'pattern',
+          pid,
+          plabel,
+          item.id || '',
+          item.title || '',
+          item.content || '',
+          item.createdAt || '',
+          item.folded !== false
+        ]);
+      });
+    }
+  });
+
+  const workNotes = Array.isArray(data.workNotes) ? data.workNotes : [];
+  workNotes.forEach(note => {
+    rows.push([
+      'work',
+      '',
+      '',
+      note.id || '',
+      note.title || '',
+      note.content || '',
+      note.createdAt || '',
+      note.folded !== false
+    ]);
+  });
+
+  const wastNotes = data.wastNotes || {};
+  ['168', '123', '888', '007', 'WIN'].forEach(zone => {
+    const list = Array.isArray(wastNotes[zone]) ? wastNotes[zone] : [];
+    list.forEach(item => {
+      rows.push([
+        'wast',
+        String(zone),
+        String(zone),
+        item.id || '',
+        item.title || '',
+        item.content || '',
+        item.createdAt || '',
+        item.folded !== false
+      ]);
+    });
+  });
+
+  sheet.clearContents();
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+  if (rows.length > 0) {
+    sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok', count: rows.length }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+`;
+
+  function downloadFile(filename, text, mimeType) {
+    const blob = new Blob([text], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function downloadCurrentHtml() {
+    downloadFile('Patternใช้งาน-Sheets-Sync.html', '<!DOCTYPE html>
+' + document.documentElement.outerHTML, 'text/html;charset=utf-8');
+  }
+
+  function downloadAppsScriptGs() {
+    downloadFile('รหัส.gs', gsScriptCode, 'text/plain;charset=utf-8');
+  }
+
+  function openDownloadPopup() {
+    const w = 440, h = 250;
+    const left = Math.max(0, Math.round((screen.width - w) / 2));
+    const top = Math.max(0, Math.round((screen.height - h) / 2));
+    const pop = window.open('', 'DownloadFilesPopup', `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=no`);
+    if (!pop) {
+      downloadCurrentHtml();
+      return;
+    }
+    pop.document.write(`<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ดาวน์โหลดไฟล์อัปเดต</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; padding:18px; font-family:'Prompt',sans-serif; background:#0b1322; color:#f8fafc; display:flex; flex-direction:column; gap:12px; }
+  h3 { margin:0; font-size:15px; color:#86efac; }
+  p { margin:0; font-size:12px; color:#cbd5e1; line-height:1.5; }
+  .btns { display:flex; gap:10px; margin-top:4px; }
+  button { flex:1; padding:10px 12px; border-radius:8px; border:1px solid #38bdf8; background:#0f1c2e; color:#e0f2fe; font-weight:600; font-size:12.5px; cursor:pointer; }
+  button.primary { background:#00f0ff; color:#04101c; border-color:#67e8f9; }
+  button:hover { opacity:0.9; }
+</style>
+</head>
+<body>
+  <h3>📦 ดาวน์โหลดไฟล์พร้อมใช้งาน</h3>
+  <p>กดปุ่มด้านล่างเพื่อดาวน์โหลดไฟล์ HTML ตัวใหม่ (ใส่ Web App URL ใหม่แล้ว) หรือไฟล์ Apps Script ที่แก้โซน 007 แล้ว</p>
+  <div class="btns">
+    <button class="primary" onclick="window.opener && window.opener.downloadCurrentHtml()">⬇ ดาวน์โหลด .html</button>
+    <button onclick="window.opener && window.opener.downloadAppsScriptGs()">⬇ ดาวน์โหลด รหัส.gs</button>
+  </div>
+</body>
+</html>`);
+  }
+
+  (function injectDownloadControls() {
+    const syncBar = document.querySelector('.sync-bar');
+    if (syncBar) {
+      const btnHtml = document.createElement('button');
+      btnHtml.type = 'button';
+      btnHtml.className = 'note-mini-btn';
+      btnHtml.textContent = '💾 โหลดไฟล์ .html';
+      btnHtml.onclick = downloadCurrentHtml;
+
+      const btnGs = document.createElement('button');
+      btnGs.type = 'button';
+      btnGs.className = 'note-mini-btn';
+      btnGs.textContent = '💾 โหลด รหัส.gs';
+      btnGs.onclick = downloadAppsScriptGs;
+
+      const btnPop = document.createElement('button');
+      btnPop.type = 'button';
+      btnPop.className = 'note-mini-btn';
+      btnPop.textContent = '🪟 หน้าต่างดาวน์โหลด';
+      btnPop.onclick = openDownloadPopup;
+
+      syncBar.appendChild(btnHtml);
+      syncBar.appendChild(btnGs);
+      syncBar.appendChild(btnPop);
+    }
+  })();
+
+  const savedSheetUrl = localStorage.getItem(STORAGE_SHEET_URL_KEY);
+  if (savedSheetUrl) {
+    document.getElementById('sheetWebAppUrl').value = savedSheetUrl;
+  } else {
+    localStorage.setItem(STORAGE_SHEET_URL_KEY, DEFAULT_SHEET_URL);
+  }
+
   applyTheme(currentTheme);
-  updateTopWastBadge();
-  renderSplitView();
-  renderWorkNotes();
   renderPartTabs();
   renderPatternList();
+  renderWorkNotes();
   renderWastZones();
+  renderLayout();
+  syncTopActiveStates();
 </script>
 </body>
 </html>
