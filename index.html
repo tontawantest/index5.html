@@ -30,7 +30,7 @@
     --accent-border-subtle: rgba(134, 239, 172, 0.16);
     --btn-bg: #0f1c2e;
     --btn-text: #e0f2fe;
-    --btn-border: rgba(56, 189, 248, 0.35);
+    --btn-border: rgba(56, 189, 148, 0.35);
     --btn-hover-bg: #162a45;
     --btn-tool-bg: #0284c7;
     --btn-tool-text: #ffffff;
@@ -1078,6 +1078,60 @@
     color: var(--accent-text);
   }
 
+  .edit-images-section {
+    display: none;
+    margin-top: 12px;
+  }
+  .edit-images-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .edit-images-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 6px;
+    background: var(--bg-input);
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+  }
+  .edit-img-card {
+    position: relative;
+    background: var(--bg-surface);
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+    padding: 4px;
+  }
+  .edit-img-preview {
+    width: 100%;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+  .edit-img-remove-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #ef4444;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+  .edit-img-remove-btn:hover {
+    background: #dc2626;
+  }
+
   .multiview-drawer {
     display: none;
     position: fixed;
@@ -1237,6 +1291,8 @@
     max-width: 520px;
     padding: 20px;
     color: var(--text-main);
+    max-height: 90vh;
+    overflow-y: auto;
   }
   .confirm-box { max-width: 440px; }
   .confirm-desc { font-size: 12.5px; color: var(--text-soft); line-height: 1.55; margin-bottom: 10px; }
@@ -1673,6 +1729,15 @@
       </div>
       <label class="modal-label">ข้อความ</label>
       <textarea class="modal-textarea" id="editItemContentInput" placeholder="กรอกข้อความ..."></textarea>
+
+      <div class="edit-images-section" id="editImagesSection">
+        <div class="edit-images-head">
+          <label class="modal-label" style="margin-bottom:0;" id="editImagesLabel">รูปภาพในรายการนี้</label>
+          <button type="button" class="note-mini-btn del" id="editClearAllImagesBtn" onclick="clearAllDraftEditImages()">ลบรูปทั้งหมด</button>
+        </div>
+        <div class="edit-images-grid" id="editImagesList"></div>
+      </div>
+
       <div class="modal-btns">
         <button class="btn-top" onclick="closeEditItemModal()">ยกเลิก</button>
         <button class="btn-top primary" onclick="saveEditItem()">บันทึกการแก้ไข</button>
@@ -1845,6 +1910,7 @@
   let currentPatternPart = partOrder[0] || 'PART1';
   let editingTarget = null;
   let pendingDelete = null;
+  let draftEditImages = [];
 
   let pendingImageTarget = null;
   const openImagePickerMap = {};
@@ -2165,6 +2231,42 @@
         </div>
         ${thumbsHtml}
       </div>`;
+  }
+
+  function renderDraftEditImages() {
+    const sec = document.getElementById('editImagesSection');
+    const listEl = document.getElementById('editImagesList');
+    const labelEl = document.getElementById('editImagesLabel');
+    const clearAllBtn = document.getElementById('editClearAllImagesBtn');
+    if (!sec || !listEl) return;
+
+    if (!draftEditImages.length) {
+      sec.style.display = 'none';
+      listEl.innerHTML = '';
+      return;
+    }
+
+    sec.style.display = 'block';
+    if (labelEl) labelEl.textContent = `รูปภาพในรายการนี้ (${draftEditImages.length} รูป)`;
+    if (clearAllBtn) clearAllBtn.style.display = draftEditImages.length > 1 ? 'inline-flex' : 'none';
+
+    listEl.innerHTML = draftEditImages.map((url, idx) => `
+      <div class="edit-img-card">
+        <img src="${escapeHtml(url)}" alt="รูปที่ ${idx + 1}" class="edit-img-preview" loading="lazy">
+        <button type="button" class="edit-img-remove-btn" onclick="removeDraftEditImage(${idx})">✕ ลบ</button>
+      </div>
+    `).join('');
+  }
+
+  function removeDraftEditImage(index) {
+    if (index < 0 || index >= draftEditImages.length) return;
+    draftEditImages.splice(index, 1);
+    renderDraftEditImages();
+  }
+
+  function clearAllDraftEditImages() {
+    draftEditImages = [];
+    renderDraftEditImages();
   }
 
   function syncTopActiveStates() {
@@ -2492,20 +2594,28 @@
     if (target.kind === 'work') { dw.classList.add('visible'); document.getElementById('editItemDateInput').value = item.createdAt || formatNowThaiDateTime(); }
     else { dw.classList.remove('visible'); }
     document.getElementById('editItemContentInput').value = item.content || '';
+    draftEditImages = (target.kind === 'pattern' || target.kind === 'wast') ? normalizeItemImages(item.images) : [];
+    renderDraftEditImages();
     document.getElementById('editItemModal').style.display = 'flex';
   }
   function setEditDateNow() { document.getElementById('editItemDateInput').value = formatNowThaiDateTime(); }
-  function closeEditItemModal() { editingTarget = null; document.getElementById('editItemModal').style.display = 'none'; }
+  function closeEditItemModal() {
+    editingTarget = null;
+    draftEditImages = [];
+    const sec = document.getElementById('editImagesSection');
+    if (sec) sec.style.display = 'none';
+    document.getElementById('editItemModal').style.display = 'none';
+  }
   function saveEditItem() {
     if (!editingTarget) return;
     const t = document.getElementById('editItemTitleInput').value.trim() || 'ไม่มีหัวข้อ';
     const c = document.getElementById('editItemContentInput').value.trim();
     if (editingTarget.kind === 'pattern') {
       const item = (patternParts[editingTarget.part] || []).find(x => x.id === editingTarget.id);
-      if (item) { item.title = t; item.content = c; savePatternData(); renderPatternList(); }
+      if (item) { item.title = t; item.content = c; item.images = [...draftEditImages]; savePatternData(); renderPatternList(); }
     } else if (editingTarget.kind === 'wast') {
       const item = (wastNotes[editingTarget.zone] || []).find(x => x.id === editingTarget.id);
-      if (item) { item.title = t; item.content = c; saveWastNotes(); renderWastZones(); }
+      if (item) { item.title = t; item.content = c; item.images = [...draftEditImages]; saveWastNotes(); renderWastZones(); }
     } else {
       const item = workNotes.find(x => x.id === editingTarget.id);
       if (item) { item.title = t; item.content = c; item.createdAt = document.getElementById('editItemDateInput').value.trim() || item.createdAt; saveWorkNotes(); renderWorkNotes(); }
