@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Patternใช้งาน + Sheets Sync</title>
+<title>i. TAWAN</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><g transform=%22translate(50,50)%22><ellipse cx=%220%22 cy=%22-30%22 rx=%229%22 ry=%2218%22 fill=%22%23FACC15%22/><ellipse cx=%220%22 cy=%2230%22 rx=%229%22 ry=%2218%22 fill=%22%23FACC15%22/><ellipse cx=%22-30%22 cy=%220%22 rx=%2218%22 ry=%229%22 fill=%22%23FACC15%22/><ellipse cx=%2230%22 cy=%220%22 rx=%2218%22 ry=%229%22 fill=%22%23FACC15%22/><circle cx=%220%22 cy=%220%22 r=%2216%22 fill=%22%2378350F%22 stroke=%22%23451A03%22 stroke-width=%223%22/></g></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root,
   [data-theme="cyber"] {
@@ -636,17 +636,9 @@
     flex-wrap: wrap;
     font-size: 12px;
   }
-  .sync-url-input {
-    flex: 1;
-    min-width: 240px;
-    background: var(--bg-input);
-    border: 1px solid var(--accent-border);
-    color: var(--text-main);
-    border-radius: 6px;
-    padding: 5px 10px;
-    font-size: 12px;
-    outline: none;
-    user-select: text;
+  .sync-url-label,
+  #sheetWebAppUrl {
+    display: none !important;
   }
   .sync-status {
     font-size: 11.5px;
@@ -995,6 +987,42 @@
     overflow-y: auto;
   }
 
+  @keyframes backPillPulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.35), 0 0 12px rgba(0, 240, 255, 0.25);
+    }
+    50% {
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.14), 0 0 18px rgba(0, 240, 255, 0.45);
+    }
+  }
+  .drawer-close.wast-back-btn {
+    background: linear-gradient(135deg, #facc15, var(--btn-primary-bg));
+    color: #06101a;
+    border: 1.5px solid #fef08a;
+    border-radius: 999px;
+    padding: 6px 15px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    animation: backPillPulse 2.2s ease-in-out infinite;
+    transition: transform 0.16s ease, filter 0.16s ease;
+  }
+  .drawer-close.wast-back-btn .back-arrow {
+    display: inline-block;
+    transition: transform 0.16s ease;
+  }
+  .drawer-close.wast-back-btn:hover {
+    transform: translateY(-1px) scale(1.03);
+    filter: brightness(1.05);
+    background: linear-gradient(135deg, #fde047, var(--btn-primary-bg));
+    color: #06101a;
+  }
+  .drawer-close.wast-back-btn:hover .back-arrow {
+    transform: translateX(-3px);
+  }
+
   .item-img-bar {
     background: var(--bg-inner);
     border-top: 1px dashed var(--accent-border-subtle);
@@ -1010,20 +1038,21 @@
     gap: 6px;
   }
   .item-img-thumbs {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
     padding-top: 2px;
+    width: 100%;
   }
   .item-img-thumb-btn {
+    width: 100%;
     position: relative;
     background: var(--bg-surface);
     border: 1px solid var(--accent-border);
-    border-radius: 6px;
-    padding: 3px;
+    border-radius: 8px;
+    padding: 4px;
     cursor: pointer;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     transition: transform 0.12s ease, border-color 0.12s ease;
@@ -1037,11 +1066,11 @@
     box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
   }
   .item-img-thumb {
-    height: 58px;
-    width: auto;
-    max-width: 96px;
+    width: 100%;
+    height: 118px;
+    max-width: none;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: 6px;
     display: block;
   }
   .item-img-status {
@@ -1122,15 +1151,6 @@
     background: var(--accent);
     height: 60px;
     width: 4px;
-  }
-  .tmw-banner {
-    background: #f97316;
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 600;
-    text-align: center;
-    padding: 4px 8px;
-    border-bottom: 1px solid #ea580c;
   }
   .card-header {
     background: var(--bg-surface);
@@ -1437,7 +1457,7 @@
   <div class="top-bar">
     <div class="top-title">
       📋 Patternใช้งาน
-      <span class="top-hint">• โครงสร้างเดิม + เชื่อม Google Sheets & Drive</span>
+      <span class="top-hint">• เชื่อม Google Sheets & Drive</span>
     </div>
     <div class="top-actions">
       <button class="btn-top wast-btn" id="topBtnWast" onclick="toggleWastView()">
@@ -1462,8 +1482,8 @@
 
     <div class="pattern-body">
       <div class="sync-bar">
-        <span style="color: var(--accent-text); font-weight: 600;">Google Sheets Web App URL:</span>
-        <input type="text" class="sync-url-input" id="sheetWebAppUrl" value="https://script.google.com/macros/s/AKfycbxaSdTp07coCKFNgsUfLOOSm7D3w_KNHHQ16aR0FacQoOgtAvKF0Rgqniigb4Hv5vf3/exec" onchange="saveSheetUrl()">
+        <span class="sync-url-label" style="color: var(--accent-text); font-weight: 600;">Google Sheets Web App URL:</span>
+        <input type="hidden" class="sync-url-input" id="sheetWebAppUrl" value="https://script.google.com/macros/s/AKfycbxaSdTp07coCKFNgsUfLOOSm7D3w_KNHHQ16aR0FacQoOgtAvKF0Rgqniigb4Hv5vf3/exec" onchange="saveSheetUrl()">
         <button type="button" class="note-mini-btn" onclick="pullFromSheet()">⬇ ดึงจากชีต</button>
         <button type="button" class="note-mini-btn copy-btn" onclick="pushToSheet()">⬆ บันทึกลงชีต</button>
         <span class="sync-status" id="syncStatusText">พร้อมเชื่อมชีตและ Drive</span>
@@ -1517,9 +1537,7 @@
         <div class="pattern-main-title">⚡ แพทเทิร์น WAST — 5 โซน (168 / 123 / 888 / 007 / WIN)</div>
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
-        <button type="button" class="note-mini-btn" onclick="pullFromSheet()">⬇ ดึงจากชีต</button>
-        <button type="button" class="note-mini-btn copy-btn" onclick="pushToSheet()">⬆ บันทึกลงชีต</button>
-        <button type="button" class="drawer-close" onclick="closeWastView()">← กลับหน้า Patternหลัก</button>
+        <button type="button" class="drawer-close wast-back-btn" onclick="closeWastView()"><span class="back-arrow">←</span> กลับหน้า Patternหลัก</button>
       </div>
     </div>
 
@@ -1571,7 +1589,7 @@
 
   <div class="multiview-drawer" id="multiviewDrawer">
     <div class="multiview-toolbar">
-      <div class="multiview-subhint">🖥️ มัลติวิว 5 ช่อง • ลากเส้นคั่นระหว่างช่องเพื่อปรับขนาดได้</div>
+      <div class="multiview-subhint">🖥️ ลากเส้นคั่นระหว่างช่องเพื่อปรับขนาดได้</div>
       <div class="multiview-ctrl-btns">
         <button class="btn-top" onclick="resetWidths()">↔️ รีเซ็ตขนาดช่อง</button>
         <button class="btn-top" onclick="openSettings()">⚙️ ตั้งค่าลิงก์เว็บ</button>
@@ -2077,7 +2095,7 @@
       renderTargetItem(target);
       setSyncStatus(`อัปโหลดรูปสำเร็จ ${uploadedCount}/${files.length} รูป (กด "⬆ บันทึกลงชีต" เพื่อเก็บลิงก์ลงชีต)`);
     } else {
-      setSyncStatus('อัปโหลดรูปไม่สำเร็จ (ตรวจ Folder ID และ Deploy เวอร์ชันใหม่ของ Web App)');
+      setSyncStatus('อัปโหลดรูปไม่สำเร็จ (ตรวจ Folder ID และสิทธิ์ Web App)');
     }
   }
 
@@ -2573,7 +2591,6 @@
       card.className = 'web-card';
       card.style.flex = `${widths[idx] || 20} 1 0`;
       card.innerHTML = `
-        <div class="tmw-banner">⚠️ โหมดมัลติวิว 5 ช่อง</div>
         <div class="card-header">
           <div class="badge-num">${idx + 1}</div>
           <div class="site-name">${escapeHtml(site.name)}</div>
