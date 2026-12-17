@@ -402,7 +402,7 @@
   .top-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-shrink: 0;
   }
   .btn-top {
@@ -420,6 +420,17 @@
   .btn-top:hover {
     background: var(--btn-hover-bg);
     border-color: var(--accent);
+  }
+  .btn-top.wast-btn {
+    background: var(--tab-active-bg);
+    color: var(--tab-active-text);
+    border: 1px solid var(--tab-active-border);
+    font-weight: 600;
+  }
+  .btn-top.wast-btn.active {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border-color: var(--btn-primary-border);
   }
   .btn-top.tool {
     background: var(--btn-tool-bg);
@@ -680,8 +691,8 @@
     border-radius: 999px;
   }
   .pattern-title-input,
-  .pattern-text-input {
-    width: 100%;
+  .pattern-text-input,
+  .wast-zone-select {
     background: var(--bg-input);
     border: 1px solid var(--btn-border);
     color: var(--text-main);
@@ -690,6 +701,17 @@
     font-size: 13px;
     outline: none;
     user-select: text;
+  }
+  .pattern-title-input,
+  .pattern-text-input {
+    width: 100%;
+  }
+  .wast-zone-select {
+    min-width: 170px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent-text);
   }
   .pattern-text-input {
     min-height: 82px;
@@ -797,6 +819,136 @@
   .pattern-more-dots {
     color: var(--text-muted);
     font-weight: 600;
+  }
+
+  .wast-view {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    height: calc(100vh - 46px);
+    width: 100%;
+    background: var(--bg-app);
+    overflow: hidden;
+  }
+  .wast-view.open {
+    display: flex;
+  }
+  .wast-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px 18px;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .wast-zones-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  @media (max-width: 1100px) {
+    .wast-zones-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      overflow-y: auto;
+    }
+  }
+  @media (max-width: 700px) {
+    .wast-zones-grid {
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+    }
+  }
+  .wast-zone-col {
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--accent-border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .wast-zone-header {
+    background: var(--bg-card-top);
+    border-bottom: 1px solid var(--accent-border);
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .wast-zone-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-heading);
+    letter-spacing: 0.4px;
+  }
+  .wast-zone-count {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-text);
+    background: var(--badge-bg);
+    border: 1px solid var(--badge-border);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .wast-zone-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .wast-item-card {
+    background: var(--bg-card);
+    border: 1px solid var(--accent-border-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .wast-item-head {
+    background: var(--bg-surface);
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--accent-border-subtle);
+  }
+  .wast-item-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent-heading);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    user-select: text;
+  }
+  .wast-item-btns {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .wast-item-body {
+    background: var(--bg-inner);
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--text-content);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    user-select: text;
+    max-height: 320px;
+    overflow-y: auto;
   }
 
   .multiview-drawer {
@@ -1190,6 +1342,7 @@
       <span class="top-hint">• โครงสร้างเดิม + เชื่อม Google Sheets</span>
     </div>
     <div class="top-actions">
+      <button class="btn-top wast-btn" id="topBtnWast" onclick="toggleWastView()">WAST</button>
       <button class="btn-top tool" onclick="toggleChecker()">⏱️ เช็ก 90 วัน</button>
       <button class="btn-top cat-multiview" id="topBtnMultiView" onclick="toggleMultiViewDrawer()">🖥️ มัลติวิว 5 ช่อง</button>
       <button class="btn-top cat-work" id="topBtnWork" onclick="toggleWorkDrawer()">โน๊ตหน้างาน</button>
@@ -1209,7 +1362,7 @@
     <div class="pattern-body">
       <div class="sync-bar">
         <span style="color: var(--accent-text); font-weight: 600;">Google Sheets Web App URL:</span>
-        <input type="text" class="sync-url-input" id="sheetWebAppUrl" value="https://script.google.com/macros/s/AKfycbzlJprUf5aMqOgvUABhsdh5p6T15OAbnMCWeZ6r__cMihxtWhhhLXByo_gJMq_jWwv0/exec" onchange="saveSheetUrl()">
+        <input type="text" class="sync-url-input" id="sheetWebAppUrl" value="https://script.google.com/macros/s/AKfycbx92YAag_qxIqFbfqwNkZkSDZVq3Hy4oh_ljXfzaAzXHTgR4DB00pki15c392ZSh_ec/exec" onchange="saveSheetUrl()">
         <button type="button" class="note-mini-btn" onclick="pullFromSheet()">⬇ ดึงจากชีต</button>
         <button type="button" class="note-mini-btn copy-btn" onclick="pushToSheet()">⬆ บันทึกลงชีต</button>
         <span class="sync-status" id="syncStatusText">พร้อมเชื่อมชีต (แยกแถว)</span>
@@ -1254,6 +1407,64 @@
       </div>
 
       <div class="pattern-grid" id="patternList"></div>
+    </div>
+  </div>
+
+  <div class="wast-view" id="wastView">
+    <div class="pattern-topbar">
+      <div class="pattern-topbar-left">
+        <div class="pattern-main-title">📌 WAST — แพทเทิร์น 5 โซน (168 / 123 / 888 / 007 / WIN)</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" class="note-mini-btn" onclick="pullFromSheet()">⬇ ดึงจากชีต</button>
+        <button type="button" class="note-mini-btn copy-btn" onclick="pushToSheet()">⬆ บันทึกลงชีต</button>
+        <button type="button" class="drawer-close" onclick="closeWastView()">← กลับหน้า Patternหลัก</button>
+      </div>
+    </div>
+
+    <div class="wast-body">
+      <div class="pattern-composer" id="wastComposer">
+        <div class="pattern-composer-head" onclick="toggleWastComposer()">
+          <div class="pattern-composer-head-left">
+            <span class="pattern-part-badge">เพิ่มแพทเทิร์นลงโซน WAST</span>
+            <span style="font-size: 12px; color: var(--text-soft);">เลือกช่องปลายทางก่อนบันทึก</span>
+          </div>
+          <div class="pattern-composer-head-right">
+            <span id="wastTotalCountLabel" style="font-size: 12px; color: var(--accent-text);">รวม 0 รายการ</span>
+            <button type="button" class="note-mini-btn" id="toggleWastComposerBtn" onclick="toggleWastComposer(event)">พับ</button>
+          </div>
+        </div>
+        <div class="pattern-composer-fields">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <label style="font-size:12px; color:var(--accent-text); font-weight:600;">เลือกช่อง:</label>
+            <select class="wast-zone-select" id="wastZoneSelect">
+              <option value="168">1. 168</option>
+              <option value="123">2. 123</option>
+              <option value="888">3. 888</option>
+              <option value="007">4. 007</option>
+              <option value="WIN">5. WIN</option>
+            </select>
+            <input type="text" class="pattern-title-input" style="flex:1; min-width:220px;" id="wastTitleInput" placeholder="หัวข้อแพทเทิร์น...">
+          </div>
+          <textarea class="pattern-text-input" id="wastContentInput" placeholder="ข้อความแพทเทิร์น..."></textarea>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-top primary" onclick="addWastItem()">+ เพิ่มลงช่องที่เลือก</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pattern-toolbar-row">
+        <div class="pattern-search-box">
+          <span class="pattern-search-badge">ค้นหา WAST</span>
+          <input type="text" class="pattern-search-input" id="wastSearchInput" oninput="renderWastZones()" placeholder="ค้นหาหัวข้อหรือข้อความในทั้ง 5 โซน...">
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="note-mini-btn" onclick="setAllWastFolded(true)">พับทั้งหมด</button>
+          <button class="note-mini-btn" onclick="setAllWastFolded(false)">กางทั้งหมด</button>
+        </div>
+      </div>
+
+      <div class="wast-zones-grid" id="wastZonesGrid"></div>
     </div>
   </div>
 
@@ -1380,9 +1591,11 @@
   const STORAGE_WORK_NOTES_KEY = 'myMultiNotes5_work_v2';
   const STORAGE_PATTERN_PARTS_KEY = 'myMultiPatternParts5_v1';
   const STORAGE_PATTERN_META_KEY = 'myMultiPatternMeta5_v1';
+  const STORAGE_WAST_NOTES_KEY = 'myMultiWastNotes5_v1';
   const STORAGE_THEME_KEY = 'myMultiTheme5_v1';
   const STORAGE_SHEET_URL_KEY = 'myMultiSheetWebAppUrl_v1';
-  const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzlJprUf5aMqOgvUABhsdh5p6T15OAbnMCWeZ6r__cMihxtWhhhLXByo_gJMq_jWwv0/exec';
+  const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbx92YAag_qxIqFbfqwNkZkSDZVq3Hy4oh_ljXfzaAzXHTgR4DB00pki15c392ZSh_ec/exec';
+  const WAST_ZONES = ['168', '123', '888', '007', 'WIN'];
 
   const THEMES = [
     { id: 'cyber', name: 'โทนปัจจุบัน (Cyber Dark & Neon)', sub: 'พื้นเข้มตัดนีออนฟ้า-เขียวเดิม', colors: ['#060b14', '#0b1322', '#00f0ff', '#86efac'] },
@@ -1428,6 +1641,15 @@
     };
   }
 
+  function normalizeWastData(rawObj) {
+    const src = rawObj && typeof rawObj === 'object' ? rawObj : {};
+    const out = {};
+    WAST_ZONES.forEach(z => {
+      out[z] = Array.isArray(src[z]) ? src[z].map(normalizeItem) : [];
+    });
+    return out;
+  }
+
   let currentTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'cyber';
   if (!THEMES.some(t => t.id === currentTheme)) currentTheme = 'cyber';
 
@@ -1459,6 +1681,8 @@
   let sites = safeParseJson(localStorage.getItem(STORAGE_SITES_KEY), null) || JSON.parse(JSON.stringify(defaultSites));
   let widths = safeParseJson(localStorage.getItem(STORAGE_WIDTHS_KEY), null) || [...defaultWidths];
   let workNotes = (safeParseJson(localStorage.getItem(STORAGE_WORK_NOTES_KEY), []) || []).map(normalizeItem);
+  let wastNotes = normalizeWastData(safeParseJson(localStorage.getItem(STORAGE_WAST_NOTES_KEY), null));
+  let isWastOpen = false;
 
   function loadPatternData(savedParts = null, savedMeta = null) {
     const partsRaw = savedParts || safeParseJson(localStorage.getItem(STORAGE_PATTERN_PARTS_KEY), {});
@@ -1495,6 +1719,9 @@
   function saveWorkNotes() {
     localStorage.setItem(STORAGE_WORK_NOTES_KEY, JSON.stringify(workNotes));
   }
+  function saveWastNotes() {
+    localStorage.setItem(STORAGE_WAST_NOTES_KEY, JSON.stringify(wastNotes));
+  }
 
   function setSyncStatus(msg) {
     const el = document.getElementById('syncStatusText');
@@ -1529,9 +1756,14 @@
         workNotes = data.workNotes.map(normalizeItem);
         saveWorkNotes();
       }
+      if (data && data.wastNotes) {
+        wastNotes = normalizeWastData(data.wastNotes);
+        saveWastNotes();
+      }
       renderPartTabs();
       renderPatternList();
       renderWorkNotes();
+      renderWastZones();
       setSyncStatus('ดึงจากชีตสำเร็จ (' + formatNowThaiDateTime() + ')');
     } catch (err) {
       setSyncStatus('ดึงข้อมูลไม่สำเร็จ (ตรวจสิทธิ์ Anyone / Web App URL)');
@@ -1547,6 +1779,7 @@
         parts: patternParts,
         meta: { order: partOrder, labels: partLabels },
         workNotes: workNotes,
+        wastNotes: wastNotes,
         updatedAt: formatNowThaiDateTime()
       });
       await fetch(url, {
@@ -1611,7 +1844,121 @@
   function syncTopActiveStates() {
     document.getElementById('topBtnMultiView')?.classList.toggle('active', Boolean(document.getElementById('multiviewDrawer')?.classList.contains('open')));
     document.getElementById('topBtnWork')?.classList.toggle('active', Boolean(document.getElementById('noteDrawer')?.classList.contains('open')));
+    document.getElementById('topBtnWast')?.classList.toggle('active', Boolean(isWastOpen));
   }
+  function toggleWastView() {
+    if (isWastOpen) closeWastView();
+    else openWastView();
+  }
+  function openWastView() {
+    isWastOpen = true;
+    document.getElementById('patternMain').style.display = 'none';
+    document.getElementById('wastView').classList.add('open');
+    syncTopActiveStates();
+    renderWastZones();
+  }
+  function closeWastView() {
+    isWastOpen = false;
+    document.getElementById('wastView').classList.remove('open');
+    document.getElementById('patternMain').style.display = 'flex';
+    syncTopActiveStates();
+  }
+  function toggleWastComposer(e) {
+    if (e) e.stopPropagation();
+    const c = document.getElementById('wastComposer');
+    const col = c.classList.toggle('collapsed');
+    document.getElementById('toggleWastComposerBtn').textContent = col ? '+เพิ่ม' : 'พับ';
+  }
+  function addWastItem() {
+    const zone = WAST_ZONES.includes(document.getElementById('wastZoneSelect').value) ? document.getElementById('wastZoneSelect').value : '168';
+    const t = document.getElementById('wastTitleInput');
+    const c = document.getElementById('wastContentInput');
+    if (!t.value.trim() && !c.value.trim()) return t.focus();
+    wastNotes[zone].unshift({
+      id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      title: t.value.trim() || 'ไม่มีหัวข้อ',
+      content: c.value.trim(),
+      createdAt: formatNowThaiDateTime(),
+      folded: true
+    });
+    saveWastNotes();
+    t.value = '';
+    c.value = '';
+    renderWastZones();
+  }
+  function toggleFoldWastItem(zone, id, e) {
+    if (e) e.stopPropagation();
+    const item = (wastNotes[zone] || []).find(x => x.id === id);
+    if (item) { item.folded = !item.folded; saveWastNotes(); renderWastZones(); }
+  }
+  function setAllWastFolded(f) {
+    WAST_ZONES.forEach(z => (wastNotes[z] || []).forEach(x => x.folded = f));
+    saveWastNotes();
+    renderWastZones();
+  }
+  function editWastItem(zone, id, e) {
+    if (e) e.stopPropagation();
+    const item = (wastNotes[zone] || []).find(x => x.id === id);
+    if (item) openEditItemModal({ kind: 'wast', zone, id }, item);
+  }
+  function copyWastItem(zone, id, btn, e) {
+    const item = (wastNotes[zone] || []).find(x => x.id === id);
+    if (item) copyTextToClipboard(item.content, btn, e);
+  }
+  function renderWastZones() {
+    const gridEl = document.getElementById('wastZonesGrid');
+    if (!gridEl) return;
+    const rawQ = (document.getElementById('wastSearchInput')?.value || '').trim();
+    const q = rawQ.toLowerCase();
+    let totalFiltered = 0;
+    let totalAll = 0;
+
+    gridEl.innerHTML = WAST_ZONES.map((zone, idx) => {
+      const list = wastNotes[zone] || [];
+      totalAll += list.length;
+      const filtered = q
+        ? list.filter(x => String(x.title).toLowerCase().includes(q) || String(x.content).toLowerCase().includes(q))
+        : list;
+      totalFiltered += filtered.length;
+
+      const cardsHtml = filtered.length
+        ? filtered.map(item => {
+            const lines = splitIntoDisplayLines(item.content, 32);
+            const needsFold = lines.length > 4;
+            const isFolded = needsFold ? Boolean(item.folded) : false;
+            const bodyHtml = isFolded
+              ? `${highlightMatch(lines.slice(0, 4).join('\n'), rawQ)}\n<span class="pattern-more-dots">....</span>`
+              : highlightMatch(item.content, rawQ);
+            return `
+              <div class="wast-item-card">
+                <div class="wast-item-head" ${needsFold ? `onclick="toggleFoldWastItem('${zone}', '${item.id}', event)"` : ''}>
+                  <div class="wast-item-title">${highlightMatch(item.title, rawQ)}</div>
+                  <div class="wast-item-btns">
+                    <button class="note-mini-btn copy-btn" onclick="copyWastItem('${zone}', '${item.id}', this, event)">คัดลอก</button>
+                    ${needsFold ? `<button class="note-mini-btn" onclick="toggleFoldWastItem('${zone}', '${item.id}', event)">${isFolded ? 'กาง' : 'พับ'}</button>` : ''}
+                    <button class="note-mini-btn" onclick="editWastItem('${zone}', '${item.id}', event)">แก้</button>
+                    <button class="note-mini-btn del" onclick="requestDeleteWastItem('${zone}', '${item.id}', event)">ลบ</button>
+                  </div>
+                </div>
+                <div class="wast-item-body">${bodyHtml}</div>
+              </div>`;
+          }).join('')
+        : `<div class="note-empty">ยังไม่มีแพทเทิร์นในช่อง ${escapeHtml(zone)}</div>`;
+
+      return `
+        <div class="wast-zone-col">
+          <div class="wast-zone-header">
+            <div class="wast-zone-title">${idx + 1}. ${escapeHtml(zone)}</div>
+            <span class="wast-zone-count">${filtered.length}</span>
+          </div>
+          <div class="wast-zone-list">${cardsHtml}</div>
+        </div>`;
+    }).join('');
+
+    const totalEl = document.getElementById('wastTotalCountLabel');
+    if (totalEl) totalEl.textContent = `รวม ${totalFiltered} / ${totalAll} รายการ`;
+  }
+
   function toggleChecker() {
     const c = document.getElementById('checkerDrawer');
     if (!c.classList.contains('open')) {
@@ -1801,7 +2148,13 @@
 
   function openEditItemModal(target, item) {
     editingTarget = target;
-    document.getElementById('editItemModalTitle').textContent = target.kind === 'pattern' ? `✏️ แก้ไข Patternใช้งาน (${getPartLabel(target.part)})` : '✏️ แก้ไขโน๊ตหน้างาน';
+    if (target.kind === 'pattern') {
+      document.getElementById('editItemModalTitle').textContent = `✏️ แก้ไข Patternใช้งาน (${getPartLabel(target.part)})`;
+    } else if (target.kind === 'wast') {
+      document.getElementById('editItemModalTitle').textContent = `✏️ แก้ไขแพทเทิร์น WAST (ช่อง ${target.zone})`;
+    } else {
+      document.getElementById('editItemModalTitle').textContent = '✏️ แก้ไขโน๊ตหน้างาน';
+    }
     document.getElementById('editItemTitleInput').value = item.title || '';
     const dw = document.getElementById('editDateWrap');
     if (target.kind === 'work') { dw.classList.add('visible'); document.getElementById('editItemDateInput').value = item.createdAt || formatNowThaiDateTime(); }
@@ -1818,6 +2171,9 @@
     if (editingTarget.kind === 'pattern') {
       const item = (patternParts[editingTarget.part] || []).find(x => x.id === editingTarget.id);
       if (item) { item.title = t; item.content = c; savePatternData(); renderPatternList(); }
+    } else if (editingTarget.kind === 'wast') {
+      const item = (wastNotes[editingTarget.zone] || []).find(x => x.id === editingTarget.id);
+      if (item) { item.title = t; item.content = c; saveWastNotes(); renderWastZones(); }
     } else {
       const item = workNotes.find(x => x.id === editingTarget.id);
       if (item) { item.title = t; item.content = c; item.createdAt = document.getElementById('editItemDateInput').value.trim() || item.createdAt; saveWorkNotes(); renderWorkNotes(); }
@@ -1842,6 +2198,17 @@
     pendingDelete = { kind: 'pattern', part: currentPatternPart, id };
     document.getElementById('deleteConfirmTitle').textContent = '⚠️ ยืนยันการลบ';
     document.getElementById('deleteConfirmDesc').textContent = 'ต้องการลบรายการนี้จริงหรือเปล่า?';
+    document.getElementById('deleteConfirmPreview').textContent = `${item.title} — ${item.content || ''}`;
+    document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบ';
+    document.getElementById('deleteConfirmModal').style.display = 'flex';
+  }
+  function requestDeleteWastItem(zone, id, e) {
+    if (e) e.stopPropagation();
+    const item = (wastNotes[zone] || []).find(x => x.id === id);
+    if (!item) return;
+    pendingDelete = { kind: 'wast', zone, id };
+    document.getElementById('deleteConfirmTitle').textContent = `⚠️ ยืนยันการลบ (ช่อง ${zone})`;
+    document.getElementById('deleteConfirmDesc').textContent = 'ต้องการลบแพทเทิร์นในช่องนี้จริงหรือเปล่า?';
     document.getElementById('deleteConfirmPreview').textContent = `${item.title} — ${item.content || ''}`;
     document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบ';
     document.getElementById('deleteConfirmModal').style.display = 'flex';
@@ -1874,6 +2241,9 @@
     } else if (pendingDelete.kind === 'pattern') {
       patternParts[pendingDelete.part] = (patternParts[pendingDelete.part] || []).filter(x => x.id !== pendingDelete.id);
       savePatternData(); renderPatternList();
+    } else if (pendingDelete.kind === 'wast') {
+      wastNotes[pendingDelete.zone] = (wastNotes[pendingDelete.zone] || []).filter(x => x.id !== pendingDelete.id);
+      saveWastNotes(); renderWastZones();
     } else {
       workNotes = workNotes.filter(x => x.id !== pendingDelete.id);
       saveWorkNotes(); renderWorkNotes();
@@ -1981,6 +2351,7 @@
   renderWorkNotes();
   renderPartTabs();
   renderPatternList();
+  renderWastZones();
 </script>
 </body>
 </html>
