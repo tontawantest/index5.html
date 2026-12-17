@@ -402,7 +402,7 @@
   .top-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     flex-shrink: 0;
   }
   .btn-top {
@@ -421,17 +421,61 @@
     background: var(--btn-hover-bg);
     border-color: var(--accent);
   }
+
+  @keyframes wastPulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.35), 0 0 10px rgba(0, 240, 255, 0.22);
+      transform: translateY(0);
+    }
+    50% {
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.12), 0 0 16px rgba(0, 240, 255, 0.45);
+      transform: translateY(-1px);
+    }
+  }
+
   .btn-top.wast-btn {
-    background: var(--tab-active-bg);
+    position: relative;
+    background: linear-gradient(135deg, var(--tab-active-bg), var(--badge-bg));
     color: var(--tab-active-text);
-    border: 1px solid var(--tab-active-border);
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-right: 14px;
     font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    animation: wastPulseGlow 2.4s ease-in-out infinite;
+  }
+  .btn-top.wast-btn::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #facc15;
+    box-shadow: 0 0 6px #facc15;
+    flex-shrink: 0;
+  }
+  .wast-btn-count {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    line-height: 1.3;
+  }
+  .btn-top.wast-btn:hover {
+    transform: translateY(-1px) scale(1.02);
+    border-color: var(--accent);
   }
   .btn-top.wast-btn.active {
     background: var(--btn-primary-bg);
     color: var(--btn-primary-text);
     border-color: var(--btn-primary-border);
+    box-shadow: 0 0 16px var(--accent-soft);
   }
+
   .btn-top.tool {
     background: var(--btn-tool-bg);
     color: var(--btn-tool-text);
@@ -1342,7 +1386,10 @@
       <span class="top-hint">• โครงสร้างเดิม + เชื่อม Google Sheets</span>
     </div>
     <div class="top-actions">
-      <button class="btn-top wast-btn" id="topBtnWast" onclick="toggleWastView()">WAST</button>
+      <button class="btn-top wast-btn" id="topBtnWast" onclick="toggleWastView()">
+        <span>⚡ แพทเทิร์น WAST</span>
+        <span class="wast-btn-count" id="topWastCountBadge">0</span>
+      </button>
       <button class="btn-top tool" onclick="toggleChecker()">⏱️ เช็ก 90 วัน</button>
       <button class="btn-top cat-multiview" id="topBtnMultiView" onclick="toggleMultiViewDrawer()">🖥️ มัลติวิว 5 ช่อง</button>
       <button class="btn-top cat-work" id="topBtnWork" onclick="toggleWorkDrawer()">โน๊ตหน้างาน</button>
@@ -1379,7 +1426,7 @@
         <div class="pattern-composer-head" onclick="togglePatternComposer()">
           <div class="pattern-composer-head-left">
             <span class="pattern-part-badge" id="patternPartBadge">กำลังใช้งาน: PART1</span>
-            <span style="font-size: 12px; color: var(--text-soft);">เพิ่ม Pattern ใหม่</span>
+            <span style="font-size: 12px; color: var(--text-soft);">เพิ่ม Pattern ใหม่ (ต่อท้ายรายการเดิม)</span>
           </div>
           <div class="pattern-composer-head-right">
             <span id="patternCountLabel" style="font-size: 12px; color: var(--accent-text);">0 รายการ</span>
@@ -1413,7 +1460,7 @@
   <div class="wast-view" id="wastView">
     <div class="pattern-topbar">
       <div class="pattern-topbar-left">
-        <div class="pattern-main-title">📌 WAST — แพทเทิร์น 5 โซน (168 / 123 / 888 / 007 / WIN)</div>
+        <div class="pattern-main-title">⚡ แพทเทิร์น WAST — 5 โซน (168 / 123 / 888 / 007 / WIN)</div>
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <button type="button" class="note-mini-btn" onclick="pullFromSheet()">⬇ ดึงจากชีต</button>
@@ -1427,7 +1474,7 @@
         <div class="pattern-composer-head" onclick="toggleWastComposer()">
           <div class="pattern-composer-head-left">
             <span class="pattern-part-badge">เพิ่มแพทเทิร์นลงโซน WAST</span>
-            <span style="font-size: 12px; color: var(--text-soft);">เลือกช่องปลายทางก่อนบันทึก</span>
+            <span style="font-size: 12px; color: var(--text-soft);">เลือกช่องปลายทางก่อนบันทึก • อันเก่าอยู่บน อันใหม่ต่อท้าย</span>
           </div>
           <div class="pattern-composer-head-right">
             <span id="wastTotalCountLabel" style="font-size: 12px; color: var(--accent-text);">รวม 0 รายการ</span>
@@ -1650,6 +1697,13 @@
     return out;
   }
 
+  function updateTopWastBadge() {
+    const badge = document.getElementById('topWastCountBadge');
+    if (!badge) return;
+    const total = WAST_ZONES.reduce((sum, z) => sum + ((wastNotes[z] || []).length), 0);
+    badge.textContent = String(total);
+  }
+
   let currentTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'cyber';
   if (!THEMES.some(t => t.id === currentTheme)) currentTheme = 'cyber';
 
@@ -1721,6 +1775,7 @@
   }
   function saveWastNotes() {
     localStorage.setItem(STORAGE_WAST_NOTES_KEY, JSON.stringify(wastNotes));
+    updateTopWastBadge();
   }
 
   function setSyncStatus(msg) {
@@ -1874,7 +1929,7 @@
     const t = document.getElementById('wastTitleInput');
     const c = document.getElementById('wastContentInput');
     if (!t.value.trim() && !c.value.trim()) return t.focus();
-    wastNotes[zone].unshift({
+    wastNotes[zone].push({
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       title: t.value.trim() || 'ไม่มีหัวข้อ',
       content: c.value.trim(),
@@ -1906,6 +1961,7 @@
     if (item) copyTextToClipboard(item.content, btn, e);
   }
   function renderWastZones() {
+    updateTopWastBadge();
     const gridEl = document.getElementById('wastZonesGrid');
     if (!gridEl) return;
     const rawQ = (document.getElementById('wastSearchInput')?.value || '').trim();
@@ -2039,7 +2095,7 @@
     const t = document.getElementById('patternTitleInput');
     const c = document.getElementById('patternContentInput');
     if (!t.value.trim() && !c.value.trim()) return t.focus();
-    patternParts[currentPatternPart].unshift({
+    patternParts[currentPatternPart].push({
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       title: t.value.trim() || 'ไม่มีหัวข้อ',
       content: c.value.trim(),
@@ -2102,7 +2158,7 @@
     const t = document.getElementById('noteTitleInput');
     const c = document.getElementById('noteContentInput');
     if (!t.value.trim() && !c.value.trim()) return t.focus();
-    workNotes.unshift({
+    workNotes.push({
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       title: t.value.trim() || 'ไม่มีหัวข้อ',
       content: c.value.trim(),
@@ -2347,6 +2403,7 @@
 
   document.getElementById('sheetWebAppUrl').value = localStorage.getItem(STORAGE_SHEET_URL_KEY) || DEFAULT_SHEET_URL;
   applyTheme(currentTheme);
+  updateTopWastBadge();
   renderSplitView();
   renderWorkNotes();
   renderPartTabs();
