@@ -1122,6 +1122,78 @@
 
     transition: background-color 0.2s ease, color 0.2s ease;
 
+    position: relative;
+
+  }
+
+
+
+  /* เลเยอร์พื้นหลัง Wallpaper */
+
+  .app-wallpaper-layer {
+
+    position: fixed;
+
+    inset: -24px;
+
+    z-index: 0;
+
+    background-position: center;
+
+    background-size: cover;
+
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+
+    display: none;
+
+  }
+
+  .app-wallpaper-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1;
+
+    background: #000000;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    display: none;
+
+  }
+
+  body.has-wallpaper .app-wallpaper-layer,
+
+  body.has-wallpaper .app-wallpaper-overlay {
+
+    display: block;
+
+  }
+
+  body.has-wallpaper .pattern-main,
+
+  body.has-wallpaper .wast-view {
+
+    background: transparent !important;
+
+    position: relative;
+
+    z-index: 2;
+
+  }
+
+  body.has-wallpaper .pattern-topbar,
+
+  body.has-wallpaper .top-bar {
+
+    backdrop-filter: blur(8px);
+
   }
 
 
@@ -3072,6 +3144,94 @@
 
   .theme-swatch { width: 17px; height: 17px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.45); }
 
+
+
+  /* ส่วนตั้งค่า Wallpaper ใน Modal */
+
+  .wallpaper-section {
+
+    margin-top: 16px;
+
+    padding-top: 14px;
+
+    border-top: 1px dashed var(--accent-border);
+
+  }
+
+  .wallpaper-row {
+
+    display: flex;
+
+    gap: 6px;
+
+    align-items: center;
+
+    margin-bottom: 10px;
+
+  }
+
+  .wallpaper-row .modal-input {
+
+    margin-bottom: 0;
+
+    flex: 1;
+
+  }
+
+  .wp-slider-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 8px;
+
+    font-size: 12px;
+
+    color: var(--text-soft);
+
+  }
+
+  .wp-slider-row input[type="range"] {
+
+    flex: 1;
+
+    accent-color: var(--accent);
+
+    cursor: pointer;
+
+  }
+
+  .wp-slider-val {
+
+    width: 40px;
+
+    text-align: right;
+
+    color: var(--accent-text);
+
+    font-weight: 600;
+
+    font-size: 11.5px;
+
+  }
+
+  .wp-status {
+
+    font-size: 11px;
+
+    color: var(--accent-text);
+
+    margin-top: 4px;
+
+  }
+
+
+
   .edit-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 
   .edit-num { color: var(--accent-text); font-size: 12px; font-weight: 600; width: 18px; }
@@ -3432,6 +3592,10 @@
 
 <body data-theme="cyber">
 
+  <div class="app-wallpaper-layer" id="appWallpaperLayer"></div>
+
+  <div class="app-wallpaper-overlay" id="appWallpaperOverlay"></div>
+
 
 
   <div class="top-bar">
@@ -3460,7 +3624,7 @@
 
       <button class="btn-top cat-work" id="topBtnWork" onclick="toggleWorkDrawer()">โน๊ตหน้างาน</button>
 
-      <button type="button" class="btn-theme-gear" onclick="openThemeModal()" title="เปลี่ยนโทนสีหน้าเว็บ">⚙️</button>
+      <button type="button" class="btn-theme-gear" onclick="openThemeModal()" title="เปลี่ยนโทนสีและวอลเปเปอร์">⚙️</button>
 
     </div>
 
@@ -3736,6 +3900,58 @@
 
       <div class="theme-list" id="themeListContainer"></div>
 
+
+
+      <div class="wallpaper-section">
+
+        <div class="modal-title" style="font-size:14px; margin-bottom:10px;">🖼️ วอลเปเปอร์พื้นหลัง (Wallpaper)</div>
+
+        <label class="modal-label">ใส่ลิงก์รูปภาพ (URL)</label>
+
+        <div class="wallpaper-row">
+
+          <input type="text" class="modal-input" id="wallpaperUrlInput" placeholder="วางลิงก์รูป เช่น https://...">
+
+          <button type="button" class="btn-top primary" onclick="applyWallpaperFromUrl()">ใช้ลิงก์</button>
+
+        </div>
+
+        <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+
+          <button type="button" class="btn-top" onclick="document.getElementById('wallpaperFileInput').click()">📁 อัปโหลดรูปจากเครื่อง</button>
+
+          <button type="button" class="btn-top danger" onclick="clearWallpaper()">✕ ล้างวอลเปเปอร์</button>
+
+          <input type="file" id="wallpaperFileInput" accept="image/*" style="display:none;" onchange="onWallpaperFileSelected(event)">
+
+        </div>
+
+        <div class="wp-slider-row">
+
+          <span>ความมืด (Overlay)</span>
+
+          <input type="range" id="wpOpacityRange" min="0" max="85" value="40" oninput="onWallpaperSliderChange()">
+
+          <span class="wp-slider-val" id="wpOpacityVal">40%</span>
+
+        </div>
+
+        <div class="wp-slider-row">
+
+          <span>ความเบลอ (Blur)</span>
+
+          <input type="range" id="wpBlurRange" min="0" max="20" value="4" oninput="onWallpaperSliderChange()">
+
+          <span class="wp-slider-val" id="wpBlurVal">4px</span>
+
+        </div>
+
+        <div class="wp-status" id="wpStatusText">ยังไม่ได้ตั้งวอลเปเปอร์</div>
+
+      </div>
+
+
+
       <div class="modal-btns">
 
         <button class="btn-top" onclick="closeThemeModal()">ปิด</button>
@@ -3972,6 +4188,8 @@
 
   const STORAGE_THEME_KEY = 'myMultiTheme5_v1';
 
+  const STORAGE_WALLPAPER_KEY = 'myMultiWallpaper5_v1';
+
   const STORAGE_SHEET_URL_KEY = 'myMultiSheetWebAppUrl_v1';
 
   const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxaSdTp07coCKFNgsUfLOOSm7D3w_KNHHQ16aR0FacQoOgtAvKF0Rgqniigb4Hv5vf3/exec';
@@ -4130,6 +4348,218 @@
 
 
 
+  let wallpaperConfig = safeParseJson(localStorage.getItem(STORAGE_WALLPAPER_KEY), null) || {
+
+    src: '',
+
+    overlay: 40,
+
+    blur: 4
+
+  };
+
+
+
+  function applyWallpaper() {
+
+    const layer = document.getElementById('appWallpaperLayer');
+
+    const overlay = document.getElementById('appWallpaperOverlay');
+
+    const status = document.getElementById('wpStatusText');
+
+    const opRange = document.getElementById('wpOpacityRange');
+
+    const blRange = document.getElementById('wpBlurRange');
+
+    const opVal = document.getElementById('wpOpacityVal');
+
+    const blVal = document.getElementById('wpBlurVal');
+
+    const urlInput = document.getElementById('wallpaperUrlInput');
+
+
+
+    const ov = Math.max(0, Math.min(85, Number(wallpaperConfig.overlay ?? 40)));
+
+    const bl = Math.max(0, Math.min(20, Number(wallpaperConfig.blur ?? 4)));
+
+
+
+    if (opRange) opRange.value = String(ov);
+
+    if (blRange) blRange.value = String(bl);
+
+    if (opVal) opVal.textContent = `${ov}%`;
+
+    if (blVal) blVal.textContent = `${bl}px`;
+
+    if (urlInput && wallpaperConfig.src && !wallpaperConfig.src.startsWith('data:')) {
+
+      urlInput.value = wallpaperConfig.src;
+
+    }
+
+
+
+    if (wallpaperConfig.src) {
+
+      document.body.classList.add('has-wallpaper');
+
+      if (layer) {
+
+        layer.style.backgroundImage = `url("${wallpaperConfig.src.replace(/"/g, '\\"')}")`;
+
+        layer.style.filter = `blur(${bl}px)`;
+
+      }
+
+      if (overlay) {
+
+        overlay.style.opacity = String(ov / 100);
+
+      }
+
+      if (status) {
+
+        status.textContent = wallpaperConfig.src.startsWith('data:')
+
+          ? 'กำลังใช้วอลเปเปอร์จากรูปที่อัปโหลด'
+
+          : 'กำลังใช้วอลเปเปอร์จากลิงก์ URL';
+
+      }
+
+    } else {
+
+      document.body.classList.remove('has-wallpaper');
+
+      if (layer) {
+
+        layer.style.backgroundImage = 'none';
+
+        layer.style.filter = 'none';
+
+      }
+
+      if (overlay) overlay.style.opacity = '0';
+
+      if (status) status.textContent = 'ยังไม่ได้ตั้งวอลเปเปอร์';
+
+    }
+
+  }
+
+
+
+  function saveWallpaperConfig() {
+
+    try {
+
+      localStorage.setItem(STORAGE_WALLPAPER_KEY, JSON.stringify(wallpaperConfig));
+
+      return true;
+
+    } catch (err) {
+
+      const status = document.getElementById('wpStatusText');
+
+      if (status) status.textContent = 'บันทึกไม่สำเร็จ: ไฟล์รูปใหญ่เกินพื้นที่เบราว์เซอร์ (แนะนำใช้ลิงก์ URL)';
+
+      return false;
+
+    }
+
+  }
+
+
+
+  function applyWallpaperFromUrl() {
+
+    const val = (document.getElementById('wallpaperUrlInput')?.value || '').trim();
+
+    if (!val) {
+
+      clearWallpaper();
+
+      return;
+
+    }
+
+    wallpaperConfig.src = val;
+
+    saveWallpaperConfig();
+
+    applyWallpaper();
+
+  }
+
+
+
+  function onWallpaperFileSelected(event) {
+
+    const file = event?.target?.files?.[0];
+
+    if (!file) return;
+
+    if (file.size > 4.5 * 1024 * 1024) {
+
+      alert('ไฟล์รูปใหญ่เกิน 4.5MB อาจบันทึกในเบราว์เซอร์ไม่ได้ แนะนำย่อขนาดรูปหรือวางเป็นลิงก์ URL แทนครับ');
+
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+
+      wallpaperConfig.src = String(reader.result || '');
+
+      const ok = saveWallpaperConfig();
+
+      if (ok) applyWallpaper();
+
+      else applyWallpaper();
+
+    };
+
+    reader.readAsDataURL(file);
+
+    event.target.value = '';
+
+  }
+
+
+
+  function onWallpaperSliderChange() {
+
+    wallpaperConfig.overlay = Number(document.getElementById('wpOpacityRange')?.value ?? 40);
+
+    wallpaperConfig.blur = Number(document.getElementById('wpBlurRange')?.value ?? 4);
+
+    saveWallpaperConfig();
+
+    applyWallpaper();
+
+  }
+
+
+
+  function clearWallpaper() {
+
+    wallpaperConfig.src = '';
+
+    const urlInput = document.getElementById('wallpaperUrlInput');
+
+    if (urlInput) urlInput.value = '';
+
+    saveWallpaperConfig();
+
+    applyWallpaper();
+
+  }
+
+
+
   function applyTheme(themeId) {
 
     currentTheme = THEMES.some(t => t.id === themeId) ? themeId : 'cyber';
@@ -4142,7 +4572,15 @@
 
   }
 
-  function openThemeModal() { renderThemeModalList(); document.getElementById('themeModal').style.display = 'flex'; }
+  function openThemeModal() {
+
+    renderThemeModalList();
+
+    applyWallpaper();
+
+    document.getElementById('themeModal').style.display = 'flex';
+
+  }
 
   function closeThemeModal() { document.getElementById('themeModal').style.display = 'none'; }
 
@@ -4160,7 +4598,7 @@
 
       return `
 
-        <button type="button" class="theme-option ${isActive ? 'active' : ''}" onclick="applyTheme('${t.id}');closeThemeModal();">
+        <button type="button" class="theme-option ${isActive ? 'active' : ''}" onclick="applyTheme('${t.id}');">
 
           <div>
 
@@ -6031,6 +6469,8 @@
 
 
   applyTheme(currentTheme);
+
+  applyWallpaper();
 
   renderPartTabs();
 
