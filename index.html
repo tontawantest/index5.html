@@ -1128,21 +1128,21 @@
 
 
 
-  /* เลเยอร์พื้นหลัง Wallpaper */
+  /* วอลเปเปอร์พื้นหลัง */
 
-  .app-wallpaper-layer {
+  .app-wallpaper-bg {
 
     position: fixed;
 
-    inset: -24px;
-
-    z-index: 0;
-
-    background-position: center;
+    inset: -20px;
 
     background-size: cover;
 
+    background-position: center center;
+
     background-repeat: no-repeat;
+
+    z-index: 0;
 
     pointer-events: none;
 
@@ -1156,11 +1156,9 @@
 
     inset: 0;
 
-    z-index: 1;
+    background: rgba(6, 11, 20, 0.45);
 
-    background: #000000;
-
-    opacity: 0;
+    z-index: 0;
 
     pointer-events: none;
 
@@ -1168,7 +1166,7 @@
 
   }
 
-  body.has-wallpaper .app-wallpaper-layer,
+  body.has-wallpaper .app-wallpaper-bg,
 
   body.has-wallpaper .app-wallpaper-overlay {
 
@@ -1180,19 +1178,11 @@
 
   body.has-wallpaper .wast-view {
 
-    background: transparent !important;
+    background: transparent;
 
     position: relative;
 
-    z-index: 2;
-
-  }
-
-  body.has-wallpaper .pattern-topbar,
-
-  body.has-wallpaper .top-bar {
-
-    backdrop-filter: blur(8px);
+    z-index: 1;
 
   }
 
@@ -3062,7 +3052,7 @@
 
     width: 92%;
 
-    max-width: 520px;
+    max-width: 540px;
 
     padding: 20px;
 
@@ -3146,35 +3136,33 @@
 
 
 
-  /* ส่วนตั้งค่า Wallpaper ใน Modal */
+  /* ส่วนตั้งค่าวอลเปเปอร์ */
 
-  .wallpaper-section {
+  .wp-settings-box {
 
-    margin-top: 16px;
+    margin-top: 14px;
 
     padding-top: 14px;
 
     border-top: 1px dashed var(--accent-border);
 
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
   }
 
-  .wallpaper-row {
+  .wp-row {
 
     display: flex;
 
-    gap: 6px;
-
     align-items: center;
 
-    margin-bottom: 10px;
+    gap: 8px;
 
-  }
-
-  .wallpaper-row .modal-input {
-
-    margin-bottom: 0;
-
-    flex: 1;
+    flex-wrap: wrap;
 
   }
 
@@ -3187,8 +3175,6 @@
     justify-content: space-between;
 
     gap: 10px;
-
-    margin-bottom: 8px;
 
     font-size: 12px;
 
@@ -3206,9 +3192,9 @@
 
   }
 
-  .wp-slider-val {
+  .wp-val {
 
-    width: 40px;
+    width: 42px;
 
     text-align: right;
 
@@ -3220,13 +3206,59 @@
 
   }
 
-  .wp-status {
 
-    font-size: 11px;
 
-    color: var(--accent-text);
+  /* หน้าต่างครอปภาพ 16:9 */
 
-    margin-top: 4px;
+  .crop-stage-wrap {
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    background: #000000;
+
+    border: 2px solid var(--accent);
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    cursor: grab;
+
+    touch-action: none;
+
+    margin-bottom: 10px;
+
+  }
+
+  .crop-stage-wrap:active {
+
+    cursor: grabbing;
+
+  }
+
+  .crop-canvas {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+  }
+
+  .crop-hint {
+
+    font-size: 11.5px;
+
+    color: var(--text-muted);
+
+    margin-bottom: 8px;
+
+    text-align: center;
 
   }
 
@@ -3592,7 +3624,9 @@
 
 <body data-theme="cyber">
 
-  <div class="app-wallpaper-layer" id="appWallpaperLayer"></div>
+
+
+  <div class="app-wallpaper-bg" id="appWallpaperBg"></div>
 
   <div class="app-wallpaper-overlay" id="appWallpaperOverlay"></div>
 
@@ -3892,47 +3926,45 @@
 
 
 
+  <!-- หน้าต่างเลือกโทนสี + ตั้งค่าวอลเปเปอร์ -->
+
   <div class="modal-bg" id="themeModal">
 
-    <div class="modal-box confirm-box">
+    <div class="modal-box">
 
-      <div class="modal-title">🎨 เลือกโทนสีหน้าเว็บ</div>
+      <div class="modal-title">🎨 เลือกโทนสีและวอลเปเปอร์</div>
 
       <div class="theme-list" id="themeListContainer"></div>
 
 
 
-      <div class="wallpaper-section">
+      <div class="wp-settings-box">
 
-        <div class="modal-title" style="font-size:14px; margin-bottom:10px;">🖼️ วอลเปเปอร์พื้นหลัง (Wallpaper)</div>
+        <div style="font-size:13px; font-weight:600; color:var(--accent-text);">🖼️ วอลเปเปอร์พื้นหลัง (Wallpaper)</div>
 
-        <label class="modal-label">ใส่ลิงก์รูปภาพ (URL)</label>
+        <div class="wp-row">
 
-        <div class="wallpaper-row">
-
-          <input type="text" class="modal-input" id="wallpaperUrlInput" placeholder="วางลิงก์รูป เช่น https://...">
+          <input type="text" class="modal-input" id="wpUrlInput" style="margin-bottom:0; flex:1; min-width:180px;" placeholder="วางลิงก์รูปภาพ (https://...)">
 
           <button type="button" class="btn-top primary" onclick="applyWallpaperFromUrl()">ใช้ลิงก์</button>
 
         </div>
 
-        <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+        <div class="wp-row">
 
-          <button type="button" class="btn-top" onclick="document.getElementById('wallpaperFileInput').click()">📁 อัปโหลดรูปจากเครื่อง</button>
+          <button type="button" class="btn-top cat-multiview" onclick="triggerWallpaperFileUpload()">📁 อัปโหลด & ครอปภาพ (16:9)</button>
 
-          <button type="button" class="btn-top danger" onclick="clearWallpaper()">✕ ล้างวอลเปเปอร์</button>
-
-          <input type="file" id="wallpaperFileInput" accept="image/*" style="display:none;" onchange="onWallpaperFileSelected(event)">
+          <button type="button" class="btn-top danger" onclick="clearWallpaper()">ล้างวอลเปเปอร์</button>
 
         </div>
 
         <div class="wp-slider-row">
 
-          <span>ความมืด (Overlay)</span>
+          <span>ความมืดพื้นหลัง (Overlay)</span>
 
-          <input type="range" id="wpOpacityRange" min="0" max="85" value="40" oninput="onWallpaperSliderChange()">
+          <input type="range" id="wpOverlayRange" min="0" max="90" value="45" oninput="updateWallpaperStyle()">
 
-          <span class="wp-slider-val" id="wpOpacityVal">40%</span>
+          <span class="wp-val" id="wpOverlayVal">45%</span>
 
         </div>
 
@@ -3940,13 +3972,11 @@
 
           <span>ความเบลอ (Blur)</span>
 
-          <input type="range" id="wpBlurRange" min="0" max="20" value="4" oninput="onWallpaperSliderChange()">
+          <input type="range" id="wpBlurRange" min="0" max="20" value="0" oninput="updateWallpaperStyle()">
 
-          <span class="wp-slider-val" id="wpBlurVal">4px</span>
+          <span class="wp-val" id="wpBlurVal">0px</span>
 
         </div>
-
-        <div class="wp-status" id="wpStatusText">ยังไม่ได้ตั้งวอลเปเปอร์</div>
 
       </div>
 
@@ -3955,6 +3985,46 @@
       <div class="modal-btns">
 
         <button class="btn-top" onclick="closeThemeModal()">ปิด</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- หน้าต่างย่อ/ครอปภาพวอลเปเปอร์ 16:9 -->
+
+  <div class="modal-bg" id="wpCropModal">
+
+    <div class="modal-box" style="max-width: 600px;">
+
+      <div class="modal-title">✂️ จัดตำแหน่ง & ซูมภาพพื้นหลัง (16:9)</div>
+
+      <div class="crop-hint">ลากเมาส์หรือใช้นิ้วเลื่อนภาพให้อยู่ในกรอบ แล้วกดบันทึก</div>
+
+      <div class="crop-stage-wrap" id="cropStageWrap">
+
+        <canvas class="crop-canvas" id="wpCropCanvas" width="1280" height="720"></canvas>
+
+      </div>
+
+      <div class="wp-slider-row">
+
+        <span>🔍 ซูมภาพ (Zoom)</span>
+
+        <input type="range" id="wpCropZoom" min="100" max="300" value="100" oninput="onCropZoomChange()">
+
+        <span class="wp-val" id="wpCropZoomVal">100%</span>
+
+      </div>
+
+      <div class="modal-btns">
+
+        <button type="button" class="btn-top" onclick="closeWpCropModal()">ยกเลิก</button>
+
+        <button type="button" class="btn-top primary" onclick="saveCroppedWallpaper()">บันทึกวอลเปเปอร์นี้</button>
 
       </div>
 
@@ -4170,6 +4240,8 @@
 
   <input type="file" id="hubImageFileInput" accept="image/*" multiple style="display:none;" onchange="onHubImageFilesSelected(event)">
 
+  <input type="file" id="wpFileInput" accept="image/*" style="display:none;" onchange="onWallpaperFileSelected(event)">
+
 
 
 <script>
@@ -4212,11 +4284,11 @@
 
     { id: 'sand-espresso', name: '4. Warm Sand & Espresso', sub: 'ทรายอุ่นละมุน + เอสเปรสโซ่', colors: ['#ede8df', '#f6f3ec', '#8c583a', '#2a211b'] },
 
-    { id: 'plum-lime', name: '5. Plum & Lime Contrast', sub: 'ม่วงพลัมเข้ม + มะนาวละมุน (ตัดกันสบายตา)', colors: ['#170e21', '#221430', '#a3e635', '#f472b6'] },
+    { id: 'plum-lime', name: '5. Plum & Lime Contrast', sub: 'พื้นม่วงพลัมเข้มตัดไฮไลต์เขียวมะนาวละมุน', colors: ['#170e21', '#2d1b40', '#a3e635', '#f5f3ff'] },
 
-    { id: 'terracotta-cyan', name: '6. Terracotta & Cyan Slate', sub: 'น้ำเงินสลีทเข้ม + อิฐเทอราคอตตาอบอุ่น', colors: ['#0f1b24', '#162633', '#ea7656', '#67e8f9'] },
+    { id: 'terracotta-cyan', name: '6. Terracotta & Cyan Slate', sub: 'พื้นน้ำเงินสลีทเข้มตัดอิฐเทอราคอตตาอบอุ่น', colors: ['#0f1b24', '#1e3344', '#ea7656', '#67e8f9'] },
 
-    { id: 'berry-amber', name: '7. Berry Ink & Amber Cream', sub: 'ครีมอมเบอร์นวล + ม่วงเบอร์รีเข้มตัดเขียว', colors: ['#f7efe3', '#fffaf2', '#88275c', '#0f766e'] }
+    { id: 'berry-amber', name: '7. Berry Ink & Amber Cream', sub: 'พื้นครีมอมเบอร์นวลตัดม่วงเบอร์รีเข้ม', colors: ['#f7efe3', '#efe4d2', '#88275c', '#0f766e'] }
 
   ];
 
@@ -4348,218 +4420,6 @@
 
 
 
-  let wallpaperConfig = safeParseJson(localStorage.getItem(STORAGE_WALLPAPER_KEY), null) || {
-
-    src: '',
-
-    overlay: 40,
-
-    blur: 4
-
-  };
-
-
-
-  function applyWallpaper() {
-
-    const layer = document.getElementById('appWallpaperLayer');
-
-    const overlay = document.getElementById('appWallpaperOverlay');
-
-    const status = document.getElementById('wpStatusText');
-
-    const opRange = document.getElementById('wpOpacityRange');
-
-    const blRange = document.getElementById('wpBlurRange');
-
-    const opVal = document.getElementById('wpOpacityVal');
-
-    const blVal = document.getElementById('wpBlurVal');
-
-    const urlInput = document.getElementById('wallpaperUrlInput');
-
-
-
-    const ov = Math.max(0, Math.min(85, Number(wallpaperConfig.overlay ?? 40)));
-
-    const bl = Math.max(0, Math.min(20, Number(wallpaperConfig.blur ?? 4)));
-
-
-
-    if (opRange) opRange.value = String(ov);
-
-    if (blRange) blRange.value = String(bl);
-
-    if (opVal) opVal.textContent = `${ov}%`;
-
-    if (blVal) blVal.textContent = `${bl}px`;
-
-    if (urlInput && wallpaperConfig.src && !wallpaperConfig.src.startsWith('data:')) {
-
-      urlInput.value = wallpaperConfig.src;
-
-    }
-
-
-
-    if (wallpaperConfig.src) {
-
-      document.body.classList.add('has-wallpaper');
-
-      if (layer) {
-
-        layer.style.backgroundImage = `url("${wallpaperConfig.src.replace(/"/g, '\\"')}")`;
-
-        layer.style.filter = `blur(${bl}px)`;
-
-      }
-
-      if (overlay) {
-
-        overlay.style.opacity = String(ov / 100);
-
-      }
-
-      if (status) {
-
-        status.textContent = wallpaperConfig.src.startsWith('data:')
-
-          ? 'กำลังใช้วอลเปเปอร์จากรูปที่อัปโหลด'
-
-          : 'กำลังใช้วอลเปเปอร์จากลิงก์ URL';
-
-      }
-
-    } else {
-
-      document.body.classList.remove('has-wallpaper');
-
-      if (layer) {
-
-        layer.style.backgroundImage = 'none';
-
-        layer.style.filter = 'none';
-
-      }
-
-      if (overlay) overlay.style.opacity = '0';
-
-      if (status) status.textContent = 'ยังไม่ได้ตั้งวอลเปเปอร์';
-
-    }
-
-  }
-
-
-
-  function saveWallpaperConfig() {
-
-    try {
-
-      localStorage.setItem(STORAGE_WALLPAPER_KEY, JSON.stringify(wallpaperConfig));
-
-      return true;
-
-    } catch (err) {
-
-      const status = document.getElementById('wpStatusText');
-
-      if (status) status.textContent = 'บันทึกไม่สำเร็จ: ไฟล์รูปใหญ่เกินพื้นที่เบราว์เซอร์ (แนะนำใช้ลิงก์ URL)';
-
-      return false;
-
-    }
-
-  }
-
-
-
-  function applyWallpaperFromUrl() {
-
-    const val = (document.getElementById('wallpaperUrlInput')?.value || '').trim();
-
-    if (!val) {
-
-      clearWallpaper();
-
-      return;
-
-    }
-
-    wallpaperConfig.src = val;
-
-    saveWallpaperConfig();
-
-    applyWallpaper();
-
-  }
-
-
-
-  function onWallpaperFileSelected(event) {
-
-    const file = event?.target?.files?.[0];
-
-    if (!file) return;
-
-    if (file.size > 4.5 * 1024 * 1024) {
-
-      alert('ไฟล์รูปใหญ่เกิน 4.5MB อาจบันทึกในเบราว์เซอร์ไม่ได้ แนะนำย่อขนาดรูปหรือวางเป็นลิงก์ URL แทนครับ');
-
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = () => {
-
-      wallpaperConfig.src = String(reader.result || '');
-
-      const ok = saveWallpaperConfig();
-
-      if (ok) applyWallpaper();
-
-      else applyWallpaper();
-
-    };
-
-    reader.readAsDataURL(file);
-
-    event.target.value = '';
-
-  }
-
-
-
-  function onWallpaperSliderChange() {
-
-    wallpaperConfig.overlay = Number(document.getElementById('wpOpacityRange')?.value ?? 40);
-
-    wallpaperConfig.blur = Number(document.getElementById('wpBlurRange')?.value ?? 4);
-
-    saveWallpaperConfig();
-
-    applyWallpaper();
-
-  }
-
-
-
-  function clearWallpaper() {
-
-    wallpaperConfig.src = '';
-
-    const urlInput = document.getElementById('wallpaperUrlInput');
-
-    if (urlInput) urlInput.value = '';
-
-    saveWallpaperConfig();
-
-    applyWallpaper();
-
-  }
-
-
-
   function applyTheme(themeId) {
 
     currentTheme = THEMES.some(t => t.id === themeId) ? themeId : 'cyber';
@@ -4576,7 +4436,7 @@
 
     renderThemeModalList();
 
-    applyWallpaper();
+    syncWallpaperInputs();
 
     document.getElementById('themeModal').style.display = 'flex';
 
@@ -4615,6 +4475,438 @@
     }).join('');
 
   }
+
+
+
+  /* ================== ระบบวอลเปเปอร์ & ครอปภาพ 16:9 ================== */
+
+  let wpConfig = safeParseJson(localStorage.getItem(STORAGE_WALLPAPER_KEY), { src: '', overlay: 45, blur: 0 }) || { src: '', overlay: 45, blur: 0 };
+
+
+
+  function saveWallpaperConfig() {
+
+    try {
+
+      localStorage.setItem(STORAGE_WALLPAPER_KEY, JSON.stringify(wpConfig));
+
+    } catch (e) {
+
+      alert('พื้นที่จัดเก็บเบราว์เซอร์เต็ม แนะนำให้ใช้ลิงก์รูปภาพแทนครับ');
+
+    }
+
+  }
+
+
+
+  function applyWallpaper() {
+
+    const bgEl = document.getElementById('appWallpaperBg');
+
+    const ovEl = document.getElementById('appWallpaperOverlay');
+
+    if (!bgEl || !ovEl) return;
+
+
+
+    if (wpConfig && wpConfig.src) {
+
+      document.body.classList.add('has-wallpaper');
+
+      bgEl.style.backgroundImage = `url("${wpConfig.src.replace(/"/g, '\\"')}")`;
+
+      bgEl.style.filter = `blur(${Number(wpConfig.blur || 0)}px)`;
+
+      const alpha = Math.max(0, Math.min(0.9, Number(wpConfig.overlay ?? 45) / 100));
+
+      ovEl.style.background = `rgba(6, 11, 20, ${alpha})`;
+
+    } else {
+
+      document.body.classList.remove('has-wallpaper');
+
+      bgEl.style.backgroundImage = '';
+
+      bgEl.style.filter = '';
+
+    }
+
+  }
+
+
+
+  function syncWallpaperInputs() {
+
+    const urlIn = document.getElementById('wpUrlInput');
+
+    const ovR = document.getElementById('wpOverlayRange');
+
+    const ovV = document.getElementById('wpOverlayVal');
+
+    const blR = document.getElementById('wpBlurRange');
+
+    const blV = document.getElementById('wpBlurVal');
+
+    if (urlIn) urlIn.value = (wpConfig.src && !wpConfig.src.startsWith('data:')) ? wpConfig.src : '';
+
+    if (ovR) ovR.value = String(wpConfig.overlay ?? 45);
+
+    if (ovV) ovV.textContent = `${wpConfig.overlay ?? 45}%`;
+
+    if (blR) blR.value = String(wpConfig.blur ?? 0);
+
+    if (blV) blV.textContent = `${wpConfig.blur ?? 0}px`;
+
+  }
+
+
+
+  function updateWallpaperStyle() {
+
+    const ovR = document.getElementById('wpOverlayRange');
+
+    const blR = document.getElementById('wpBlurRange');
+
+    wpConfig.overlay = ovR ? Number(ovR.value) : 45;
+
+    wpConfig.blur = blR ? Number(blR.value) : 0;
+
+    const ovV = document.getElementById('wpOverlayVal');
+
+    const blV = document.getElementById('wpBlurVal');
+
+    if (ovV) ovV.textContent = `${wpConfig.overlay}%`;
+
+    if (blV) blV.textContent = `${wpConfig.blur}px`;
+
+    saveWallpaperConfig();
+
+    applyWallpaper();
+
+  }
+
+
+
+  function applyWallpaperFromUrl() {
+
+    const url = (document.getElementById('wpUrlInput')?.value || '').trim();
+
+    if (!url) return alert('กรุณาวางลิงก์รูปภาพก่อนครับ');
+
+    wpConfig.src = url;
+
+    saveWallpaperConfig();
+
+    applyWallpaper();
+
+  }
+
+
+
+  function clearWallpaper() {
+
+    wpConfig.src = '';
+
+    saveWallpaperConfig();
+
+    applyWallpaper();
+
+    syncWallpaperInputs();
+
+  }
+
+
+
+  function triggerWallpaperFileUpload() {
+
+    const input = document.getElementById('wpFileInput');
+
+    if (input) {
+
+      input.value = '';
+
+      input.click();
+
+    }
+
+  }
+
+
+
+  let cropState = {
+
+    img: null,
+
+    zoom: 1,
+
+    offsetX: 0,
+
+    offsetY: 0,
+
+    dragging: false,
+
+    lastX: 0,
+
+    lastY: 0
+
+  };
+
+
+
+  function onWallpaperFileSelected(event) {
+
+    const file = event?.target?.files?.[0];
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = (e) => {
+
+      const img = new Image();
+
+      img.onload = () => {
+
+        cropState.img = img;
+
+        cropState.zoom = 1;
+
+        cropState.offsetX = 0;
+
+        cropState.offsetY = 0;
+
+        const zSlider = document.getElementById('wpCropZoom');
+
+        const zVal = document.getElementById('wpCropZoomVal');
+
+        if (zSlider) zSlider.value = '100';
+
+        if (zVal) zVal.textContent = '100%';
+
+        document.getElementById('wpCropModal').style.display = 'flex';
+
+        drawCropCanvas();
+
+      };
+
+      img.src = String(e.target.result || '');
+
+    };
+
+    reader.readAsDataURL(file);
+
+  }
+
+
+
+  function closeWpCropModal() {
+
+    document.getElementById('wpCropModal').style.display = 'none';
+
+    cropState.img = null;
+
+  }
+
+
+
+  function onCropZoomChange() {
+
+    const zSlider = document.getElementById('wpCropZoom');
+
+    const zVal = document.getElementById('wpCropZoomVal');
+
+    cropState.zoom = Math.max(1, Number(zSlider?.value || 100) / 100);
+
+    if (zVal) zVal.textContent = `${Math.round(cropState.zoom * 100)}%`;
+
+    clampCropOffsets();
+
+    drawCropCanvas();
+
+  }
+
+
+
+  function getCropDrawDims(canvasW, canvasH) {
+
+    const img = cropState.img;
+
+    if (!img) return { drawW: 0, drawH: 0 };
+
+    const coverScale = Math.max(canvasW / img.width, canvasH / img.height);
+
+    const scale = coverScale * cropState.zoom;
+
+    return { drawW: img.width * scale, drawH: img.height * scale };
+
+  }
+
+
+
+  function clampCropOffsets() {
+
+    const canvas = document.getElementById('wpCropCanvas');
+
+    if (!canvas || !cropState.img) return;
+
+    const { drawW, drawH } = getCropDrawDims(canvas.width, canvas.height);
+
+    const maxOffsetX = Math.max(0, (drawW - canvas.width) / 2);
+
+    const maxOffsetY = Math.max(0, (drawH - canvas.height) / 2);
+
+    cropState.offsetX = Math.max(-maxOffsetX, Math.min(maxOffsetX, cropState.offsetX));
+
+    cropState.offsetY = Math.max(-maxOffsetY, Math.min(maxOffsetY, cropState.offsetY));
+
+  }
+
+
+
+  function drawCropCanvas() {
+
+    const canvas = document.getElementById('wpCropCanvas');
+
+    if (!canvas || !cropState.img) return;
+
+    const ctx = canvas.getContext('2d');
+
+    const cw = canvas.width;
+
+    const ch = canvas.height;
+
+    ctx.clearRect(0, 0, cw, ch);
+
+    ctx.fillStyle = '#000000';
+
+    ctx.fillRect(0, 0, cw, ch);
+
+    const { drawW, drawH } = getCropDrawDims(cw, ch);
+
+    const x = (cw - drawW) / 2 + cropState.offsetX;
+
+    const y = (ch - drawH) / 2 + cropState.offsetY;
+
+    ctx.drawImage(cropState.img, x, y, drawW, drawH);
+
+  }
+
+
+
+  function saveCroppedWallpaper() {
+
+    const canvas = document.getElementById('wpCropCanvas');
+
+    if (!canvas || !cropState.img) return;
+
+    drawCropCanvas();
+
+    try {
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+      wpConfig.src = dataUrl;
+
+      saveWallpaperConfig();
+
+      applyWallpaper();
+
+      syncWallpaperInputs();
+
+      closeWpCropModal();
+
+    } catch (e) {
+
+      alert('ไม่สามารถบันทึกภาพได้ กรุณาลองรูปอื่นครับ');
+
+    }
+
+  }
+
+
+
+  (function bindCropDrag() {
+
+    const stage = document.getElementById('cropStageWrap');
+
+    const canvas = document.getElementById('wpCropCanvas');
+
+    if (!stage || !canvas) return;
+
+
+
+    const getRatio = () => {
+
+      const rect = canvas.getBoundingClientRect();
+
+      return rect.width > 0 ? (canvas.width / rect.width) : 1;
+
+    };
+
+
+
+    const startDrag = (clientX, clientY) => {
+
+      cropState.dragging = true;
+
+      cropState.lastX = clientX;
+
+      cropState.lastY = clientY;
+
+    };
+
+    const moveDrag = (clientX, clientY) => {
+
+      if (!cropState.dragging || !cropState.img) return;
+
+      const ratio = getRatio();
+
+      cropState.offsetX += (clientX - cropState.lastX) * ratio;
+
+      cropState.offsetY += (clientY - cropState.lastY) * ratio;
+
+      cropState.lastX = clientX;
+
+      cropState.lastY = clientY;
+
+      clampCropOffsets();
+
+      drawCropCanvas();
+
+    };
+
+    const endDrag = () => { cropState.dragging = false; };
+
+
+
+    stage.addEventListener('mousedown', (e) => { e.preventDefault(); startDrag(e.clientX, e.clientY); });
+
+    window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+
+    window.addEventListener('mouseup', endDrag);
+
+
+
+    stage.addEventListener('touchstart', (e) => {
+
+      if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+
+    }, { passive: true });
+
+    stage.addEventListener('touchmove', (e) => {
+
+      if (e.touches.length === 1 && cropState.dragging) {
+
+        moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+
+      }
+
+    }, { passive: true });
+
+    stage.addEventListener('touchend', endDrag);
+
+  })();
 
 
 
