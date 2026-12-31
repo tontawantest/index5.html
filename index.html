@@ -1,7199 +1,3452 @@
 <!DOCTYPE html>
-
 <html lang="th">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>i. TAWAN</title>
-
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><g transform=%22translate(50,50)%22><ellipse cx=%220%22 cy=%22-30%22 rx=%229%22 ry=%2218%22 fill=%22%23FACC15%22/><ellipse cx=%220%22 cy=%2230%22 rx=%229%22 ry=%2218%22 fill=%22%23FACC15%22/><ellipse cx=%22-30%22 cy=%220%22 rx=%2218%22 ry=%229%22 fill=%22%23FACC15%22/><ellipse cx=%2230%22 cy=%220%22 rx=%2218%22 ry=%229%22 fill=%22%23FACC15%22/><circle cx=%220%22 cy=%220%22 r=%2216%22 fill=%22%2378350F%22 stroke=%22%23451A03%22 stroke-width=%223%22/></g></svg>">
-
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-
   :root,
-
   [data-theme="cyber"] {
-
     --bg-app: #060b14;
-
     --bg-elevated: #0b1322;
-
     --bg-surface: #0f1c2e;
-
     --bg-card: #0b1322;
-
     --bg-card-top: rgba(74, 222, 128, 0.06);
-
     --bg-inner: #080e1a;
-
     --bg-input: #060b14;
-
     --bg-search: #071d18;
-
     --bg-note-search: #071926;
-
     --text-main: #f8fafc;
-
     --text-soft: #cbd5e1;
-
     --text-muted: #94a3b8;
-
     --text-content: #e2e8f0;
-
     --accent: #00f0ff;
-
     --accent-soft: rgba(0, 240, 255, 0.25);
-
     --accent-text: #86efac;
-
     --accent-heading: #bbf7d0;
-
     --accent-border: rgba(134, 239, 172, 0.32);
-
     --accent-border-subtle: rgba(134, 239, 172, 0.16);
-
     --btn-bg: #0f1c2e;
-
     --btn-text: #e0f2fe;
-
     --btn-border: rgba(56, 189, 148, 0.35);
-
     --btn-hover-bg: #162a45;
-
     --btn-tool-bg: #0284c7;
-
     --btn-tool-text: #ffffff;
-
     --btn-tool-border: #38bdf8;
-
     --btn-mv-bg: #e0f2fe;
-
     --btn-mv-text: #0c4a6e;
-
     --btn-mv-border: #7dd3fc;
-
     --btn-mv-active-bg: #bae6fd;
-
     --btn-mv-active-text: #082f49;
-
     --btn-work-bg: #ffedd5;
-
     --btn-work-text: #7c2d12;
-
     --btn-work-border: #fdba74;
-
     --btn-work-active-bg: #fed7aa;
-
     --btn-work-active-text: #431407;
-
     --btn-primary-bg: #00f0ff;
-
     --btn-primary-text: #04101c;
-
     --btn-primary-border: #67e8f9;
-
     --tab-active-bg: #bbf7d0;
-
     --tab-active-border: #4ade80;
-
     --tab-active-text: #052e16;
-
     --badge-bg: rgba(74, 222, 128, 0.12);
-
     --badge-border: rgba(74, 222, 128, 0.35);
-
     --search-border: #4ade80;
-
     --search-badge-bg: #86efac;
-
     --search-badge-text: #052e16;
-
     --search-ph: #a7f3d0;
-
     --hl-bg: #facc15;
-
     --hl-text: #090d16;
-
     --copy-bg: #064e3b;
-
     --copy-text: #a7f3d0;
-
     --copy-border: #34d399;
-
     --copy-hover-bg: #34d399;
-
     --copy-hover-text: #022c22;
-
     --card-neon-border: rgba(0, 240, 255, 0.45);
-
     --card-neon-glow: rgba(0, 240, 255, 0.12);
-
     --footer-text: #7dd3fc;
-
     --modal-backdrop: rgba(2, 6, 14, 0.8);
-
     --modal-bg: #0c1626;
-
     --drawer-shadow: rgba(0, 240, 255, 0.25);
-
     --date-bg: rgba(251, 191, 36, 0.12);
-
     --date-border: rgba(251, 191, 36, 0.3);
-
     --date-text: #fbbf24;
-
   }
-
-
-
   [data-theme="charcoal-sage"] {
-
     --bg-app: #111418;
-
     --bg-elevated: #171c20;
-
     --bg-surface: #1d2428;
-
     --bg-card: #181e1c;
-
     --bg-card-top: rgba(134, 199, 163, 0.08);
-
     --bg-inner: #131816;
-
     --bg-input: #101417;
-
     --bg-search: #15211c;
-
     --bg-note-search: #142024;
-
     --text-main: #e7ece9;
-
     --text-soft: #c5d0ca;
-
     --text-muted: #93a19a;
-
     --text-content: #dce4df;
-
     --accent: #86c7a3;
-
     --accent-soft: rgba(134, 199, 163, 0.25);
-
     --accent-text: #9ad4b4;
-
     --accent-heading: #b8e3cb;
-
     --accent-border: rgba(134, 199, 163, 0.32);
-
     --accent-border-subtle: rgba(134, 199, 163, 0.16);
-
     --btn-bg: #1e2629;
-
     --btn-text: #e2ebe6;
-
     --btn-border: rgba(134, 199, 163, 0.35);
-
     --btn-hover-bg: #273236;
-
     --btn-tool-bg: #2f6b53;
-
     --btn-tool-text: #f0fdf4;
-
     --btn-tool-border: #68b090;
-
     --btn-mv-bg: #dcebe3;
-
     --btn-mv-text: #163326;
-
     --btn-mv-border: #86c7a3;
-
     --btn-mv-active-bg: #c2dfd0;
-
     --btn-mv-active-text: #0f261b;
-
     --btn-work-bg: #efe3d2;
-
     --btn-work-text: #4a2e14;
-
     --btn-work-border: #d4b48c;
-
     --btn-work-active-bg: #e4d2b8;
-
     --btn-work-active-text: #38210c;
-
     --btn-primary-bg: #86c7a3;
-
     --btn-primary-text: #0d1d15;
-
     --btn-primary-border: #a3d9bc;
-
     --tab-active-bg: #a4d4b9;
-
     --tab-active-border: #76be96;
-
     --tab-active-text: #0e2419;
-
     --badge-bg: rgba(134, 199, 163, 0.14);
-
     --badge-border: rgba(134, 199, 163, 0.35);
-
     --search-border: #76be96;
-
     --search-badge-bg: #9ad4b4;
-
     --search-badge-text: #0e2419;
-
     --search-ph: #b8e3cb;
-
     --hl-bg: #e2c06b;
-
     --hl-text: #1a1507;
-
     --copy-bg: #1d4233;
-
     --copy-text: #b8e3cb;
-
     --copy-border: #68b090;
-
     --copy-hover-bg: #76be96;
-
     --copy-hover-text: #0d1d15;
-
     --card-neon-border: rgba(134, 199, 163, 0.4);
-
     --card-neon-glow: rgba(134, 199, 163, 0.12);
-
     --footer-text: #9ecbb3;
-
     --modal-backdrop: rgba(8, 11, 14, 0.78);
-
     --modal-bg: #171d21;
-
     --drawer-shadow: rgba(0, 0, 0, 0.45);
-
     --date-bg: rgba(226, 192, 107, 0.14);
-
     --date-border: rgba(226, 192, 107, 0.35);
-
     --date-text: #e7c97c;
-
   }
-
-
-
   [data-theme="slate-teal"] {
-
     --bg-app: #0e151f;
-
     --bg-elevated: #141e2c;
-
     --bg-surface: #1b283a;
-
     --bg-card: #15202e;
-
     --bg-card-top: rgba(107, 184, 196, 0.08);
-
     --bg-inner: #101924;
-
     --bg-input: #0c131c;
-
     --bg-search: #12242d;
-
     --bg-note-search: #12232c;
-
     --text-main: #dce6f0;
-
     --text-soft: #b9cadb;
-
     --text-muted: #889cb0;
-
     --text-content: #d0dde9;
-
     --accent: #6bb8c4;
-
     --accent-soft: rgba(107, 184, 196, 0.25);
-
     --accent-text: #8fd0da;
-
     --accent-heading: #b4e1e8;
-
     --accent-border: rgba(107, 184, 196, 0.32);
-
     --accent-border-subtle: rgba(107, 184, 196, 0.16);
-
     --btn-bg: #1c2a3d;
-
     --btn-text: #dceaf5;
-
     --btn-border: rgba(107, 184, 196, 0.35);
-
     --btn-hover-bg: #24364e;
-
     --btn-tool-bg: #2d6a7a;
-
     --btn-tool-text: #f0f9ff;
-
     --btn-tool-border: #6bb8c4;
-
     --btn-mv-bg: #d9eef2;
-
     --btn-mv-text: #10323a;
-
     --btn-mv-border: #8fd0da;
-
     --btn-mv-active-bg: #bfe2e8;
-
     --btn-mv-active-text: #0b242a;
-
     --btn-work-bg: #f0e4d6;
-
     --btn-work-text: #473018;
-
     --btn-work-border: #d4b692;
-
     --btn-work-active-bg: #e5d4bf;
-
     --btn-work-active-text: #36230f;
-
     --btn-primary-bg: #6bb8c4;
-
     --btn-primary-text: #091b20;
-
     --btn-primary-border: #97ccd4;
-
     --tab-active-bg: #9ed4dd;
-
     --tab-active-border: #6bb8c4;
-
     --tab-active-text: #0b2329;
-
     --badge-bg: rgba(107, 184, 196, 0.14);
-
     --badge-border: rgba(107, 184, 196, 0.35);
-
     --search-border: #6bb8c4;
-
     --search-badge-bg: #8fd0da;
-
     --search-badge-text: #0b2329;
-
     --search-ph: #b4e1e8;
-
     --hl-bg: #e5c36a;
-
     --hl-text: #191507;
-
     --copy-bg: #1a404a;
-
     --copy-text: #b4e1e8;
-
     --copy-border: #6bb8c4;
-
     --copy-hover-bg: #6bb8c4;
-
     --copy-hover-text: #091b20;
-
     --card-neon-border: rgba(107, 184, 196, 0.42);
-
     --card-neon-glow: rgba(107, 184, 196, 0.12);
-
     --footer-text: #95cbd4;
-
     --modal-backdrop: rgba(7, 12, 18, 0.78);
-
     --modal-bg: #15202e;
-
     --drawer-shadow: rgba(0, 0, 0, 0.45);
-
     --date-bg: rgba(229, 195, 106, 0.14);
-
     --date-border: rgba(229, 195, 106, 0.35);
-
     --date-text: #e9cc7e;
-
   }
-
-
-
   [data-theme="paper-olive"] {
-
     --bg-app: #ebf0ec;
-
     --bg-elevated: #f5f8f6;
-
     --bg-surface: #e3ebe5;
-
     --bg-card: #f7faf8;
-
     --bg-card-top: rgba(47, 111, 78, 0.08);
-
     --bg-inner: #f1f6f3;
-
     --bg-input: #ffffff;
-
     --bg-search: #eef5f0;
-
     --bg-note-search: #edf4f2;
-
     --text-main: #1e2923;
-
     --text-soft: #36463d;
-
     --text-muted: #5f7268;
-
     --text-content: #24312a;
-
     --accent: #2f6f4e;
-
     --accent-soft: rgba(47, 111, 78, 0.22);
-
     --accent-text: #275e42;
-
     --accent-heading: #1f4f37;
-
     --accent-border: rgba(47, 111, 78, 0.28);
-
     --accent-border-subtle: rgba(47, 111, 78, 0.14);
-
     --btn-bg: #eef4f0;
-
     --btn-text: #1e2d25;
-
     --btn-border: rgba(47, 111, 78, 0.32);
-
     --btn-hover-bg: #dde9e2;
-
     --btn-tool-bg: #2f6f4e;
-
     --btn-tool-text: #ffffff;
-
     --btn-tool-border: #25593e;
-
     --btn-mv-bg: #dceae2;
-
     --btn-mv-text: #193b2a;
-
     --btn-mv-border: #8eb8a1;
-
     --btn-mv-active-bg: #c6dcd0;
-
     --btn-mv-active-text: #112b1e;
-
     --btn-work-bg: #f5e9d8;
-
     --btn-work-text: #593818;
-
     --btn-work-border: #d9bc94;
-
     --btn-work-active-bg: #ebd8be;
-
     --btn-work-active-text: #42280f;
-
     --btn-primary-bg: #2f6f4e;
-
     --btn-primary-text: #ffffff;
-
     --btn-primary-border: #25593e;
-
     --tab-active-bg: #2f6f4e;
-
     --tab-active-border: #25593e;
-
     --tab-active-text: #ffffff;
-
     --badge-bg: rgba(47, 111, 78, 0.12);
-
     --badge-border: rgba(47, 111, 78, 0.28);
-
     --search-border: #2f6f4e;
-
     --search-badge-bg: #2f6f4e;
-
     --search-badge-text: #ffffff;
-
     --search-ph: #4b6959;
-
     --hl-bg: #fde68a;
-
     --hl-text: #292004;
-
     --copy-bg: #e1efe7;
-
     --copy-text: #1f5237;
-
     --copy-border: #5a9475;
-
     --copy-hover-bg: #2f6f4e;
-
     --copy-hover-text: #ffffff;
-
     --card-neon-border: rgba(47, 111, 78, 0.35);
-
     --card-neon-glow: rgba(47, 111, 78, 0.1);
-
     --footer-text: #3e6350;
-
     --modal-backdrop: rgba(20, 29, 24, 0.55);
-
     --modal-bg: #f8fbf9;
-
     --drawer-shadow: rgba(24, 38, 30, 0.2);
-
     --date-bg: rgba(180, 125, 25, 0.12);
-
     --date-border: rgba(180, 125, 25, 0.3);
-
     --date-text: #8c5a08;
-
   }
-
-
-
   [data-theme="sand-espresso"] {
-
     --bg-app: #ede8df;
-
     --bg-elevated: #f5f2ec;
-
     --bg-surface: #e5dfd3;
-
     --bg-card: #f6f3ec;
-
     --bg-card-top: rgba(140, 88, 58, 0.08);
-
     --bg-inner: #f0ece3;
-
     --bg-input: #ffffff;
-
     --bg-search: #f3eee4;
-
     --bg-note-search: #f2ede3;
-
     --text-main: #2a211b;
-
     --text-soft: #46382f;
-
     --text-muted: #6e5c50;
-
     --text-content: #312720;
-
     --accent: #8c583a;
-
     --accent-soft: rgba(140, 88, 58, 0.22);
-
     --accent-text: #78492e;
-
     --accent-heading: #5e3721;
-
     --accent-border: rgba(140, 88, 58, 0.28);
-
     --accent-border-subtle: rgba(140, 88, 58, 0.14);
-
     --btn-bg: #f1ece2;
-
     --btn-text: #2e241d;
-
     --btn-border: rgba(140, 88, 58, 0.32);
-
     --btn-hover-bg: #e5ddd0;
-
     --btn-tool-bg: #8c583a;
-
     --btn-tool-text: #fffaf5;
-
     --btn-tool-border: #70442b;
-
     --btn-mv-bg: #e3ebe6;
-
     --btn-mv-text: #1c3829;
-
     --btn-mv-border: #96b8a5;
-
     --btn-mv-active-bg: #cfe0d6;
-
     --btn-mv-active-text: #12261c;
-
     --btn-work-bg: #f5e6d3;
-
     --btn-work-text: #5c3416;
-
     --btn-work-border: #d9b68e;
-
     --btn-work-active-bg: #ebd4b7;
-
     --btn-work-active-text: #45250e;
-
     --btn-primary-bg: #8c583a;
-
     --btn-primary-text: #fffaf5;
-
     --btn-primary-border: #70442b;
-
     --tab-active-bg: #8c583a;
-
     --tab-active-border: #70442b;
-
     --tab-active-text: #fffaf5;
-
     --badge-bg: rgba(140, 88, 58, 0.12);
-
     --badge-border: rgba(140, 88, 58, 0.28);
-
     --search-border: #8c583a;
-
     --search-badge-bg: #8c583a;
-
     --search-badge-text: #fffaf5;
-
     --search-ph: #755e4f;
-
     --hl-bg: #fde68a;
-
     --hl-text: #292004;
-
     --copy-bg: #efe5dc;
-
     --copy-text: #683e26;
-
     --copy-border: #b58467;
-
     --copy-hover-bg: #8c583a;
-
     --copy-hover-text: #fffaf5;
-
     --card-neon-border: rgba(140, 88, 58, 0.35);
-
     --card-neon-glow: rgba(140, 88, 58, 0.1);
-
     --footer-text: #6e4a35;
-
     --modal-backdrop: rgba(31, 23, 18, 0.55);
-
     --modal-bg: #f8f6f1;
-
     --drawer-shadow: rgba(42, 33, 27, 0.2);
-
     --date-bg: rgba(140, 88, 58, 0.12);
-
     --date-border: rgba(140, 88, 58, 0.28);
-
     --date-text: #78492e;
-
   }
-
-
-
+  /* 3 ธีมใหม่: สีตัดกันชัด แต่คุมโทนให้เข้ากันและสบายตา */
   [data-theme="plum-lime"] {
-
     --bg-app: #170e21;
-
     --bg-elevated: #221430;
-
     --bg-surface: #2d1b40;
-
     --bg-card: #1f132b;
-
     --bg-card-top: rgba(163, 230, 53, 0.1);
-
     --bg-inner: #160d20;
-
     --bg-input: #120a1a;
-
     --bg-search: #1d2817;
-
     --bg-note-search: #241634;
-
     --text-main: #f5f3ff;
-
     --text-soft: #ddd6fe;
-
     --text-muted: #b3a4d1;
-
     --text-content: #ede9fe;
-
     --accent: #a3e635;
-
     --accent-soft: rgba(163, 230, 53, 0.26);
-
     --accent-text: #bef264;
-
     --accent-heading: #d9f99d;
-
     --accent-border: rgba(190, 242, 100, 0.36);
-
     --accent-border-subtle: rgba(190, 242, 100, 0.18);
-
     --btn-bg: #2c1b3e;
-
     --btn-text: #ecfccb;
-
     --btn-border: rgba(163, 230, 53, 0.36);
-
     --btn-hover-bg: #3b2454;
-
     --btn-tool-bg: #65a30d;
-
     --btn-tool-text: #111806;
-
     --btn-tool-border: #bef264;
-
     --btn-mv-bg: #ecfccb;
-
     --btn-mv-text: #2a1440;
-
     --btn-mv-border: #a3e635;
-
     --btn-mv-active-bg: #d9f99d;
-
     --btn-mv-active-text: #1a0b29;
-
     --btn-work-bg: #fde68a;
-
     --btn-work-text: #3b1232;
-
     --btn-work-border: #f59e0b;
-
     --btn-work-active-bg: #fcd34d;
-
     --btn-work-active-text: #260a20;
-
     --btn-primary-bg: #a3e635;
-
     --btn-primary-text: #141b07;
-
     --btn-primary-border: #d9f99d;
-
     --tab-active-bg: #bef264;
-
     --tab-active-border: #84cc16;
-
     --tab-active-text: #161d08;
-
     --badge-bg: rgba(163, 230, 53, 0.15);
-
     --badge-border: rgba(163, 230, 53, 0.38);
-
     --search-border: #a3e635;
-
     --search-badge-bg: #bef264;
-
     --search-badge-text: #141b07;
-
     --search-ph: #d9f99d;
-
     --hl-bg: #f472b6;
-
     --hl-text: #1f0714;
-
     --copy-bg: #263814;
-
     --copy-text: #d9f99d;
-
     --copy-border: #84cc16;
-
     --copy-hover-bg: #a3e635;
-
     --copy-hover-text: #141b07;
-
     --card-neon-border: rgba(163, 230, 53, 0.45);
-
     --card-neon-glow: rgba(163, 230, 53, 0.14);
-
     --footer-text: #c4b5fd;
-
     --modal-backdrop: rgba(12, 6, 20, 0.82);
-
     --modal-bg: #221430;
-
     --drawer-shadow: rgba(0, 0, 0, 0.5);
-
     --date-bg: rgba(163, 230, 53, 0.14);
-
     --date-border: rgba(163, 230, 53, 0.35);
-
     --date-text: #bef264;
-
   }
-
-
-
   [data-theme="terracotta-cyan"] {
-
     --bg-app: #0f1b24;
-
     --bg-elevated: #162633;
-
     --bg-surface: #1e3344;
-
     --bg-card: #152430;
-
     --bg-card-top: rgba(234, 118, 86, 0.12);
-
     --bg-inner: #0f1922;
-
     --bg-input: #0b1319;
-
     --bg-search: #271a19;
-
     --bg-note-search: #122630;
-
     --text-main: #f1f5f9;
-
     --text-soft: #cbd5e1;
-
     --text-muted: #94a3b8;
-
     --text-content: #e2e8f0;
-
     --accent: #ea7656;
-
     --accent-soft: rgba(234, 118, 86, 0.26);
-
     --accent-text: #fdba74;
-
     --accent-heading: #fed7aa;
-
     --accent-border: rgba(251, 146, 60, 0.36);
-
     --accent-border-subtle: rgba(103, 232, 249, 0.18);
-
     --btn-bg: #1e3242;
-
     --btn-text: #cffafe;
-
     --btn-border: rgba(103, 232, 249, 0.35);
-
     --btn-hover-bg: #294257;
-
     --btn-tool-bg: #0e7490;
-
     --btn-tool-text: #ecfeff;
-
     --btn-tool-border: #67e8f9;
-
     --btn-mv-bg: #cffafe;
-
     --btn-mv-text: #0e3a47;
-
     --btn-mv-border: #67e8f9;
-
     --btn-mv-active-bg: #a5f3fc;
-
     --btn-mv-active-text: #082832;
-
     --btn-work-bg: #ffedd5;
-
     --btn-work-text: #7c2d12;
-
     --btn-work-border: #fb923c;
-
     --btn-work-active-bg: #fed7aa;
-
     --btn-work-active-text: #431407;
-
     --btn-primary-bg: #ea7656;
-
     --btn-primary-text: #fff7ed;
-
     --btn-primary-border: #fdba74;
-
     --tab-active-bg: #ea7656;
-
     --tab-active-border: #fdba74;
-
     --tab-active-text: #fff7ed;
-
     --badge-bg: rgba(234, 118, 86, 0.16);
-
     --badge-border: rgba(234, 118, 86, 0.38);
-
     --search-border: #ea7656;
-
     --search-badge-bg: #67e8f9;
-
     --search-badge-text: #082832;
-
     --search-ph: #fed7aa;
-
     --hl-bg: #67e8f9;
-
     --hl-text: #082832;
-
     --copy-bg: #123c4a;
-
     --copy-text: #a5f3fc;
-
     --copy-border: #38bdf8;
-
     --copy-hover-bg: #38bdf8;
-
     --copy-hover-text: #06212c;
-
     --card-neon-border: rgba(234, 118, 86, 0.45);
-
     --card-neon-glow: rgba(103, 232, 249, 0.12);
-
     --footer-text: #67e8f9;
-
     --modal-backdrop: rgba(7, 13, 18, 0.8);
-
     --modal-bg: #162633;
-
     --drawer-shadow: rgba(0, 0, 0, 0.48);
-
     --date-bg: rgba(103, 232, 249, 0.14);
-
     --date-border: rgba(103, 232, 249, 0.34);
-
     --date-text: #a5f3fc;
-
   }
-
-
-
   [data-theme="berry-amber"] {
-
     --bg-app: #f7efe3;
-
     --bg-elevated: #fcf7ef;
-
     --bg-surface: #efe4d2;
-
     --bg-card: #fffaf2;
-
     --bg-card-top: rgba(136, 39, 92, 0.08);
-
     --bg-inner: #f6ede0;
-
     --bg-input: #ffffff;
-
     --bg-search: #f5e6ef;
-
     --bg-note-search: #f8efe0;
-
     --text-main: #2a1322;
-
     --text-soft: #4c233c;
-
     --text-muted: #765468;
-
     --text-content: #321728;
-
     --accent: #88275c;
-
     --accent-soft: rgba(136, 39, 92, 0.22);
-
     --accent-text: #88275c;
-
     --accent-heading: #631942;
-
     --accent-border: rgba(136, 39, 92, 0.28);
-
     --accent-border-subtle: rgba(136, 39, 92, 0.14);
-
     --btn-bg: #f6ece0;
-
     --btn-text: #3a172c;
-
     --btn-border: rgba(136, 39, 92, 0.32);
-
     --btn-hover-bg: #ebd8c8;
-
     --btn-tool-bg: #0f766e;
-
     --btn-tool-text: #f0fdfa;
-
     --btn-tool-border: #14b8a6;
-
     --btn-mv-bg: #ccfbf1;
-
     --btn-mv-text: #115e59;
-
     --btn-mv-border: #5eead4;
-
     --btn-mv-active-bg: #99f6e4;
-
     --btn-mv-active-text: #0f4c48;
-
     --btn-work-bg: #fce7f3;
-
     --btn-work-text: #831843;
-
     --btn-work-border: #f472b6;
-
     --btn-work-active-bg: #fbcfe8;
-
     --btn-work-active-text: #500724;
-
     --btn-primary-bg: #88275c;
-
     --btn-primary-text: #fff7ed;
-
     --btn-primary-border: #631942;
-
     --tab-active-bg: #88275c;
-
     --tab-active-border: #631942;
-
     --tab-active-text: #fff7ed;
-
     --badge-bg: rgba(136, 39, 92, 0.12);
-
     --badge-border: rgba(136, 39, 92, 0.3);
-
     --search-border: #88275c;
-
     --search-badge-bg: #0f766e;
-
     --search-badge-text: #f0fdfa;
-
     --search-ph: #7c4a66;
-
     --hl-bg: #fde047;
-
     --hl-text: #2a1322;
-
     --copy-bg: #e6f4f1;
-
     --copy-text: #0f5c55;
-
     --copy-border: #2dd4bf;
-
     --copy-hover-bg: #0f766e;
-
     --copy-hover-text: #ffffff;
-
     --card-neon-border: rgba(136, 39, 92, 0.36);
-
     --card-neon-glow: rgba(15, 118, 110, 0.12);
-
     --footer-text: #0f766e;
-
     --modal-backdrop: rgba(42, 19, 34, 0.55);
-
     --modal-bg: #fcf7ef;
-
     --drawer-shadow: rgba(42, 19, 34, 0.22);
-
     --date-bg: rgba(15, 118, 110, 0.12);
-
     --date-border: rgba(15, 118, 110, 0.3);
-
     --date-text: #0f5c55;
-
   }
-
-
-
   /* 3 ธีมใหม่: แนวไฮเทค สีตัดกันชัดเจน แต่อ่านง่ายสบายตา */
-
   [data-theme="obsidian-violet"] {
-
     --bg-app: #0d0e17;
-
     --bg-elevated: #141624;
-
     --bg-surface: #1d2033;
-
     --bg-card: #151828;
-
     --bg-card-top: rgba(167, 139, 250, 0.12);
-
     --bg-inner: #0f111d;
-
     --bg-input: #0a0b12;
-
     --bg-search: #11221e;
-
     --bg-note-search: #1a152e;
-
     --text-main: #f3f4f6;
-
     --text-soft: #d1d5db;
-
     --text-muted: #9ca3af;
-
     --text-content: #e5e7eb;
-
     --accent: #a78bfa;
-
     --accent-soft: rgba(167, 139, 250, 0.28);
-
     --accent-text: #5eead4;
-
     --accent-heading: #ddd6fe;
-
     --accent-border: rgba(94, 234, 212, 0.32);
-
     --accent-border-subtle: rgba(167, 139, 250, 0.18);
-
     --btn-bg: #1e2238;
-
     --btn-text: #ccfbf1;
-
     --btn-border: rgba(167, 139, 250, 0.4);
-
     --btn-hover-bg: #2a2f4d;
-
     --btn-tool-bg: #0d9488;
-
     --btn-tool-text: #f0fdfa;
-
     --btn-tool-border: #5eead4;
-
     --btn-mv-bg: #ccfbf1;
-
     --btn-mv-text: #115e59;
-
     --btn-mv-border: #5eead4;
-
     --btn-mv-active-bg: #99f6e4;
-
     --btn-mv-active-text: #042f2e;
-
     --btn-work-bg: #ede9fe;
-
     --btn-work-text: #4c1d95;
-
     --btn-work-border: #c4b5fd;
-
     --btn-work-active-bg: #ddd6fe;
-
     --btn-work-active-text: #2e1065;
-
     --btn-primary-bg: #a78bfa;
-
     --btn-primary-text: #0f0a1f;
-
     --btn-primary-border: #ddd6fe;
-
     --tab-active-bg: #5eead4;
-
     --tab-active-border: #2dd4bf;
-
     --tab-active-text: #042f2e;
-
     --badge-bg: rgba(94, 234, 212, 0.14);
-
     --badge-border: rgba(94, 234, 212, 0.36);
-
     --search-border: #5eead4;
-
     --search-badge-bg: #a78bfa;
-
     --search-badge-text: #0f0a1f;
-
     --search-ph: #99f6e4;
-
     --hl-bg: #facc15;
-
     --hl-text: #0d0e17;
-
     --copy-bg: #134e4a;
-
     --copy-text: #99f6e4;
-
     --copy-border: #2dd4bf;
-
     --copy-hover-bg: #2dd4bf;
-
     --copy-hover-text: #042f2e;
-
     --card-neon-border: rgba(167, 139, 250, 0.45);
-
     --card-neon-glow: rgba(94, 234, 212, 0.12);
-
     --footer-text: #5eead4;
-
     --modal-backdrop: rgba(6, 7, 12, 0.82);
-
     --modal-bg: #141624;
-
     --drawer-shadow: rgba(0, 0, 0, 0.55);
-
     --date-bg: rgba(250, 204, 21, 0.12);
-
     --date-border: rgba(250, 204, 21, 0.32);
-
     --date-text: #fde047;
-
   }
-
-
-
   [data-theme="graphite-amber"] {
-
     --bg-app: #14171a;
-
     --bg-elevated: #1b2025;
-
     --bg-surface: #242b33;
-
     --bg-card: #1c2127;
-
     --bg-card-top: rgba(245, 158, 11, 0.11);
-
     --bg-inner: #15191d;
-
     --bg-input: #0f1215;
-
     --bg-search: #122330;
-
     --bg-note-search: #241d12;
-
     --text-main: #f3f4f6;
-
     --text-soft: #d1d5db;
-
     --text-muted: #9ca3af;
-
     --text-content: #e5e7eb;
-
     --accent: #f59e0b;
-
     --accent-soft: rgba(245, 158, 11, 0.25);
-
     --accent-text: #38bdf8;
-
     --accent-heading: #fde68a;
-
     --accent-border: rgba(56, 189, 248, 0.32);
-
     --accent-border-subtle: rgba(245, 158, 11, 0.18);
-
     --btn-bg: #252c35;
-
     --btn-text: #e0f2fe;
-
     --btn-border: rgba(245, 158, 11, 0.38);
-
     --btn-hover-bg: #303945;
-
     --btn-tool-bg: #0284c7;
-
     --btn-tool-text: #f0f9ff;
-
     --btn-tool-border: #38bdf8;
-
     --btn-mv-bg: #e0f2fe;
-
     --btn-mv-text: #075985;
-
     --btn-mv-border: #7dd3fc;
-
     --btn-mv-active-bg: #bae6fd;
-
     --btn-mv-active-text: #082f49;
-
     --btn-work-bg: #fef3c7;
-
     --btn-work-text: #78350f;
-
     --btn-work-border: #fcd34d;
-
     --btn-work-active-bg: #fde68a;
-
     --btn-work-active-text: #451a03;
-
     --btn-primary-bg: #f59e0b;
-
     --btn-primary-text: #1c1303;
-
     --btn-primary-border: #fde68a;
-
     --tab-active-bg: #38bdf8;
-
     --tab-active-border: #0ea5e9;
-
     --tab-active-text: #041d2e;
-
     --badge-bg: rgba(56, 189, 248, 0.14);
-
     --badge-border: rgba(56, 189, 248, 0.35);
-
     --search-border: #f59e0b;
-
     --search-badge-bg: #38bdf8;
-
     --search-badge-text: #041d2e;
-
     --search-ph: #fde68a;
-
     --hl-bg: #38bdf8;
-
     --hl-text: #041d2e;
-
     --copy-bg: #0c4a6e;
-
     --copy-text: #bae6fd;
-
     --copy-border: #38bdf8;
-
     --copy-hover-bg: #38bdf8;
-
     --copy-hover-text: #041d2e;
-
     --card-neon-border: rgba(245, 158, 11, 0.42);
-
     --card-neon-glow: rgba(56, 189, 248, 0.1);
-
     --footer-text: #7dd3fc;
-
     --modal-backdrop: rgba(8, 10, 12, 0.82);
-
     --modal-bg: #1b2025;
-
     --drawer-shadow: rgba(0, 0, 0, 0.55);
-
     --date-bg: rgba(245, 158, 11, 0.14);
-
     --date-border: rgba(245, 158, 11, 0.34);
-
     --date-text: #fcd34d;
-
   }
-
-
-
   [data-theme="arctic-navy"] {
-
     --bg-app: #edf2f7;
-
     --bg-elevated: #f8fafc;
-
     --bg-surface: #e2e8f0;
-
     --bg-card: #ffffff;
-
     --bg-card-top: rgba(15, 23, 42, 0.06);
-
     --bg-inner: #f1f5f9;
-
     --bg-input: #ffffff;
-
     --bg-search: #e0f2fe;
-
     --bg-note-search: #fff1f2;
-
     --text-main: #0f172a;
-
     --text-soft: #334155;
-
     --text-muted: #64748b;
-
     --text-content: #1e293b;
-
     --accent: #0284c7;
-
     --accent-soft: rgba(2, 132, 199, 0.22);
-
     --accent-text: #0f172a;
-
     --accent-heading: #0c4a6e;
-
     --accent-border: rgba(15, 23, 42, 0.2);
-
     --accent-border-subtle: rgba(15, 23, 42, 0.1);
-
     --btn-bg: #e2e8f0;
-
     --btn-text: #0f172a;
-
     --btn-border: rgba(15, 23, 42, 0.22);
-
     --btn-hover-bg: #cbd5e1;
-
     --btn-tool-bg: #e11d48;
-
     --btn-tool-text: #fff1f2;
-
     --btn-tool-border: #fb7185;
-
     --btn-mv-bg: #0f172a;
-
     --btn-mv-text: #e0f2fe;
-
     --btn-mv-border: #0284c7;
-
     --btn-mv-active-bg: #1e293b;
-
     --btn-mv-active-text: #7dd3fc;
-
     --btn-work-bg: #ffe4e6;
-
     --btn-work-text: #9f1239;
-
     --btn-work-border: #fda4af;
-
     --btn-work-active-bg: #fecdd3;
-
     --btn-work-active-text: #881337;
-
     --btn-primary-bg: #0f172a;
-
     --btn-primary-text: #38bdf8;
-
     --btn-primary-border: #0284c7;
-
     --tab-active-bg: #0f172a;
-
     --tab-active-border: #0284c7;
-
     --tab-active-text: #f8fafc;
-
     --badge-bg: rgba(225, 29, 72, 0.1);
-
     --badge-border: rgba(225, 29, 72, 0.28);
-
     --search-border: #0284c7;
-
     --search-badge-bg: #e11d48;
-
     --search-badge-text: #ffffff;
-
     --search-ph: #0369a1;
-
     --hl-bg: #fde047;
-
     --hl-text: #0f172a;
-
     --copy-bg: #e0f2fe;
-
     --copy-text: #0369a1;
-
     --copy-border: #38bdf8;
-
     --copy-hover-bg: #0284c7;
-
     --copy-hover-text: #ffffff;
-
     --card-neon-border: rgba(2, 132, 199, 0.35);
-
     --card-neon-glow: rgba(225, 29, 72, 0.08);
-
     --footer-text: #0369a1;
-
     --modal-backdrop: rgba(15, 23, 42, 0.45);
-
     --modal-bg: #f8fafc;
-
     --drawer-shadow: rgba(15, 23, 42, 0.2);
-
     --date-bg: rgba(225, 29, 72, 0.1);
-
     --date-border: rgba(225, 29, 72, 0.26);
-
     --date-text: #be123c;
-
   }
-
-
 
   * {
-
     box-sizing: border-box;
-
     font-family: 'Prompt', sans-serif;
-
   }
-
   body {
-
     margin: 0;
-
     padding: 0;
-
     background-color: var(--bg-app);
-
     color: var(--text-main);
-
     height: 100vh;
-
     display: flex;
-
     flex-direction: column;
-
     overflow: hidden;
-
     user-select: none;
-
     transition: background-color 0.2s ease, color 0.2s ease;
-
     position: relative;
-
   }
-
-
-
+  /* วอลเปเปอร์พื้นหลัง */
   .app-wallpaper-bg {
-
     position: fixed;
-
     inset: -20px;
-
     background-size: cover;
-
     background-position: center center;
-
     background-repeat: no-repeat;
-
     z-index: 0;
-
     pointer-events: none;
-
     display: none;
-
   }
-
   .app-wallpaper-overlay {
-
     position: fixed;
-
     inset: 0;
-
     background: rgba(6, 11, 20, 0.45);
-
     z-index: 0;
-
     pointer-events: none;
-
     display: none;
-
   }
-
   body.has-wallpaper .app-wallpaper-bg,
-
   body.has-wallpaper .app-wallpaper-overlay {
-
     display: block;
-
   }
-
   body.has-wallpaper .pattern-main,
-
   body.has-wallpaper .wast-view {
-
     background: transparent;
-
     position: relative;
-
     z-index: 1;
-
   }
-
-
-
   mark.search-hl {
-
     background-color: var(--hl-bg);
-
     color: var(--hl-text);
-
     font-weight: 600;
-
     padding: 0 3px;
-
     border-radius: 3px;
-
   }
-
-
-
   .top-bar {
-
     height: 46px;
-
     background: var(--bg-elevated);
-
     border-bottom: 1px solid var(--accent-soft);
-
     box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
-
     padding: 0 14px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     gap: 12px;
-
     flex-shrink: 0;
-
     position: relative;
-
     z-index: 980;
-
   }
-
   .top-title {
-
     font-size: 14px;
-
     font-weight: 600;
-
     color: var(--accent-text);
-
     display: flex;
-
     align-items: center;
-
     gap: 8px;
-
     min-width: 0;
-
   }
-
   .top-hint {
-
     font-size: 11px;
-
     color: var(--text-muted);
-
     font-weight: 400;
-
     white-space: nowrap;
-
     overflow: hidden;
-
     text-overflow: ellipsis;
-
   }
-
   .top-actions {
-
     display: flex;
-
     align-items: center;
-
     gap: 10px;
-
     flex-shrink: 0;
-
   }
-
   .btn-top {
-
     background: var(--btn-bg);
-
     color: var(--btn-text);
-
     border: 1px solid var(--btn-border);
-
     border-radius: 6px;
-
     padding: 5px 12px;
-
     font-size: 12px;
-
     font-weight: 500;
-
     cursor: pointer;
-
     transition: all 0.18s;
-
     white-space: nowrap;
-
   }
-
   .btn-top:hover {
-
     background: var(--btn-hover-bg);
-
     border-color: var(--accent);
-
   }
-
-
-
   @keyframes wastPulseGlow {
-
     0%, 100% {
-
       box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.35), 0 0 10px rgba(0, 240, 255, 0.22);
-
       transform: translateY(0);
-
     }
-
     50% {
-
       box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.12), 0 0 16px rgba(0, 240, 255, 0.45);
-
       transform: translateY(-1px);
-
     }
-
   }
-
-
-
   .btn-top.wast-btn {
-
     position: relative;
-
     background: linear-gradient(135deg, var(--tab-active-bg), var(--badge-bg));
-
     color: var(--tab-active-text);
-
     border: 1.5px solid var(--accent);
-
     border-radius: 999px;
-
     padding: 5px 14px;
-
     margin-right: 14px;
-
     font-weight: 600;
-
     display: inline-flex;
-
     align-items: center;
-
     gap: 6px;
-
     animation: wastPulseGlow 2.4s ease-in-out infinite;
-
   }
-
   .btn-top.wast-btn::before {
-
     content: "";
-
     width: 7px;
-
     height: 7px;
-
     border-radius: 50%;
-
     background: #facc15;
-
     box-shadow: 0 0 6px #facc15;
-
     flex-shrink: 0;
-
   }
-
   .wast-btn-count {
-
     background: var(--btn-primary-bg);
-
     color: var(--btn-primary-text);
-
     font-size: 10.5px;
-
     font-weight: 600;
-
     padding: 1px 6px;
-
     border-radius: 999px;
-
     line-height: 1.3;
-
   }
-
   .btn-top.wast-btn:hover {
-
     transform: translateY(-1px) scale(1.02);
-
     border-color: var(--accent);
-
   }
-
   .btn-top.wast-btn.active {
-
     background: var(--btn-primary-bg);
-
     color: var(--btn-primary-text);
-
     border-color: var(--btn-primary-border);
-
     box-shadow: 0 0 16px var(--accent-soft);
-
   }
-
-
-
   .btn-top.tool {
-
     background: var(--btn-tool-bg);
-
     color: var(--btn-tool-text);
-
     border-color: var(--btn-tool-border);
-
     font-weight: 600;
-
   }
-
   .btn-top.cat-multiview {
-
     background: var(--btn-mv-bg);
-
     color: var(--btn-mv-text);
-
     border: 1px solid var(--btn-mv-border);
-
     font-weight: 600;
-
     opacity: 0.92;
-
   }
-
   .btn-top.cat-multiview:hover,
-
   .btn-top.cat-multiview.active {
-
     background: var(--btn-mv-active-bg);
-
     color: var(--btn-mv-active-text);
-
     border-color: var(--accent);
-
     opacity: 1;
-
   }
-
   .btn-top.cat-work {
-
     background: var(--btn-work-bg);
-
     color: var(--btn-work-text);
-
     border: 1px solid var(--btn-work-border);
-
     font-weight: 600;
-
     opacity: 0.9;
-
   }
-
   .btn-top.cat-work:hover,
-
   .btn-top.cat-work.active {
-
     background: var(--btn-work-active-bg);
-
     color: var(--btn-work-active-text);
-
     border-color: var(--accent);
-
     opacity: 1;
-
   }
-
   .btn-top.primary {
-
     background: var(--btn-primary-bg);
-
     color: var(--btn-primary-text);
-
     border-color: var(--btn-primary-border);
-
     font-weight: 600;
-
   }
-
   .btn-top.danger {
-
     background: #dc2626;
-
     color: #ffffff;
-
     border-color: #f87171;
-
     font-weight: 600;
-
   }
-
   .btn-theme-gear {
-
     width: 30px;
-
     height: 30px;
-
     padding: 0;
-
     display: inline-flex;
-
     align-items: center;
-
     justify-content: center;
-
     font-size: 14px;
-
     border-radius: 7px;
-
     background: var(--btn-bg);
-
     color: var(--accent-text);
-
     border: 1px solid var(--accent-border);
-
     cursor: pointer;
-
   }
-
-
-
   .pattern-main {
-
     flex: 1;
-
     display: flex;
-
     flex-direction: column;
-
     height: calc(100vh - 46px);
-
     width: 100%;
-
     background: var(--bg-app);
-
     overflow: hidden;
-
   }
-
   .pattern-topbar {
-
     background: var(--bg-elevated);
-
     border-bottom: 1px solid var(--accent-border);
-
     padding: 10px 18px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     gap: 12px;
-
     flex-shrink: 0;
-
     flex-wrap: wrap;
-
   }
-
   .pattern-topbar-left {
-
     display: flex;
-
     align-items: center;
-
     gap: 12px;
-
     flex-wrap: wrap;
-
     flex: 1;
-
   }
-
   .pattern-main-title {
-
     font-size: 15px;
-
     font-weight: 600;
-
     color: var(--accent-text);
-
   }
-
   .part-tabs {
-
     display: flex;
-
     align-items: center;
-
     gap: 6px;
-
     flex-wrap: wrap;
-
   }
-
   .part-tab-wrap {
-
     display: inline-flex;
-
     align-items: center;
-
     gap: 3px;
-
     background: var(--btn-bg);
-
     border: 1px solid var(--accent-border);
-
     border-radius: 6px;
-
     padding: 2px 4px 2px 10px;
-
   }
-
   .part-tab-wrap.active {
-
     background: var(--tab-active-bg);
-
     border-color: var(--tab-active-border);
-
   }
-
   .part-tab-btn {
-
     background: transparent;
-
     color: var(--text-soft);
-
     border: none;
-
     padding: 3px 4px;
-
     font-size: 12px;
-
     font-weight: 600;
-
     cursor: pointer;
-
   }
-
   .part-tab-wrap.active .part-tab-btn {
-
     color: var(--tab-active-text);
-
   }
-
   .part-tab-del {
-
     background: transparent;
-
     color: var(--text-muted);
-
     border: none;
-
     border-radius: 4px;
-
     padding: 1px 5px;
-
     font-size: 11px;
-
     font-weight: 600;
-
     cursor: pointer;
-
   }
-
   .part-tab-del:hover {
-
     background: #ef4444;
-
     color: #ffffff;
-
   }
-
   .part-add-btn {
-
     background: var(--badge-bg);
-
     color: var(--accent-text);
-
     border: 1px dashed var(--accent-border);
-
     border-radius: 6px;
-
     padding: 4px 10px;
-
     font-size: 12px;
-
     font-weight: 600;
-
     cursor: pointer;
-
   }
-
-
-
   .sync-bar {
-
     background: var(--bg-elevated);
-
     border: 1px solid var(--accent-border-subtle);
-
     border-radius: 8px;
-
     padding: 8px 12px;
-
     display: flex;
-
     align-items: center;
-
     gap: 8px;
-
     flex-wrap: wrap;
-
     font-size: 12px;
-
   }
-
   .sync-url-label,
-
   #sheetWebAppUrl {
-
     display: none !important;
-
   }
-
   .sync-status {
-
     font-size: 11.5px;
-
     color: var(--accent-text);
-
   }
-
-
-
   .part-rename-bar {
-
     display: flex;
-
     align-items: center;
-
     gap: 8px;
-
     flex-wrap: wrap;
-
     background: var(--bg-elevated);
-
     border: 1px solid var(--accent-border-subtle);
-
     border-radius: 8px;
-
     padding: 8px 12px;
-
     font-size: 12px;
-
     color: var(--text-soft);
-
   }
-
   .part-rename-input {
-
     background: var(--bg-input);
-
     border: 1px solid var(--accent-border);
-
     color: var(--text-main);
-
     border-radius: 6px;
-
     padding: 4px 10px;
-
     font-size: 12px;
-
     font-weight: 500;
-
     outline: none;
-
     min-width: 160px;
-
     user-select: text;
-
   }
-
-
-
   .pattern-body {
-
     flex: 1;
-
     overflow-y: auto;
-
     padding: 16px 18px 28px;
-
     display: flex;
-
     flex-direction: column;
-
     gap: 10px;
-
     max-width: 1280px;
-
     width: 100%;
-
     margin: 0 auto;
-
   }
-
   .pattern-composer {
-
     background: var(--bg-elevated);
-
     border: 1px solid var(--accent-border);
-
     border-radius: 10px;
-
     padding: 12px 14px;
-
     display: flex;
-
     flex-direction: column;
-
     gap: 10px;
-
     flex-shrink: 0;
-
   }
-
   .pattern-composer.collapsed {
-
     gap: 0;
-
     padding: 10px 14px;
-
   }
-
   .pattern-composer.collapsed .pattern-composer-fields {
-
     display: none;
-
   }
-
   .pattern-composer-head {
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     gap: 8px;
-
     cursor: pointer;
-
   }
-
   .pattern-composer-head-left,
-
   .pattern-composer-head-right {
-
     display: flex;
-
     align-items: center;
-
     gap: 8px;
-
   }
-
   .pattern-composer-fields {
-
     display: flex;
-
     flex-direction: column;
-
     gap: 10px;
-
     margin-top: 2px;
-
   }
-
   .pattern-part-badge {
-
     font-size: 12px;
-
     font-weight: 600;
-
     color: var(--accent-text);
-
     background: var(--badge-bg);
-
     border: 1px solid var(--badge-border);
-
     padding: 3px 10px;
-
     border-radius: 999px;
-
   }
-
   .pattern-title-input,
-
   .pattern-text-input,
-
   .wast-zone-select {
-
     background: var(--bg-input);
-
     border: 1px solid var(--btn-border);
-
     color: var(--text-main);
-
     border-radius: 6px;
-
     padding: 8px 12px;
-
     font-size: 13px;
-
     outline: none;
-
     user-select: text;
-
   }
-
   .pattern-title-input,
-
   .pattern-text-input {
-
     width: 100%;
-
   }
-
   .wast-zone-select {
-
     min-width: 170px;
-
     padding: 6px 10px;
-
     font-size: 12.5px;
-
     font-weight: 600;
-
     color: var(--accent-text);
-
   }
-
   .pattern-text-input {
-
     min-height: 82px;
-
     line-height: 1.55;
-
     resize: vertical;
-
   }
-
   .pattern-toolbar-row {
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     gap: 10px;
-
     flex-wrap: wrap;
-
   }
-
   .pattern-search-box {
-
     flex: 1;
-
     min-width: 240px;
-
     display: flex;
-
     align-items: center;
-
     gap: 8px;
-
     background: var(--bg-search);
-
     border: 1.5px solid var(--search-border);
-
     border-radius: 8px;
-
     padding: 6px 12px;
-
   }
-
   .pattern-search-badge {
-
     font-size: 11px;
-
     font-weight: 600;
-
     color: var(--search-badge-text);
-
     background: var(--search-badge-bg);
-
     padding: 2px 8px;
-
     border-radius: 5px;
-
   }
-
   .pattern-search-input {
-
     flex: 1;
-
     background: transparent;
-
     border: none;
-
     color: var(--text-main);
-
     font-size: 12.5px;
-
     outline: none;
-
     user-select: text;
-
   }
-
   .pattern-search-input::placeholder {
-
     color: var(--search-ph);
-
     opacity: 0.85;
-
   }
-
-
-
+  /* แก้การเว้นช่วงหน้าโน๊ตหลัก: เรียงชิดติดกันเป็นระเบียบ ไม่ทิ้งช่องว่างใต้การ์ดสั้น */
   .pattern-grid {
-
     column-count: 3;
-
     column-gap: 10px;
-
     column-fill: balance;
-
     align-items: start;
-
   }
-
   @media (max-width: 1024px) {
-
     .pattern-grid { column-count: 2; }
-
   }
-
   @media (max-width: 680px) {
-
     .pattern-grid { column-count: 1; }
-
   }
-
   .pattern-card {
-
     background: var(--bg-card);
-
     border: 1px solid var(--accent-border);
-
     border-radius: 10px;
-
     overflow: hidden;
-
     display: flex;
-
     flex-direction: column;
-
     break-inside: avoid;
-
     page-break-inside: avoid;
-
     margin-bottom: 10px;
-
   }
-
   .pattern-card-top {
-
     background: var(--bg-card-top);
-
     padding: 8px 12px;
-
     border-bottom: 1px solid var(--accent-border-subtle);
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     gap: 8px;
-
     cursor: pointer;
-
   }
-
   .pattern-card-title {
-
     font-size: 13.5px;
-
     font-weight: 600;
-
     color: var(--accent-heading);
-
     overflow: hidden;
-
     text-overflow: ellipsis;
-
     white-space: nowrap;
-
     flex: 1;
-
     user-select: text;
-
   }
-
   .pattern-card-btns {
-
     display: flex;
-
     align-items: center;
-
     gap: 4px;
-
     flex-shrink: 0;
-
   }
-
   .pattern-card-content {
-
     background: var(--bg-inner);
-
     padding: 10px 12px;
-
     font-size: 12.5px;
-
     color: var(--text-content);
-
     line-height: 1.55;
-
     white-space: pre-wrap;
-
     word-break: break-word;
-
     user-select: text;
-
     max-height: 520px;
-
     overflow-y: auto;
-
   }
-
   .pattern-more-dots {
-
     color: var(--text-muted);
-
     font-weight: 600;
-
   }
-
-
-
   .wast-view {
-
     display: none;
-
     flex: 1;
-
     flex-direction: column;
-
     height: calc(100vh - 46px);
-
     width: 100%;
-
     background: var(--bg-app);
-
     overflow: hidden;
-
   }
-
   .wast-view.open {
-
     display: flex;
-
   }
-
   .wast-body {
-
     flex: 1;
-
     display: flex;
-
     flex-direction: column;
-
     gap: 12px;
-
     padding: 14px 16px 18px;
-
     overflow: hidden;
-
     min-height: 0;
-
   }
-
   .wast-zones-grid {
-
     flex: 1;
-
     display: grid;
-
     grid-template-columns: repeat(5, minmax(0, 1fr));
-
     gap: 10px;
-
     min-height: 0;
-
     overflow: hidden;
-
   }
-
   @media (max-width: 1100px) {
-
     .wast-zones-grid {
-
       grid-template-columns: repeat(3, minmax(0, 1fr));
-
       overflow-y: auto;
-
     }
-
   }
-
   @media (max-width: 700px) {
-
     .wast-zones-grid {
-
       grid-template-columns: 1fr;
-
       overflow-y: auto;
-
     }
-
   }
-
   .wast-zone-col {
-
     background: var(--bg-elevated);
-
     border: 1.5px solid var(--accent-border);
-
     border-radius: 10px;
-
     display: flex;
-
     flex-direction: column;
-
     min-height: 0;
-
     overflow: hidden;
-
   }
-
   .wast-zone-header {
-
     background: var(--bg-card-top);
-
     border-bottom: 1px solid var(--accent-border);
-
     padding: 9px 12px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     gap: 8px;
-
     flex-shrink: 0;
-
   }
-
   .wast-zone-title {
-
     font-size: 14px;
-
     font-weight: 600;
-
     color: var(--accent-heading);
-
     letter-spacing: 0.4px;
-
   }
-
   .wast-zone-count {
-
     font-size: 11px;
-
     font-weight: 600;
-
     color: var(--accent-text);
-
     background: var(--badge-bg);
-
     border: 1px solid var(--badge-border);
-
     padding: 2px 8px;
-
     border-radius: 999px;
-
   }
-
   .wast-zone-list {
-
     flex: 1;
-
     overflow-y: auto;
-
     padding: 10px;
-
     display: flex;
-
     flex-direction: column;
-
     gap: 8px;
-
   }
-
   .wast-item-card {
-
     background: var(--bg-card);
-
     border: 1px solid var(--accent-border-subtle);
-
     border-radius: 8px;
-
     overflow: hidden;
-
     display: flex;
-
     flex-direction: column;
-
   }
-
   .wast-item-head {
-
     background: var(--bg-surface);
-
     padding: 7px 10px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     gap: 6px;
-
     cursor: pointer;
-
     border-bottom: 1px solid var(--accent-border-subtle);
-
   }
-
   .wast-item-title {
-
     font-size: 12.5px;
-
     font-weight: 600;
-
     color: var(--accent-heading);
-
     overflow: hidden;
-
     text-overflow: ellipsis;
-
     white-space: nowrap;
-
     flex: 1;
-
     user-select: text;
-
   }
-
   .wast-item-btns {
-
     display: flex;
-
     align-items: center;
-
     gap: 3px;
-
     flex-shrink: 0;
-
   }
-
   .wast-item-body {
-
     background: var(--bg-inner);
-
     padding: 8px 10px;
-
     font-size: 12px;
-
     color: var(--text-content);
-
     line-height: 1.55;
-
     white-space: pre-wrap;
-
     word-break: break-word;
-
     user-select: text;
-
     max-height: 320px;
-
     overflow-y: auto;
-
   }
-
-
-
   @keyframes backPillPulse {
-
     0%, 100% {
-
       box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.35), 0 0 12px rgba(0, 240, 255, 0.25);
-
     }
-
     50% {
-
       box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.14), 0 0 18px rgba(0, 240, 255, 0.45);
-
     }
-
   }
-
   .drawer-close.wast-back-btn {
-
     background: linear-gradient(135deg, #facc15, var(--btn-primary-bg));
-
     color: #06101a;
-
     border: 1.5px solid #fef08a;
-
     border-radius: 999px;
-
     padding: 6px 15px;
-
     font-size: 12.5px;
-
     font-weight: 700;
-
     display: inline-flex;
-
     align-items: center;
-
     gap: 6px;
-
     animation: backPillPulse 2.2s ease-in-out infinite;
-
     transition: transform 0.16s ease, filter 0.16s ease;
-
   }
-
   .drawer-close.wast-back-btn .back-arrow {
-
     display: inline-block;
-
     transition: transform 0.16s ease;
-
   }
-
   .drawer-close.wast-back-btn:hover {
-
     transform: translateY(-1px) scale(1.03);
-
     filter: brightness(1.05);
-
     background: linear-gradient(135deg, #fde047, var(--btn-primary-bg));
-
     color: #06101a;
-
   }
-
   .drawer-close.wast-back-btn:hover .back-arrow {
-
     transform: translateX(-3px);
-
   }
-
-
-
   .item-img-bar {
-
     background: var(--bg-inner);
-
     border-top: 1px dashed var(--accent-border-subtle);
-
     padding: 6px 10px;
-
     display: flex;
-
     flex-direction: column;
-
     gap: 6px;
-
   }
-
   .item-img-actions {
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     gap: 6px;
-
   }
-
   .item-img-thumbs {
-
     display: grid;
-
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 8px;
-
     padding-top: 2px;
-
     width: 100%;
-
   }
-
   .item-img-thumb-btn {
-
     width: 100%;
-
     position: relative;
-
     background: var(--bg-surface);
-
     border: 1px solid var(--accent-border);
-
     border-radius: 8px;
-
     padding: 4px;
-
     cursor: pointer;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     transition: transform 0.12s ease, border-color 0.12s ease;
-
   }
-
   .item-img-thumb-btn:hover {
-
     transform: translateY(-1px);
-
     border-color: var(--accent);
-
   }
-
   .item-img-thumb-btn.copied {
-
     border-color: #22c55e;
-
     box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
-
   }
-
   .item-img-thumb {
-
     width: 100%;
-
     height: 118px;
-
     max-width: none;
-
     object-fit: cover;
-
     border-radius: 6px;
-
     display: block;
-
   }
-
   .item-img-status {
-
     font-size: 11px;
-
     color: var(--accent-text);
-
   }
-
-
-
   .edit-images-section {
-
     display: none;
-
     margin-top: 12px;
-
   }
-
   .edit-images-head {
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     gap: 8px;
-
     margin-bottom: 6px;
-
   }
-
   .edit-images-grid {
-
     display: grid;
-
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 8px;
-
     max-height: 220px;
-
     overflow-y: auto;
-
     padding: 6px;
-
     background: var(--bg-input);
-
     border: 1px solid var(--accent-border);
-
     border-radius: 8px;
-
   }
-
   .edit-img-card {
-
     position: relative;
-
     background: var(--bg-surface);
-
     border: 1px solid var(--accent-border);
-
     border-radius: 8px;
-
     padding: 4px;
-
   }
-
   .edit-img-preview {
-
     width: 100%;
-
     height: 92px;
-
     object-fit: cover;
-
     border-radius: 6px;
-
     display: block;
-
   }
-
   .edit-img-remove-btn {
-
     position: absolute;
-
     top: 8px;
-
     right: 8px;
-
     background: #ef4444;
-
     color: #ffffff;
-
     border: none;
-
     border-radius: 999px;
-
     padding: 2px 8px;
-
     font-size: 11px;
-
     font-weight: 700;
-
     cursor: pointer;
-
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-
   }
-
   .edit-img-remove-btn:hover {
-
     background: #dc2626;
-
   }
-
-
-
   .multiview-drawer {
-
     display: none;
-
     position: fixed;
-
     top: 46px;
-
     left: 0;
-
     right: 0;
-
     height: calc(100vh - 46px);
-
     background: var(--bg-app);
-
     border-bottom: 2px solid var(--accent);
-
     box-shadow: 0 10px 32px var(--drawer-shadow);
-
     z-index: 970;
-
     flex-direction: column;
-
     overflow: hidden;
-
   }
-
   .multiview-drawer.open { display: flex; }
-
   .multiview-drawer.collapsed {
-
     height: auto;
-
     border-radius: 0 0 12px 12px;
-
   }
-
   .multiview-drawer.collapsed .multiview-toolbar,
-
   .multiview-drawer.collapsed .split-container { display: none; }
-
   .multiview-toolbar {
-
     background: var(--bg-surface);
-
     border-bottom: 1px solid var(--accent-soft);
-
     padding: 6px 14px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     gap: 10px;
-
     flex-wrap: wrap;
-
   }
-
   .multiview-subhint { font-size: 11.5px; color: var(--accent-text); }
-
   .multiview-ctrl-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-
-
   .split-container {
-
     flex: 1;
-
     display: flex;
-
     flex-direction: row;
-
     padding: 6px;
-
     width: 100%;
-
     min-height: 0;
-
     overflow: hidden;
-
   }
-
   .web-card {
-
     background: var(--bg-card);
-
     border: 1.5px solid var(--card-neon-border);
-
     box-shadow: 0 0 12px var(--card-neon-glow);
-
     border-radius: 10px;
-
     display: flex;
-
     flex-direction: column;
-
     overflow: hidden;
-
     min-width: 140px;
-
   }
-
   .resizer {
-
     width: 8px;
-
     cursor: col-resize;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     flex-shrink: 0;
-
   }
-
   .resizer::after {
-
     content: "";
-
     width: 3px;
-
     height: 36px;
-
     background: var(--accent-soft);
-
     border-radius: 3px;
-
   }
-
   .resizer:hover::after,
-
   .resizer.dragging::after {
-
     background: var(--accent);
-
     height: 60px;
-
     width: 4px;
-
   }
-
   .card-header {
-
     background: var(--bg-surface);
-
     padding: 6px 8px;
-
     border-bottom: 1px solid var(--accent-soft);
-
     display: flex;
-
     align-items: center;
-
     gap: 5px;
-
   }
-
   .badge-num {
-
     background: var(--accent);
-
     color: var(--btn-primary-text);
-
     font-size: 11px;
-
     font-weight: 600;
-
     width: 19px;
-
     height: 19px;
-
     border-radius: 50%;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     flex-shrink: 0;
-
   }
-
   .site-name {
-
     font-size: 12px;
-
     font-weight: 600;
-
     color: var(--text-main);
-
     white-space: nowrap;
-
     overflow: hidden;
-
     text-overflow: ellipsis;
-
     flex: 1;
-
   }
-
   .btn-card {
-
     background: var(--btn-bg);
-
     color: var(--accent-text);
-
     border: 1px solid var(--accent-border);
-
     border-radius: 5px;
-
     padding: 4px 8px;
-
     font-size: 11px;
-
     font-weight: 600;
-
     cursor: pointer;
-
     display: inline-flex;
-
     align-items: center;
-
     gap: 4px;
-
   }
-
   .iframe-container {
-
     flex: 1;
-
     background: var(--bg-inner);
-
     position: relative;
-
   }
-
   iframe { width: 100%; height: 100%; border: none; display: block; }
-
   .iframe-shield {
-
     display: none;
-
     position: absolute;
-
     inset: 0;
-
     z-index: 20;
-
     cursor: col-resize;
-
   }
-
   .card-footer {
-
     background: var(--bg-inner);
-
     border-top: 1px solid var(--accent-border-subtle);
-
     padding: 4px 8px;
-
     font-size: 11px;
-
     color: var(--footer-text);
-
     white-space: nowrap;
-
     overflow: hidden;
-
     text-overflow: ellipsis;
-
   }
-
-
-
   .modal-bg {
-
     display: none;
-
     position: fixed;
-
     inset: 0;
-
     background: var(--modal-backdrop);
-
     z-index: 1020;
-
     align-items: center;
-
     justify-content: center;
-
   }
-
   .modal-box {
-
     background: var(--modal-bg);
-
     border: 1px solid var(--accent);
-
     box-shadow: 0 12px 32px var(--drawer-shadow);
-
     border-radius: 12px;
-
     width: 92%;
-
     max-width: 540px;
-
     padding: 20px;
-
     color: var(--text-main);
-
     max-height: 90vh;
-
     overflow-y: auto;
-
   }
-
   .confirm-box { max-width: 460px; }
-
   .confirm-desc { font-size: 12.5px; color: var(--text-soft); line-height: 1.55; margin-bottom: 10px; }
-
   .confirm-preview {
-
     background: var(--bg-input);
-
     border: 1px solid var(--accent-border);
-
     border-radius: 8px;
-
     padding: 8px 10px;
-
     font-size: 12px;
-
     color: var(--text-content);
-
     white-space: nowrap;
-
     overflow: hidden;
-
     text-overflow: ellipsis;
-
   }
-
   .modal-title { font-size: 15px; font-weight: 600; color: var(--accent-text); margin-bottom: 14px; }
-
   .confirm-title { color: #ef4444; margin-bottom: 8px; }
-
   .theme-list { display: flex; flex-direction: column; gap: 7px; }
-
   .theme-option {
-
     width: 100%;
-
     text-align: left;
-
     background: var(--bg-surface);
-
     border: 1.5px solid var(--accent-border);
-
     border-radius: 10px;
-
     padding: 9px 12px;
-
     cursor: pointer;
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     gap: 10px;
-
     color: var(--text-main);
-
   }
-
   .theme-option.active { border-color: var(--accent); background: var(--badge-bg); }
-
   .theme-opt-name { font-size: 12.5px; font-weight: 600; }
-
   .theme-opt-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
-
   .theme-swatches { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-
   .theme-swatch { width: 17px; height: 17px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.45); }
-
-
-
+  /* ส่วนตั้งค่าวอลเปเปอร์ */
   .wp-settings-box {
-
     margin-top: 14px;
-
     padding-top: 14px;
-
     border-top: 1px dashed var(--accent-border);
-
     display: flex;
-
     flex-direction: column;
-
     gap: 10px;
-
   }
-
   .wp-row {
-
     display: flex;
-
     align-items: center;
-
     gap: 8px;
-
     flex-wrap: wrap;
-
   }
-
   .wp-slider-row {
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     gap: 10px;
-
     font-size: 12px;
-
     color: var(--text-soft);
-
   }
-
   .wp-slider-row input[type="range"] {
-
     flex: 1;
-
     accent-color: var(--accent);
-
     cursor: pointer;
-
   }
-
   .wp-val {
-
     width: 42px;
-
     text-align: right;
-
     color: var(--accent-text);
-
     font-weight: 600;
-
     font-size: 11.5px;
-
   }
-
-
-
+  /* หน้าต่างครอปภาพ 16:9 */
   .crop-stage-wrap {
-
     width: 100%;
-
     aspect-ratio: 16 / 9;
-
     background: #000000;
-
     border: 2px solid var(--accent);
-
     border-radius: 8px;
-
     overflow: hidden;
-
     position: relative;
-
     cursor: grab;
-
     touch-action: none;
-
     margin-bottom: 10px;
-
   }
-
   .crop-stage-wrap:active {
-
     cursor: grabbing;
-
   }
-
   .crop-canvas {
-
     width: 100%;
-
     height: 100%;
-
     display: block;
-
   }
-
   .crop-hint {
-
     font-size: 11.5px;
-
     color: var(--text-muted);
-
     margin-bottom: 8px;
-
     text-align: center;
-
   }
-
-
-
   .edit-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-
   .edit-num { color: var(--accent-text); font-size: 12px; font-weight: 600; width: 18px; }
-
   .edit-row input {
-
     background: var(--bg-input);
-
     border: 1px solid var(--accent-border);
-
     color: var(--text-main);
-
     padding: 8px 10px;
-
     border-radius: 6px;
-
     font-size: 13px;
-
   }
-
   .edit-row input.name-in { width: 32%; }
-
   .edit-row input.url-in { width: 68%; }
-
   .modal-label { display: block; font-size: 12px; color: var(--accent-text); margin-bottom: 5px; }
-
   .modal-input {
-
     width: 100%;
-
     background: var(--bg-input);
-
     border: 1px solid var(--accent-border);
-
     color: var(--text-main);
-
     padding: 8px 10px;
-
     border-radius: 6px;
-
     font-size: 13px;
-
     outline: none;
-
     margin-bottom: 12px;
-
   }
-
   .edit-date-wrap { display: none; margin-bottom: 12px; }
-
   .edit-date-wrap.visible { display: block; }
-
   .edit-date-row { display: flex; align-items: center; gap: 8px; }
-
   .edit-date-row .modal-input { margin-bottom: 0; flex: 1; }
-
   .modal-textarea {
-
     width: 100%;
-
     min-height: 110px;
-
     background: var(--bg-input);
-
     border: 1px solid var(--accent-border);
-
     color: var(--text-main);
-
     padding: 8px 10px;
-
     border-radius: 6px;
-
     font-size: 13px;
-
     line-height: 1.5;
-
     resize: vertical;
-
     outline: none;
-
   }
-
   .modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-
-
-
   .checker-drawer {
-
     display: none;
-
     position: fixed;
-
     top: 46px;
-
     right: 0;
-
     width: 470px;
-
     max-width: 100vw;
-
     height: calc(100vh - 46px);
-
     background: var(--bg-elevated);
-
     border-left: 2px solid var(--accent);
-
     box-shadow: -8px 0 28px var(--drawer-shadow);
-
     z-index: 950;
-
     flex-direction: column;
-
   }
-
   .checker-drawer.open { display: flex; }
-
-
-
-  /* ขยายความกว้างโน๊ตหน้างานขึ้น 1/2 จากเดิม (700px -> 1050px) */
-
   .note-drawer {
-
     display: none;
-
     position: fixed;
-
     top: 46px;
-
     right: 0;
-
     width: 1050px;
-
     max-width: 96vw;
-
     height: calc(100vh - 46px);
-
     background: var(--bg-elevated);
-
     color: var(--text-main);
-
     border-left: 2px solid var(--accent);
-
     box-shadow: -8px 0 28px var(--drawer-shadow);
-
     z-index: 960;
-
     flex-direction: column;
-
   }
-
   .note-drawer.open { display: flex; }
-
   .note-drawer.collapsed { height: auto; border-bottom: 2px solid var(--accent); border-radius: 0 0 0 12px; }
-
   .note-drawer.collapsed .note-toolbar,
-
   .note-drawer.collapsed .note-list { display: none; }
-
   .drawer-header {
-
     background: var(--bg-surface);
-
     color: var(--text-main);
-
     border-bottom: 1px solid var(--accent-soft);
-
     padding: 10px 14px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     font-size: 13px;
-
     font-weight: 600;
-
   }
-
   .note-header-actions { display: flex; align-items: center; gap: 8px; }
-
   .drawer-close {
-
     background: var(--btn-bg);
-
     color: var(--btn-text);
-
     border: 1px solid var(--btn-border);
-
     border-radius: 6px;
-
     padding: 4px 10px;
-
     font-size: 12px;
-
     cursor: pointer;
-
   }
-
   .drawer-close:hover { background: #ef4444; color: #ffffff; }
-
   .drawer-body { flex: 1; width: 100%; height: 100%; }
-
   .note-toolbar {
-
     padding: 10px 14px;
-
     background: var(--bg-surface);
-
     border-bottom: 1px solid var(--accent-soft);
-
     display: flex;
-
     flex-direction: column;
-
     gap: 8px;
-
   }
-
   .note-search-input,
-
   .note-title-input,
-
   .note-content-input {
-
     width: 100%;
-
     background: var(--bg-input);
-
     border: 1px solid var(--accent-border);
-
     color: var(--text-main);
-
     border-radius: 6px;
-
     padding: 7px 10px;
-
     font-size: 12.5px;
-
     outline: none;
-
     user-select: text;
-
   }
-
   .note-search-input { background: var(--bg-note-search); border: 1.5px solid var(--accent); font-size: 12px; }
-
   .note-content-input { min-height: 76px; max-height: 180px; resize: vertical; }
-
   .note-bulk-btns { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--accent-text); }
-
   .note-list { flex: 1; overflow-y: auto; padding: 10px 14px 16px; display: flex; flex-direction: column; gap: 8px; }
-
   .note-item { background: var(--bg-card); border: 1px solid var(--accent-border); border-radius: 8px; overflow: hidden; }
-
-  /* ให้หัวข้อโน๊ตยาวๆ ตัดขึ้นบรรทัดใหม่ได้ เห็นครบทุกคำ */
-
   .note-item-head {
-
     background: var(--bg-card-top);
-
     padding: 7px 12px;
-
     display: flex;
-
     align-items: flex-start;
-
     justify-content: space-between;
-
     gap: 8px;
-
     cursor: pointer;
-
   }
-
   .note-item-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-
   .note-item-title-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; row-gap: 4px; min-width: 0; }
-
-  .note-item-title {
-
-    font-size: 12.5px;
-
-    font-weight: 600;
-
-    white-space: normal;
-
-    overflow: visible;
-
-    text-overflow: unset;
-
-    word-break: break-word;
-
-    line-height: 1.4;
-
-    flex: 1 1 auto;
-
-  }
-
+  .note-item-title { font-size: 12.5px; font-weight: 600; white-space: normal; overflow: visible; text-overflow: unset; word-break: break-word; line-height: 1.4; flex: 1 1 auto; }
   .note-item-date {
-
     font-size: 10.5px;
-
     color: var(--date-text);
-
     background: var(--date-bg);
-
     border: 1px solid var(--date-border);
-
     border-radius: 4px;
-
     padding: 1px 6px;
-
     white-space: nowrap;
-
   }
-
   .note-item-preview { font-size: 11.5px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-  .note-item-btns { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-
+  .note-item-btns { display: flex; align-items: center; gap: 4px; }
   .note-mini-btn {
-
     background: var(--btn-bg);
-
     color: var(--btn-text);
-
     border: 1px solid var(--btn-border);
-
     border-radius: 5px;
-
     padding: 3px 8px;
-
     font-size: 11px;
-
     cursor: pointer;
-
   }
-
   .note-mini-btn.copy-btn { background: var(--copy-bg); color: var(--copy-text); border-color: var(--copy-border); font-weight: 600; }
-
   .note-mini-btn.copied { background: #22c55e; color: #04101c; border-color: #22c55e; font-weight: 600; }
-
   .note-mini-btn.del:hover { background: #ef4444; color: #ffffff; }
-
   .note-item-body {
-
     padding: 10px 12px;
-
     font-size: 12.5px;
-
     color: var(--text-content);
-
     line-height: 1.6;
-
     white-space: pre-wrap;
-
     word-break: break-word;
-
     max-height: 520px;
-
     overflow-y: auto;
-
     border-top: 1px solid var(--accent-border-subtle);
-
     background: var(--bg-inner);
-
     user-select: text;
-
   }
-
   .note-item.folded .note-item-body { display: none; }
-
   .note-empty { text-align: center; color: var(--text-muted); font-size: 12px; padding: 24px 10px; }
-
 </style>
-
 </head>
-
 <body data-theme="cyber">
-
-
-
   <div class="app-wallpaper-bg" id="appWallpaperBg"></div>
-
   <div class="app-wallpaper-overlay" id="appWallpaperOverlay"></div>
-
-
-
   <div class="top-bar">
-
     <div class="top-title">
-
       📋 Patternใช้งาน
-
       <span class="top-hint">• เชื่อม Google Sheets & Drive</span>
-
     </div>
-
     <div class="top-actions">
-
       <button class="btn-top wast-btn" id="topBtnWast" onclick="toggleWastView()">
-
         <span>⚡ แพทเทิร์น WAST</span>
-
         <span class="wast-btn-count" id="topWastCountBadge">0</span>
-
       </button>
-
       <button class="btn-top tool" onclick="toggleChecker()">⏱️ เช็ก 90 วัน</button>
-
       <button class="btn-top cat-multiview" id="topBtnMultiView" onclick="toggleMultiViewDrawer()">🖥️ มัลติวิว 5 ช่อง</button>
-
       <button class="btn-top cat-work" id="topBtnWork" onclick="toggleWorkDrawer()">โน๊ตหน้างาน</button>
-
       <button type="button" class="btn-theme-gear" onclick="openThemeModal()" title="เปลี่ยนโทนสีและวอลเปเปอร์">⚙️</button>
-
     </div>
-
   </div>
-
-
-
   <div class="pattern-main" id="patternMain">
-
     <div class="pattern-topbar">
-
       <div class="pattern-topbar-left">
-
         <div class="pattern-main-title">📋 Patternใช้งาน</div>
-
         <div class="part-tabs" id="partTabsContainer"></div>
-
         <button type="button" class="part-add-btn" onclick="openAddPartModal()">+ เพิ่ม PART</button>
-
       </div>
-
     </div>
-
-
-
     <div class="pattern-body">
-
       <div class="sync-bar">
-
         <span class="sync-url-label" style="color: var(--accent-text); font-weight: 600;">Google Sheets Web App URL:</span>
-
         <input type="hidden" class="sync-url-input" id="sheetWebAppUrl" value="https://script.google.com/macros/s/AKfycbxaSdTp07coCKFNgsUfLOOSm7D3w_KNHHQ16aR0FacQoOgtAvKF0Rgqniigb4Hv5vf3/exec" onchange="saveSheetUrl()">
-
         <button type="button" class="note-mini-btn" onclick="pullFromSheet()">⬇ ดึงจากชีต</button>
-
         <button type="button" class="note-mini-btn copy-btn" onclick="pushToSheet()">⬆ บันทึกลงชีต</button>
-
         <span class="sync-status" id="syncStatusText">พร้อมเชื่อมชีตและ Drive</span>
-
       </div>
-
-
-
       <div class="part-rename-bar">
-
         <span style="color: var(--accent-text); font-weight: 600;">เปลี่ยนชื่อ PART ที่เลือก:</span>
-
         <input type="text" class="part-rename-input" id="renamePartInput" placeholder="ตั้งชื่อ PART ใหม่..." onkeydown="if(event.key==='Enter'){renameCurrentPart();}">
-
         <button type="button" class="note-mini-btn copy-btn" onclick="renameCurrentPart()">บันทึกชื่อ PART</button>
-
         <span id="partLockedHint" style="font-size: 11px; color: var(--text-muted);"></span>
-
       </div>
-
-
-
       <div class="pattern-composer collapsed" id="patternComposer">
-
         <div class="pattern-composer-head" onclick="togglePatternComposer()">
-
           <div class="pattern-composer-head-left">
-
             <span class="pattern-part-badge" id="patternPartBadge">กำลังใช้งาน: PART1</span>
-
             <span style="font-size: 12px; color: var(--text-soft);">เพิ่ม Pattern ใหม่ (ต่อท้ายรายการเดิม)</span>
-
           </div>
-
           <div class="pattern-composer-head-right">
-
             <span id="patternCountLabel" style="font-size: 12px; color: var(--accent-text);">0 รายการ</span>
-
             <button type="button" class="note-mini-btn" id="toggleComposerBtn" onclick="togglePatternComposer(event)">+เพิ่ม</button>
-
           </div>
-
         </div>
-
         <div class="pattern-composer-fields">
-
           <input type="text" class="pattern-title-input" id="patternTitleInput" placeholder="หัวข้อของโน๊ต / Pattern...">
-
           <textarea class="pattern-text-input" id="patternContentInput" placeholder="ข้อความที่จะโน๊ต..."></textarea>
-
           <div style="display:flex; justify-content:flex-end;">
-
             <button type="button" class="btn-top cat-multiview active" onclick="addPatternItem()">+ บันทึก Pattern</button>
-
           </div>
-
         </div>
-
       </div>
-
-
-
       <div class="pattern-toolbar-row">
-
         <div class="pattern-search-box">
-
           <span class="pattern-search-badge">ค้นหา</span>
-
           <input type="text" class="pattern-search-input" id="patternSearchInput" oninput="renderPatternList()" placeholder="ค้นหาจากข้อความหรือหัวข้อ...">
-
         </div>
-
         <div style="display:flex; gap:6px;">
-
           <button class="note-mini-btn" onclick="setAllPatternFolded(true)">พับทั้งหมด</button>
-
           <button class="note-mini-btn" onclick="setAllPatternFolded(false)">กางทั้งหมด</button>
-
         </div>
-
       </div>
-
-
-
       <div class="pattern-grid" id="patternList"></div>
-
     </div>
-
   </div>
-
-
-
   <div class="wast-view" id="wastView">
-
     <div class="pattern-topbar">
-
       <div class="pattern-topbar-left">
-
         <div class="pattern-main-title">⚡ แพทเทิร์น WAST — 5 โซน (168 / 123 / 888 / 007 / WIN)</div>
-
       </div>
-
       <div style="display:flex; align-items:center; gap:8px;">
-
         <button type="button" class="drawer-close wast-back-btn" onclick="closeWastView()"><span class="back-arrow">←</span> กลับหน้า Patternหลัก</button>
-
       </div>
-
     </div>
-
-
-
     <div class="wast-body">
-
       <div class="pattern-composer" id="wastComposer">
-
         <div class="pattern-composer-head" onclick="toggleWastComposer()">
-
           <div class="pattern-composer-head-left">
-
             <span class="pattern-part-badge">เพิ่มแพทเทิร์นลงโซน WAST</span>
-
             <span style="font-size: 12px; color: var(--text-soft);">เลือกช่องปลายทางก่อนบันทึก • อันเก่าอยู่บน อันใหม่ต่อท้าย</span>
-
           </div>
-
           <div class="pattern-composer-head-right">
-
             <span id="wastTotalCountLabel" style="font-size: 12px; color: var(--accent-text);">รวม 0 รายการ</span>
-
             <button type="button" class="note-mini-btn" id="toggleWastComposerBtn" onclick="toggleWastComposer(event)">พับ</button>
-
           </div>
-
         </div>
-
         <div class="pattern-composer-fields">
-
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-
             <label style="font-size:12px; color:var(--accent-text); font-weight:600;">เลือกช่อง:</label>
-
             <select class="wast-zone-select" id="wastZoneSelect">
-
               <option value="168">1. 168</option>
-
               <option value="123">2. 123</option>
-
               <option value="888">3. 888</option>
-
               <option value="007">4. 007</option>
-
               <option value="WIN">5. WIN</option>
-
             </select>
-
             <input type="text" class="pattern-title-input" style="flex:1; min-width:220px;" id="wastTitleInput" placeholder="หัวข้อแพทเทิร์น...">
-
           </div>
-
           <textarea class="pattern-text-input" id="wastContentInput" placeholder="ข้อความแพทเทิร์น..."></textarea>
-
           <div style="display:flex; justify-content:flex-end;">
-
             <button type="button" class="btn-top primary" onclick="addWastItem()">+ เพิ่มลงช่องที่เลือก</button>
-
           </div>
-
         </div>
-
       </div>
-
-
-
       <div class="pattern-toolbar-row">
-
         <div class="pattern-search-box">
-
           <span class="pattern-search-badge">ค้นหา WAST</span>
-
           <input type="text" class="pattern-search-input" id="wastSearchInput" oninput="renderWastZones()" placeholder="ค้นหาหัวข้อหรือข้อความในทั้ง 5 โซน...">
-
         </div>
-
         <div style="display:flex; gap:6px;">
-
           <button class="note-mini-btn" onclick="setAllWastFolded(true)">พับทั้งหมด</button>
-
           <button class="note-mini-btn" onclick="setAllWastFolded(false)">กางทั้งหมด</button>
-
         </div>
-
       </div>
-
-
-
       <div class="wast-zones-grid" id="wastZonesGrid"></div>
-
     </div>
-
   </div>
-
-
-
   <div class="multiview-drawer" id="multiviewDrawer">
-
     <div class="multiview-toolbar">
-
       <div class="multiview-subhint">🖥️ ลากเส้นคั่นระหว่างช่องเพื่อปรับขนาดได้</div>
-
       <div class="multiview-ctrl-btns">
-
         <button class="btn-top" onclick="resetWidths()">↔️ รีเซ็ตขนาดช่อง</button>
-
         <button class="btn-top" onclick="openSettings()">⚙️ ตั้งค่าลิงก์เว็บ</button>
-
         <button class="btn-top primary" onclick="refreshAll()">🔄 รีเฟรชทั้งหมด</button>
-
         <button class="drawer-close" id="collapseMultiViewBtn" onclick="toggleCollapseMultiViewDrawer()">พับเก็บ</button>
-
         <button class="drawer-close" onclick="closeMultiViewDrawer()">✕ ปิด</button>
-
       </div>
-
     </div>
-
     <div class="split-container" id="splitContainer"></div>
-
   </div>
-
-
-
+  <!-- หน้าต่างเลือกโทนสี + ตั้งค่าวอลเปเปอร์ -->
   <div class="modal-bg" id="themeModal">
-
     <div class="modal-box">
-
       <div class="modal-title">🎨 เลือกโทนสีและวอลเปเปอร์</div>
-
       <div class="theme-list" id="themeListContainer"></div>
-
-
-
       <div class="wp-settings-box">
-
         <div style="font-size:13px; font-weight:600; color:var(--accent-text);">🖼️ วอลเปเปอร์พื้นหลัง (Wallpaper)</div>
-
         <div class="wp-row">
-
           <input type="text" class="modal-input" id="wpUrlInput" style="margin-bottom:0; flex:1; min-width:180px;" placeholder="วางลิงก์รูปภาพ (https://...)">
-
           <button type="button" class="btn-top primary" onclick="applyWallpaperFromUrl()">ใช้ลิงก์</button>
-
         </div>
-
         <div class="wp-row">
-
           <button type="button" class="btn-top cat-multiview" onclick="triggerWallpaperFileUpload()">📁 อัปโหลด & ครอปภาพ (16:9)</button>
-
           <button type="button" class="btn-top danger" onclick="clearWallpaper()">ล้างวอลเปเปอร์</button>
-
         </div>
-
         <div class="wp-slider-row">
-
           <span>ความมืดพื้นหลัง (Overlay)</span>
-
           <input type="range" id="wpOverlayRange" min="0" max="90" value="45" oninput="updateWallpaperStyle()">
-
           <span class="wp-val" id="wpOverlayVal">45%</span>
-
         </div>
-
         <div class="wp-slider-row">
-
           <span>ความเบลอ (Blur)</span>
-
           <input type="range" id="wpBlurRange" min="0" max="20" value="0" oninput="updateWallpaperStyle()">
-
           <span class="wp-val" id="wpBlurVal">0px</span>
-
         </div>
-
       </div>
-
-
-
       <div class="modal-btns">
-
         <button class="btn-top" onclick="closeThemeModal()">ปิด</button>
-
       </div>
-
     </div>
-
   </div>
-
-
-
+  <!-- หน้าต่างย่อ/ครอปภาพวอลเปเปอร์ 16:9 -->
   <div class="modal-bg" id="wpCropModal">
-
     <div class="modal-box" style="max-width: 600px;">
-
       <div class="modal-title">✂️ จัดตำแหน่ง & ซูมภาพพื้นหลัง (16:9)</div>
-
       <div class="crop-hint">ลากเมาส์หรือใช้นิ้วเลื่อนภาพให้อยู่ในกรอบ แล้วกดบันทึก</div>
-
       <div class="crop-stage-wrap" id="cropStageWrap">
-
         <canvas class="crop-canvas" id="wpCropCanvas" width="1280" height="720"></canvas>
-
       </div>
-
       <div class="wp-slider-row">
-
         <span>🔍 ซูมภาพ (Zoom)</span>
-
         <input type="range" id="wpCropZoom" min="100" max="300" value="100" oninput="onCropZoomChange()">
-
         <span class="wp-val" id="wpCropZoomVal">100%</span>
-
       </div>
-
       <div class="modal-btns">
-
         <button type="button" class="btn-top" onclick="closeWpCropModal()">ยกเลิก</button>
-
         <button type="button" class="btn-top primary" onclick="saveCroppedWallpaper()">บันทึกวอลเปเปอร์นี้</button>
-
       </div>
-
     </div>
-
   </div>
-
-
-
   <div class="modal-bg" id="addPartModal">
-
     <div class="modal-box confirm-box">
-
       <div class="modal-title" style="margin-bottom:10px;">+ เพิ่ม PART ใหม่</div>
-
       <label class="modal-label">ชื่อ PART</label>
-
       <input type="text" class="modal-input" id="newPartNameInput" placeholder="เช่น PART4 หรือ ชื่อหมวดหมู่..." onkeydown="if(event.key==='Enter'){confirmAddPart();}">
-
       <div class="modal-btns">
-
         <button class="btn-top" onclick="closeAddPartModal()">ยกเลิก</button>
-
         <button class="btn-top cat-multiview active" onclick="confirmAddPart()">เพิ่ม PART</button>
-
       </div>
-
     </div>
-
   </div>
-
-
-
   <div class="note-drawer" id="noteDrawer">
-
     <div class="drawer-header">
-
       <span>📝 โน๊ตหน้างาน</span>
-
       <div class="note-header-actions">
-
         <button class="drawer-close" id="collapseNoteBtn" onclick="toggleCollapseNoteDrawer()">พับเก็บ</button>
-
         <button class="drawer-close" onclick="closeWorkDrawer()">✕ ปิด</button>
-
       </div>
-
     </div>
-
     <div class="note-toolbar">
-
       <input type="text" class="note-search-input" id="noteSearchInput" oninput="renderWorkNotes()" placeholder="🔎 ค้นหาจากข้อความ หัวข้อ หรือวันที่...">
-
       <div class="note-bulk-btns">
-
         <span id="noteCountLabel">0 รายการ</span>
-
         <div style="display:flex; gap:4px;">
-
           <button class="note-mini-btn" onclick="setAllWorkNotesFolded(true)">พับทั้งหมด</button>
-
           <button class="note-mini-btn" onclick="setAllWorkNotesFolded(false)">กางทั้งหมด</button>
-
         </div>
-
       </div>
-
       <input type="text" class="note-title-input" id="noteTitleInput" placeholder="หัวข้อของโน๊ตหน้างาน...">
-
       <textarea class="note-content-input" id="noteContentInput" placeholder="ข้อความที่จะโน๊ต..."></textarea>
-
       <div style="display:flex; justify-content:flex-end;">
-
         <button class="btn-top primary" onclick="addWorkNote()">+ เพิ่มโน๊ตหน้างาน</button>
-
       </div>
-
     </div>
-
     <div class="note-list" id="noteList"></div>
-
   </div>
-
-
-
   <div class="checker-drawer" id="checkerDrawer">
-
     <div class="drawer-header">
-
       <span>⏱️ เช็ก 90 วัน — ตัวตรวจสอบสถานะเคลื่อนไหว</span>
-
       <button class="drawer-close" onclick="toggleChecker()">✕ ปิด</button>
-
     </div>
-
     <div class="drawer-body">
-
       <iframe id="checkerFrame" src="https://tontawantest.github.io/check-bank-90days/"></iframe>
-
     </div>
-
   </div>
-
-
-
   <div class="modal-bg" id="editItemModal">
-
     <div class="modal-box">
-
       <div class="modal-title" id="editItemModalTitle">✏️ แก้ไขรายการ</div>
-
       <label class="modal-label">หัวข้อ</label>
-
       <input type="text" class="modal-input" id="editItemTitleInput" placeholder="กรอกหัวข้อ...">
-
       <div class="edit-date-wrap" id="editDateWrap">
-
         <label class="modal-label">วันที่บันทึก</label>
-
         <div class="edit-date-row">
-
           <input type="text" class="modal-input" id="editItemDateInput" placeholder="เช่น 17/12/2026 09:05">
-
           <button type="button" class="note-mini-btn" onclick="setEditDateNow()">เวลาปัจจุบัน</button>
-
         </div>
-
       </div>
-
       <label class="modal-label">ข้อความ</label>
-
       <textarea class="modal-textarea" id="editItemContentInput" placeholder="กรอกข้อความ..."></textarea>
-
-
-
       <div class="edit-images-section" id="editImagesSection">
-
         <div class="edit-images-head">
-
           <label class="modal-label" style="margin-bottom:0;" id="editImagesLabel">รูปภาพในรายการนี้</label>
-
           <button type="button" class="note-mini-btn del" id="editClearAllImagesBtn" onclick="clearAllDraftEditImages()">ลบรูปทั้งหมด</button>
-
         </div>
-
         <div class="edit-images-grid" id="editImagesList"></div>
-
       </div>
-
-
-
       <div class="modal-btns">
-
         <button class="btn-top" onclick="closeEditItemModal()">ยกเลิก</button>
-
         <button class="btn-top primary" onclick="saveEditItem()">บันทึกการแก้ไข</button>
-
       </div>
-
     </div>
-
   </div>
-
-
-
   <div class="modal-bg" id="deleteConfirmModal">
-
     <div class="modal-box confirm-box">
-
       <div class="modal-title confirm-title" id="deleteConfirmTitle">⚠️ ยืนยันการลบ</div>
-
       <div class="confirm-desc" id="deleteConfirmDesc">ต้องการลบรายการนี้จริงหรือเปล่า? เมื่อลบแล้วจะกู้คืนไม่ได้นะ</div>
-
       <div class="confirm-preview" id="deleteConfirmPreview"></div>
-
       <div class="modal-btns">
-
         <button class="btn-top" onclick="closeDeleteConfirm()">ยกเลิก</button>
-
         <button class="btn-top danger" id="deleteConfirmBtn" onclick="confirmDeleteItem()">ยืนยันลบ</button>
-
       </div>
-
     </div>
-
   </div>
-
-
-
   <div class="modal-bg" id="settingsModal">
-
     <div class="modal-box">
-
       <div class="modal-title">⚙️ แก้ไขรายชื่อและลิงก์หน้าเว็บ (ทั้ง 5 ช่อง)</div>
-
       <div id="editFields"></div>
-
       <div class="modal-btns">
-
         <button class="btn-top" onclick="resetDefault()">คืนค่าเริ่มต้น</button>
-
         <button class="btn-top" onclick="closeSettings()">ยกเลิก</button>
-
         <button class="btn-top primary" onclick="saveSettings()">บันทึกการตั้งค่า</button>
-
       </div>
-
     </div>
-
   </div>
-
-
-
   <input type="file" id="hubImageFileInput" accept="image/*" multiple style="display:none;" onchange="onHubImageFilesSelected(event)">
-
   <input type="file" id="wpFileInput" accept="image/*" style="display:none;" onchange="onWallpaperFileSelected(event)">
-
-
-
 <script>
-
   const STORAGE_SITES_KEY = 'myMultiSites5_v4';
-
   const STORAGE_WIDTHS_KEY = 'myMultiWidths5_v4';
-
   const STORAGE_WORK_NOTES_KEY = 'myMultiNotes5_work_v2';
-
   const STORAGE_PATTERN_PARTS_KEY = 'myMultiPatternParts5_v1';
-
   const STORAGE_PATTERN_META_KEY = 'myMultiPatternMeta5_v1';
-
   const STORAGE_WAST_NOTES_KEY = 'myMultiWastNotes5_v1';
-
   const STORAGE_THEME_KEY = 'myMultiTheme5_v1';
-
   const STORAGE_WALLPAPER_KEY = 'myMultiWallpaper5_v1';
-
   const STORAGE_SHEET_URL_KEY = 'myMultiSheetWebAppUrl_v1';
-
   const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxaSdTp07coCKFNgsUfLOOSm7D3w_KNHHQ16aR0FacQoOgtAvKF0Rgqniigb4Hv5vf3/exec';
-
   const DRIVE_IMAGE_FOLDER_ID = '1-IVXU0nD35U09MXmquXPiXX4G_jXw27h';
-
   const WAST_ZONES = ['168', '123', '888', '007', 'WIN'];
-
-
-
   const THEMES = [
-
     { id: 'cyber', name: 'โทนปัจจุบัน (Cyber Dark & Neon)', sub: 'พื้นเข้มตัดนีออนฟ้า-เขียวเดิม', colors: ['#060b14', '#0b1322', '#00f0ff', '#86efac'] },
-
     { id: 'charcoal-sage', name: '1. Warm Charcoal & Sage', sub: 'ถ่านอุ่นเข้มนุ่ม + เขียวเสจหม่น', colors: ['#111418', '#181e1c', '#86c7a3', '#e7ece9'] },
-
     { id: 'slate-teal', name: '2. Deep Slate & Muted Teal', sub: 'สลีทน้ำเงินเข้ม + ฟ้าอมเขียวตุ่น', colors: ['#0e151f', '#15202e', '#6bb8c4', '#dce6f0'] },
-
     { id: 'paper-olive', name: '3. Soft Paper & Forest Olive', sub: 'กระดาษนวลสว่าง + เขียวมะกอก', colors: ['#ebf0ec', '#f7faf8', '#2f6f4e', '#1e2923'] },
-
     { id: 'sand-espresso', name: '4. Warm Sand & Espresso', sub: 'ทรายอุ่นละมุน + เอสเปรสโซ่', colors: ['#ede8df', '#f6f3ec', '#8c583a', '#2a211b'] },
-
     { id: 'plum-lime', name: '5. Plum & Lime Contrast', sub: 'พื้นม่วงพลัมเข้มตัดไฮไลต์เขียวมะนาวละมุน', colors: ['#170e21', '#2d1b40', '#a3e635', '#f5f3ff'] },
-
     { id: 'terracotta-cyan', name: '6. Terracotta & Cyan Slate', sub: 'พื้นน้ำเงินสลีทเข้มตัดอิฐเทอราคอตตาอบอุ่น', colors: ['#0f1b24', '#1e3344', '#ea7656', '#67e8f9'] },
-
     { id: 'berry-amber', name: '7. Berry Ink & Amber Cream', sub: 'พื้นครีมอมเบอร์นวลตัดม่วงเบอร์รีเข้ม', colors: ['#f7efe3', '#efe4d2', '#88275c', '#0f766e'] },
-
     { id: 'obsidian-violet', name: '8. Obsidian & Violet-Mint', sub: 'ดำออบซิเดียนตัดม่วงไวโอเล็ต + มิ้นต์คมสบายตา', colors: ['#0d0e17', '#1d2033', '#a78bfa', '#5eead4'] },
-
     { id: 'graphite-amber', name: '9. Graphite & Amber-Blue', sub: 'เทากราไฟต์เข้มตัดส้มอำพัน + ฟ้าไซเบอร์อ่านชัด', colors: ['#14171a', '#242b33', '#f59e0b', '#38bdf8'] },
-
     { id: 'arctic-navy', name: '10. Arctic White & Navy-Coral', sub: 'ขาวไอซ์สว่างไฮเทคตัดกรมท่า + ชมพูคอรอลคมกริบ', colors: ['#edf2f7', '#0f172a', '#0284c7', '#e11d48'] }
-
   ];
-
-
-
   const STARTER_PART_IDS = ['PART1', 'PART2', 'PART3'];
-
   const defaultSites = [
-
     { name: "BAPEZADU", url: "https://bapezadu.com/register" },
-
     { name: "NUFIVEVA", url: "https://nufiveva.com/register" },
-
     { name: "VAZELITI", url: "https://vazeliti.com/register" },
-
     { name: "KINGS28", url: "https://kings28.com/register" },
-
     { name: "USUN68", url: "https://usun68.asia/register" }
-
   ];
-
   const defaultWidths = [20, 20, 20, 20, 20];
-
-
-
   function safeParseJson(raw, fallback) {
-
     if (!raw) return fallback;
-
     try { return JSON.parse(raw); } catch (e) { return fallback; }
-
   }
-
-
-
   function formatNowThaiDateTime() {
-
     const now = new Date();
-
     const d = String(now.getDate()).padStart(2, '0');
-
     const m = String(now.getMonth() + 1).padStart(2, '0');
-
     const y = now.getFullYear();
-
     const hh = String(now.getHours()).padStart(2, '0');
-
     const mm = String(now.getMinutes()).padStart(2, '0');
-
     return `${d}/${m}/${y} ${hh}:${mm}`;
-
   }
-
-
-
   function normalizeItemImages(rawImages) {
-
     if (!Array.isArray(rawImages)) return [];
-
     return rawImages
-
       .map(x => (typeof x === 'string' ? x.trim() : String(x?.url || '').trim()))
-
       .filter(Boolean);
-
   }
-
-
-
   function normalizeItem(raw) {
-
     const firstLine = String(raw?.content || '').split(/\r?\n/)[0] || 'ไม่มีหัวข้อ';
-
     return {
-
       id: raw?.id || (Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
-
       title: String(raw?.title || firstLine).trim() || 'ไม่มีหัวข้อ',
-
       content: String(raw?.content || ''),
-
       createdAt: String(raw?.createdAt || formatNowThaiDateTime()),
-
       folded: raw?.folded === undefined ? true : Boolean(raw.folded),
-
       images: normalizeItemImages(raw?.images)
-
     };
-
   }
-
-
-
   function normalizeWastData(rawObj) {
-
     const src = rawObj && typeof rawObj === 'object' ? rawObj : {};
-
     const out = {};
-
     WAST_ZONES.forEach(z => {
-
       out[z] = Array.isArray(src[z]) ? src[z].map(normalizeItem) : [];
-
     });
-
     return out;
-
   }
-
-
-
   function updateTopWastBadge() {
-
     const badge = document.getElementById('topWastCountBadge');
-
     if (!badge) return;
-
     const total = WAST_ZONES.reduce((sum, z) => sum + ((wastNotes[z] || []).length), 0);
-
     badge.textContent = String(total);
-
   }
-
-
-
   let currentTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'cyber';
-
   if (!THEMES.some(t => t.id === currentTheme)) currentTheme = 'cyber';
-
-
-
   function applyTheme(themeId) {
-
     currentTheme = THEMES.some(t => t.id === themeId) ? themeId : 'cyber';
-
     document.body.setAttribute('data-theme', currentTheme);
-
     localStorage.setItem(STORAGE_THEME_KEY, currentTheme);
-
     renderThemeModalList();
-
   }
-
   function openThemeModal() {
-
     renderThemeModalList();
-
     syncWallpaperInputs();
-
     document.getElementById('themeModal').style.display = 'flex';
-
   }
-
   function closeThemeModal() { document.getElementById('themeModal').style.display = 'none'; }
-
   function renderThemeModalList() {
-
     const container = document.getElementById('themeListContainer');
-
     if (!container) return;
-
     container.innerHTML = THEMES.map(t => {
-
       const isActive = t.id === currentTheme;
-
       const swatches = t.colors.map(c => `<span class="theme-swatch" style="background:${c}"></span>`).join('');
-
       return `
-
         <button type="button" class="theme-option ${isActive ? 'active' : ''}" onclick="applyTheme('${t.id}');">
-
           <div>
-
             <div class="theme-opt-name">${isActive ? '✓ ' : ''}${escapeHtml(t.name)}</div>
-
             <div class="theme-opt-sub">${escapeHtml(t.sub)}</div>
-
           </div>
-
           <div class="theme-swatches">${swatches}</div>
-
         </button>`;
-
     }).join('');
-
   }
-
-
-
+  /* ================== ระบบวอลเปเปอร์ & ครอปภาพ 16:9 ================== */
   let wpConfig = safeParseJson(localStorage.getItem(STORAGE_WALLPAPER_KEY), { src: '', overlay: 45, blur: 0 }) || { src: '', overlay: 45, blur: 0 };
-
-
-
   function saveWallpaperConfig() {
-
     try {
-
       localStorage.setItem(STORAGE_WALLPAPER_KEY, JSON.stringify(wpConfig));
-
     } catch (e) {
-
       alert('พื้นที่จัดเก็บเบราว์เซอร์เต็ม แนะนำให้ใช้ลิงก์รูปภาพแทนครับ');
-
     }
-
   }
-
-
-
   function applyWallpaper() {
-
     const bgEl = document.getElementById('appWallpaperBg');
-
     const ovEl = document.getElementById('appWallpaperOverlay');
-
     if (!bgEl || !ovEl) return;
-
-
-
     if (wpConfig && wpConfig.src) {
-
       document.body.classList.add('has-wallpaper');
-
       bgEl.style.backgroundImage = `url("${wpConfig.src.replace(/"/g, '\\"')}")`;
-
       bgEl.style.filter = `blur(${Number(wpConfig.blur || 0)}px)`;
-
       const alpha = Math.max(0, Math.min(0.9, Number(wpConfig.overlay ?? 45) / 100));
-
       ovEl.style.background = `rgba(6, 11, 20, ${alpha})`;
-
     } else {
-
       document.body.classList.remove('has-wallpaper');
-
       bgEl.style.backgroundImage = '';
-
       bgEl.style.filter = '';
-
     }
-
   }
-
-
-
   function syncWallpaperInputs() {
-
     const urlIn = document.getElementById('wpUrlInput');
-
     const ovR = document.getElementById('wpOverlayRange');
-
     const ovV = document.getElementById('wpOverlayVal');
-
     const blR = document.getElementById('wpBlurRange');
-
     const blV = document.getElementById('wpBlurVal');
-
     if (urlIn) urlIn.value = (wpConfig.src && !wpConfig.src.startsWith('data:')) ? wpConfig.src : '';
-
     if (ovR) ovR.value = String(wpConfig.overlay ?? 45);
-
     if (ovV) ovV.textContent = `${wpConfig.overlay ?? 45}%`;
-
     if (blR) blR.value = String(wpConfig.blur ?? 0);
-
     if (blV) blV.textContent = `${wpConfig.blur ?? 0}px`;
-
   }
-
-
-
   function updateWallpaperStyle() {
-
     const ovR = document.getElementById('wpOverlayRange');
-
     const blR = document.getElementById('wpBlurRange');
-
     wpConfig.overlay = ovR ? Number(ovR.value) : 45;
-
     wpConfig.blur = blR ? Number(blR.value) : 0;
-
     const ovV = document.getElementById('wpOverlayVal');
-
     const blV = document.getElementById('wpBlurVal');
-
     if (ovV) ovV.textContent = `${wpConfig.overlay}%`;
-
     if (blV) blV.textContent = `${wpConfig.blur}px`;
-
     saveWallpaperConfig();
-
     applyWallpaper();
-
   }
-
-
-
   function applyWallpaperFromUrl() {
-
     const url = (document.getElementById('wpUrlInput')?.value || '').trim();
-
     if (!url) return alert('กรุณาวางลิงก์รูปภาพก่อนครับ');
-
     wpConfig.src = url;
-
     saveWallpaperConfig();
-
     applyWallpaper();
-
   }
-
-
-
   function clearWallpaper() {
-
     wpConfig.src = '';
-
     saveWallpaperConfig();
-
     applyWallpaper();
-
     syncWallpaperInputs();
-
   }
-
-
-
   function triggerWallpaperFileUpload() {
-
     const input = document.getElementById('wpFileInput');
-
     if (input) {
-
       input.value = '';
-
       input.click();
-
     }
-
   }
-
-
-
   let cropState = {
-
     img: null,
-
     zoom: 1,
-
     offsetX: 0,
-
     offsetY: 0,
-
     dragging: false,
-
     lastX: 0,
-
     lastY: 0
-
   };
-
-
-
   function onWallpaperFileSelected(event) {
-
     const file = event?.target?.files?.[0];
-
     if (!file) return;
-
     const reader = new FileReader();
-
     reader.onload = (e) => {
-
       const img = new Image();
-
       img.onload = () => {
-
         cropState.img = img;
-
         cropState.zoom = 1;
-
         cropState.offsetX = 0;
-
         cropState.offsetY = 0;
-
         const zSlider = document.getElementById('wpCropZoom');
-
         const zVal = document.getElementById('wpCropZoomVal');
-
         if (zSlider) zSlider.value = '100';
-
         if (zVal) zVal.textContent = '100%';
-
         document.getElementById('wpCropModal').style.display = 'flex';
-
         drawCropCanvas();
-
       };
-
       img.src = String(e.target.result || '');
-
     };
-
     reader.readAsDataURL(file);
-
   }
-
-
-
   function closeWpCropModal() {
-
     document.getElementById('wpCropModal').style.display = 'none';
-
     cropState.img = null;
-
   }
-
-
-
   function onCropZoomChange() {
-
     const zSlider = document.getElementById('wpCropZoom');
-
     const zVal = document.getElementById('wpCropZoomVal');
-
     cropState.zoom = Math.max(1, Number(zSlider?.value || 100) / 100);
-
     if (zVal) zVal.textContent = `${Math.round(cropState.zoom * 100)}%`;
-
     clampCropOffsets();
-
     drawCropCanvas();
-
   }
-
-
-
   function getCropDrawDims(canvasW, canvasH) {
-
     const img = cropState.img;
-
     if (!img) return { drawW: 0, drawH: 0 };
-
     const coverScale = Math.max(canvasW / img.width, canvasH / img.height);
-
     const scale = coverScale * cropState.zoom;
-
     return { drawW: img.width * scale, drawH: img.height * scale };
-
   }
-
-
-
   function clampCropOffsets() {
-
     const canvas = document.getElementById('wpCropCanvas');
-
     if (!canvas || !cropState.img) return;
-
     const { drawW, drawH } = getCropDrawDims(canvas.width, canvas.height);
-
     const maxOffsetX = Math.max(0, (drawW - canvas.width) / 2);
-
     const maxOffsetY = Math.max(0, (drawH - canvas.height) / 2);
-
     cropState.offsetX = Math.max(-maxOffsetX, Math.min(maxOffsetX, cropState.offsetX));
-
     cropState.offsetY = Math.max(-maxOffsetY, Math.min(maxOffsetY, cropState.offsetY));
-
   }
-
-
-
   function drawCropCanvas() {
-
     const canvas = document.getElementById('wpCropCanvas');
-
     if (!canvas || !cropState.img) return;
-
     const ctx = canvas.getContext('2d');
-
     const cw = canvas.width;
-
     const ch = canvas.height;
-
     ctx.clearRect(0, 0, cw, ch);
-
     ctx.fillStyle = '#000000';
-
     ctx.fillRect(0, 0, cw, ch);
-
     const { drawW, drawH } = getCropDrawDims(cw, ch);
-
     const x = (cw - drawW) / 2 + cropState.offsetX;
-
     const y = (ch - drawH) / 2 + cropState.offsetY;
-
     ctx.drawImage(cropState.img, x, y, drawW, drawH);
-
   }
-
-
-
   function saveCroppedWallpaper() {
-
     const canvas = document.getElementById('wpCropCanvas');
-
     if (!canvas || !cropState.img) return;
-
     drawCropCanvas();
-
     try {
-
       const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
-
       wpConfig.src = dataUrl;
-
       saveWallpaperConfig();
-
       applyWallpaper();
-
       syncWallpaperInputs();
-
       closeWpCropModal();
-
     } catch (e) {
-
       alert('ไม่สามารถบันทึกภาพได้ กรุณาลองรูปอื่นครับ');
-
     }
-
   }
-
-
-
   (function bindCropDrag() {
-
     const stage = document.getElementById('cropStageWrap');
-
     const canvas = document.getElementById('wpCropCanvas');
-
     if (!stage || !canvas) return;
-
-
-
     const getRatio = () => {
-
       const rect = canvas.getBoundingClientRect();
-
       return rect.width > 0 ? (canvas.width / rect.width) : 1;
-
     };
-
-
-
     const startDrag = (clientX, clientY) => {
-
       cropState.dragging = true;
-
       cropState.lastX = clientX;
-
       cropState.lastY = clientY;
-
     };
-
     const moveDrag = (clientX, clientY) => {
-
       if (!cropState.dragging || !cropState.img) return;
-
       const ratio = getRatio();
-
       cropState.offsetX += (clientX - cropState.lastX) * ratio;
-
       cropState.offsetY += (clientY - cropState.lastY) * ratio;
-
       cropState.lastX = clientX;
-
       cropState.lastY = clientY;
-
       clampCropOffsets();
-
       drawCropCanvas();
-
     };
-
     const endDrag = () => { cropState.dragging = false; };
-
-
-
     stage.addEventListener('mousedown', (e) => { e.preventDefault(); startDrag(e.clientX, e.clientY); });
-
     window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
-
     window.addEventListener('mouseup', endDrag);
-
-
-
     stage.addEventListener('touchstart', (e) => {
-
       if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
-
     }, { passive: true });
-
     stage.addEventListener('touchmove', (e) => {
-
       if (e.touches.length === 1 && cropState.dragging) {
-
         moveDrag(e.touches[0].clientX, e.touches[0].clientY);
-
       }
-
     }, { passive: true });
-
     stage.addEventListener('touchend', endDrag);
-
   })();
-
-
-
   let sites = safeParseJson(localStorage.getItem(STORAGE_SITES_KEY), null) || JSON.parse(JSON.stringify(defaultSites));
-
   let widths = safeParseJson(localStorage.getItem(STORAGE_WIDTHS_KEY), null) || [...defaultWidths];
-
   let workNotes = (safeParseJson(localStorage.getItem(STORAGE_WORK_NOTES_KEY), []) || []).map(normalizeItem);
-
   let wastNotes = normalizeWastData(safeParseJson(localStorage.getItem(STORAGE_WAST_NOTES_KEY), null));
-
   let isWastOpen = false;
-
-
-
   function loadPatternData(savedParts = null, savedMeta = null) {
-
     const partsRaw = savedParts || safeParseJson(localStorage.getItem(STORAGE_PATTERN_PARTS_KEY), {});
-
     const metaRaw = savedMeta || safeParseJson(localStorage.getItem(STORAGE_PATTERN_META_KEY), null);
-
     let orderedIds = (metaRaw && Array.isArray(metaRaw.order) && metaRaw.order.length > 0)
-
       ? [...metaRaw.order]
-
       : [...STARTER_PART_IDS, ...Object.keys(partsRaw).filter(k => !STARTER_PART_IDS.includes(k))];
-
     STARTER_PART_IDS.forEach(sid => { if (!orderedIds.includes(sid)) orderedIds.unshift(sid); });
-
-
-
     const parts = {};
-
     const labels = {};
-
     orderedIds.forEach(id => {
-
       parts[id] = Array.isArray(partsRaw[id]) ? partsRaw[id].map(normalizeItem) : [];
-
       labels[id] = (metaRaw && metaRaw.labels && metaRaw.labels[id]) ? String(metaRaw.labels[id]) : id;
-
     });
-
     return { parts, order: orderedIds, labels };
-
   }
-
-
-
   const initPattern = loadPatternData();
-
   let patternParts = initPattern.parts;
-
   let partOrder = initPattern.order;
-
   let partLabels = initPattern.labels;
-
   let currentPatternPart = partOrder[0] || 'PART1';
-
   let editingTarget = null;
-
   let pendingDelete = null;
-
   let draftEditImages = [];
-
-
-
   let pendingImageTarget = null;
-
   const openImagePickerMap = {};
-
-
-
   function isStarterPart(id) { return STARTER_PART_IDS.includes(id); }
-
   function getPartLabel(id) { return partLabels[id] || id; }
-
-
-
   function savePatternData() {
-
     localStorage.setItem(STORAGE_PATTERN_PARTS_KEY, JSON.stringify(patternParts));
-
     localStorage.setItem(STORAGE_PATTERN_META_KEY, JSON.stringify({ order: partOrder, labels: partLabels }));
-
   }
-
   function saveWorkNotes() {
-
     localStorage.setItem(STORAGE_WORK_NOTES_KEY, JSON.stringify(workNotes));
-
   }
-
   function saveWastNotes() {
-
     localStorage.setItem(STORAGE_WAST_NOTES_KEY, JSON.stringify(wastNotes));
-
     updateTopWastBadge();
-
   }
-
-
-
   function setSyncStatus(msg) {
-
     const el = document.getElementById('syncStatusText');
-
     if (el) el.textContent = msg;
-
   }
-
   function getSheetUrl() {
-
     return (document.getElementById('sheetWebAppUrl')?.value || localStorage.getItem(STORAGE_SHEET_URL_KEY) || DEFAULT_SHEET_URL).trim();
-
   }
-
   function saveSheetUrl() {
-
     const url = (document.getElementById('sheetWebAppUrl')?.value || '').trim() || DEFAULT_SHEET_URL;
-
     document.getElementById('sheetWebAppUrl').value = url;
-
     localStorage.setItem(STORAGE_SHEET_URL_KEY, url);
-
     setSyncStatus('บันทึก URL ชีตแล้ว');
-
   }
-
-
-
   async function pullFromSheet() {
-
     const url = getSheetUrl();
-
     if (!url) return alert('กรุณากรอก Google Sheets Web App URL ก่อนครับ');
-
     setSyncStatus('กำลังดึงข้อมูลจากชีต...');
-
     try {
-
       const res = await fetch(url);
-
       const data = await res.json();
-
       if (data && data.parts) {
-
         const loaded = loadPatternData(data.parts, data.meta || null);
-
         patternParts = loaded.parts;
-
         partOrder = loaded.order;
-
         partLabels = loaded.labels;
-
         if (!partOrder.includes(currentPatternPart)) currentPatternPart = partOrder[0] || 'PART1';
-
         savePatternData();
-
       }
-
       if (data && Array.isArray(data.workNotes)) {
-
         workNotes = data.workNotes.map(normalizeItem);
-
         saveWorkNotes();
-
       }
-
       if (data && data.wastNotes) {
-
         wastNotes = normalizeWastData(data.wastNotes);
-
         saveWastNotes();
-
       }
-
       renderPartTabs();
-
       renderPatternList();
-
       renderWorkNotes();
-
       renderWastZones();
-
       setSyncStatus('ดึงจากชีตสำเร็จ (' + formatNowThaiDateTime() + ')');
-
     } catch (err) {
-
       setSyncStatus('ดึงข้อมูลไม่สำเร็จ (ตรวจสิทธิ์ Anyone / Web App URL)');
-
     }
-
   }
-
-
-
   async function pushToSheet() {
-
     const url = getSheetUrl();
-
     if (!url) return alert('กรุณากรอก Google Sheets Web App URL ก่อนครับ');
-
     setSyncStatus('กำลังบันทึกลงชีต...');
-
     try {
-
       const payload = JSON.stringify({
-
         parts: patternParts,
-
         meta: { order: partOrder, labels: partLabels },
-
         workNotes: workNotes,
-
         wastNotes: wastNotes,
-
         updatedAt: formatNowThaiDateTime()
-
       });
-
       await fetch(url, {
-
         method: 'POST',
-
         mode: 'no-cors',
-
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-
         body: payload
-
       });
-
       setSyncStatus('ส่งข้อมูลไปที่ชีตแล้ว (' + formatNowThaiDateTime() + ')');
-
     } catch (err) {
-
       setSyncStatus('ส่งข้อมูลไม่สำเร็จ');
-
     }
-
   }
-
-
-
   function escapeHtml(str) {
-
     return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
   }
-
   function highlightMatch(text, rawQuery) {
-
     const source = String(text || '');
-
     const q = String(rawQuery || '').trim();
-
     if (!q) return escapeHtml(source);
-
     const lowerSource = source.toLowerCase();
-
     const lowerQ = q.toLowerCase();
-
     let result = '', pos = 0;
-
     while (true) {
-
       const idx = lowerSource.indexOf(lowerQ, pos);
-
       if (idx === -1) { result += escapeHtml(source.slice(pos)); break; }
-
       result += escapeHtml(source.slice(pos, idx));
-
       result += `<mark class="search-hl">${escapeHtml(source.slice(idx, idx + q.length))}</mark>`;
-
       pos = idx + q.length;
-
     }
-
     return result;
-
   }
-
   function splitIntoDisplayLines(content, charsPerLine = 42) {
-
     const text = String(content || '');
-
     if (!text) return [];
-
     const lines = [];
-
     for (const para of text.split(/\r?\n/)) {
-
       if (!para.length) { lines.push(''); continue; }
-
       for (let i = 0; i < para.length; i += charsPerLine) lines.push(para.slice(i, i + charsPerLine));
-
     }
-
     return lines;
-
   }
-
   function copyTextToClipboard(text, btnEl, event) {
-
     if (event) event.stopPropagation();
-
     const done = () => {
-
       if (!btnEl) return;
-
       const orig = btnEl.textContent;
-
       btnEl.classList.add('copied');
-
       btnEl.textContent = 'คัดลอกแล้ว';
-
       setTimeout(() => { btnEl.classList.remove('copied'); btnEl.textContent = orig; }, 1500);
-
     };
-
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done);
-
     else {
-
       const ta = document.createElement('textarea');
-
       ta.value = text; document.body.appendChild(ta); ta.select();
-
       try { document.execCommand('copy'); done(); } catch (e) {}
-
       document.body.removeChild(ta);
-
     }
-
   }
-
-
-
   function findTargetItem(target) {
-
     if (!target) return null;
-
     if (target.kind === 'wast') {
-
       return (wastNotes[target.zone] || []).find(x => x.id === target.id) || null;
-
     }
-
     if (target.kind === 'pattern') {
-
       return (patternParts[target.part] || []).find(x => x.id === target.id) || null;
-
     }
-
     if (target.kind === 'work') {
-
       return workNotes.find(x => x.id === target.id) || null;
-
     }
-
     return null;
-
   }
-
-
-
   function saveTargetItem(target) {
-
     if (!target) return;
-
     if (target.kind === 'wast') saveWastNotes();
-
     else if (target.kind === 'pattern') savePatternData();
-
     else if (target.kind === 'work') saveWorkNotes();
-
   }
-
-
-
   function renderTargetItem(target) {
-
     if (!target) return;
-
     if (target.kind === 'wast') renderWastZones();
-
     else if (target.kind === 'pattern') renderPatternList();
-
     else if (target.kind === 'work') renderWorkNotes();
-
   }
-
-
-
   function getItemKey(kind, id, zoneOrPart = '') {
-
     return `${kind}__${zoneOrPart}__${id}`;
-
   }
-
-
-
   function triggerAddImage(kind, id, zoneOrPart, event) {
-
     if (event) event.stopPropagation();
-
     pendingImageTarget = { kind, id, zone: zoneOrPart, part: zoneOrPart };
-
     const input = document.getElementById('hubImageFileInput');
-
     if (input) {
-
       input.value = '';
-
       input.click();
-
     }
-
   }
-
-
-
   function toggleCopyImageTray(kind, id, zoneOrPart, event) {
-
     if (event) event.stopPropagation();
-
     const key = getItemKey(kind, id, zoneOrPart);
-
     openImagePickerMap[key] = !openImagePickerMap[key];
-
     renderTargetItem({ kind, id, zone: zoneOrPart, part: zoneOrPart });
-
   }
-
-
-
   function readFileAsBase64(file) {
-
     return new Promise((resolve, reject) => {
-
       const reader = new FileReader();
-
       reader.onload = () => {
-
         const res = String(reader.result || '');
-
         const base64 = res.includes(',') ? res.split(',')[1] : res;
-
         resolve(base64);
-
       };
-
       reader.onerror = reject;
-
       reader.readAsDataURL(file);
-
     });
-
   }
-
-
-
   async function uploadSingleImageToDrive(file) {
-
     const url = getSheetUrl();
-
     if (!url) throw new Error('ยังไม่ได้ตั้งค่า Web App URL');
-
     const base64 = await readFileAsBase64(file);
-
     const res = await fetch(url, {
-
       method: 'POST',
-
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-
       body: JSON.stringify({
-
         action: 'uploadImage',
-
         folderId: DRIVE_IMAGE_FOLDER_ID,
-
         fileName: file.name,
-
         mimeType: file.type || 'image/png',
-
         imageBase64: base64
-
       })
-
     });
-
     const json = await res.json();
-
     if (!json || json.status !== 'ok' || !json.url) {
-
       throw new Error(json?.error || 'อัปโหลดรูปไม่สำเร็จ');
-
     }
-
     return json.url;
-
   }
-
-
-
   async function onHubImageFilesSelected(event) {
-
     const files = Array.from(event?.target?.files || []);
-
     const target = pendingImageTarget;
-
     pendingImageTarget = null;
-
     if (!files.length || !target) return;
-
-
-
     const item = findTargetItem(target);
-
     if (!item) return;
-
     item.images = normalizeItemImages(item.images);
-
-
-
     setSyncStatus(`กำลังอัปโหลดรูป (${files.length} ไฟล์) ไปที่ Drive...`);
-
     let uploadedCount = 0;
-
-
-
     for (const file of files) {
-
       try {
-
         const imgUrl = await uploadSingleImageToDrive(file);
-
         item.images.push(imgUrl);
-
         uploadedCount += 1;
-
       } catch (err) {
-
         console.error(err);
-
       }
-
     }
-
-
-
     if (uploadedCount > 0) {
-
       saveTargetItem(target);
-
       openImagePickerMap[getItemKey(target.kind, target.id, target.zone || target.part || '')] = true;
-
       renderTargetItem(target);
-
       setSyncStatus(`อัปโหลดรูปสำเร็จ ${uploadedCount}/${files.length} รูป (กด "⬆ บันทึกลงชีต" เพื่อเก็บลิงก์ลงชีต)`);
-
     } else {
-
       setSyncStatus('อัปโหลดรูปไม่สำเร็จ (ตรวจ Folder ID และสิทธิ์ Web App)');
-
     }
-
   }
-
-
-
   async function copyImageUrlToClipboard(imgUrl, btnEl, event) {
-
     if (event) event.stopPropagation();
-
     if (!imgUrl) return;
-
     try {
-
       const response = await fetch(imgUrl, { mode: 'cors' });
-
       const blob = await response.blob();
-
       const bitmap = await createImageBitmap(blob);
-
       const canvas = document.createElement('canvas');
-
       canvas.width = bitmap.width;
-
       canvas.height = bitmap.height;
-
       const ctx = canvas.getContext('2d');
-
       ctx.drawImage(bitmap, 0, 0);
-
-
-
       const pngBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-
       if (navigator.clipboard && window.ClipboardItem && pngBlob) {
-
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
-
         if (btnEl) {
-
           btnEl.classList.add('copied');
-
           setTimeout(() => btnEl.classList.remove('copied'), 1300);
-
         }
-
         setSyncStatus('คัดลอกรูปลง Clipboard แล้ว กด Ctrl+V วางส่งได้เลย');
-
         return;
-
       }
-
       throw new Error('ClipboardItem ไม่รองรับ');
-
     } catch (err) {
-
       copyTextToClipboard(imgUrl, null, event);
-
       setSyncStatus('คัดลอกลิงก์รูปแทน (หากวางรูปตรงไม่ได้ให้เปิดผ่าน https/localhost)');
-
     }
-
   }
-
-
-
   function renderItemImageFooter(kind, id, zoneOrPart, rawImages) {
-
     const imgs = normalizeItemImages(rawImages);
-
     const key = getItemKey(kind, id, zoneOrPart || '');
-
     const isTrayOpen = Boolean(openImagePickerMap[key]);
-
-
-
     if (!imgs.length) {
-
       return `
-
         <div class="item-img-bar">
-
           <div class="item-img-actions">
-
             <span class="item-img-status">ยังไม่มีรูป</span>
-
             <button type="button" class="note-mini-btn" onclick="triggerAddImage('${kind}', '${id}', '${zoneOrPart || ''}', event)">+เพิ่มรูป</button>
-
           </div>
-
         </div>`;
-
     }
-
-
-
     const thumbsHtml = isTrayOpen
-
       ? `<div class="item-img-thumbs">
-
           ${imgs.map((url, idx) => `
-
             <button type="button" class="item-img-thumb-btn" title="คลิกเพื่อคัดลอกรูปที่ ${idx + 1}" onclick="copyImageUrlToClipboard('${escapeHtml(url)}', this, event)">
-
               <img src="${escapeHtml(url)}" alt="รูปที่ ${idx + 1}" class="item-img-thumb" loading="lazy">
-
             </button>
-
           `).join('')}
-
         </div>`
-
       : '';
-
-
-
     return `
-
       <div class="item-img-bar">
-
         <div class="item-img-actions">
-
           <span class="item-img-status">มี ${imgs.length} รูป ${isTrayOpen ? '• คลิกที่รูปเพื่อคัดลอก' : ''}</span>
-
           <div style="display:flex; gap:4px;">
-
             <button type="button" class="note-mini-btn copy-btn" onclick="toggleCopyImageTray('${kind}', '${id}', '${zoneOrPart || ''}', event)">คัดลอกรูป</button>
-
             <button type="button" class="note-mini-btn" title="เพิ่มรูปอีก" onclick="triggerAddImage('${kind}', '${id}', '${zoneOrPart || ''}', event)">+เพิ่มรูป</button>
-
           </div>
-
         </div>
-
         ${thumbsHtml}
-
       </div>`;
-
   }
-
-
-
   function renderDraftEditImages() {
-
     const sec = document.getElementById('editImagesSection');
-
     const listEl = document.getElementById('editImagesList');
-
     const labelEl = document.getElementById('editImagesLabel');
-
     const clearAllBtn = document.getElementById('editClearAllImagesBtn');
-
     if (!sec || !listEl) return;
-
-
-
     if (!draftEditImages.length) {
-
       sec.style.display = 'none';
-
       listEl.innerHTML = '';
-
       return;
-
     }
-
-
-
     sec.style.display = 'block';
-
     if (labelEl) labelEl.textContent = `รูปภาพในรายการนี้ (${draftEditImages.length} รูป)`;
-
     if (clearAllBtn) clearAllBtn.style.display = draftEditImages.length > 1 ? 'inline-flex' : 'none';
-
-
-
     listEl.innerHTML = draftEditImages.map((url, idx) => `
-
       <div class="edit-img-card">
-
         <img src="${escapeHtml(url)}" alt="รูปที่ ${idx + 1}" class="edit-img-preview" loading="lazy">
-
         <button type="button" class="edit-img-remove-btn" onclick="removeDraftEditImage(${idx})">✕ ลบ</button>
-
       </div>
-
     `).join('');
-
   }
-
-
-
   function removeDraftEditImage(index) {
-
     if (index < 0 || index >= draftEditImages.length) return;
-
     draftEditImages.splice(index, 1);
-
     renderDraftEditImages();
-
   }
-
-
-
   function clearAllDraftEditImages() {
-
     draftEditImages = [];
-
     renderDraftEditImages();
-
   }
-
-
-
   function syncTopActiveStates() {
-
     document.getElementById('topBtnMultiView')?.classList.toggle('active', Boolean(document.getElementById('multiviewDrawer')?.classList.contains('open')));
-
     document.getElementById('topBtnWork')?.classList.toggle('active', Boolean(document.getElementById('noteDrawer')?.classList.contains('open')));
-
     document.getElementById('topBtnWast')?.classList.toggle('active', Boolean(isWastOpen));
-
   }
-
   function toggleWastView() {
-
     if (isWastOpen) closeWastView();
-
     else openWastView();
-
   }
-
   function openWastView() {
-
     isWastOpen = true;
-
     document.getElementById('patternMain').style.display = 'none';
-
     document.getElementById('wastView').classList.add('open');
-
     syncTopActiveStates();
-
     renderWastZones();
-
   }
-
   function closeWastView() {
-
     isWastOpen = false;
-
     document.getElementById('wastView').classList.remove('open');
-
     document.getElementById('patternMain').style.display = 'flex';
-
     syncTopActiveStates();
-
   }
-
   function toggleWastComposer(e) {
-
     if (e) e.stopPropagation();
-
     const c = document.getElementById('wastComposer');
-
     const col = c.classList.toggle('collapsed');
-
     document.getElementById('toggleWastComposerBtn').textContent = col ? '+เพิ่ม' : 'พับ';
-
   }
-
   function addWastItem() {
-
     const zone = WAST_ZONES.includes(document.getElementById('wastZoneSelect').value) ? document.getElementById('wastZoneSelect').value : '168';
-
     const t = document.getElementById('wastTitleInput');
-
     const c = document.getElementById('wastContentInput');
-
     if (!t.value.trim() && !c.value.trim()) return t.focus();
-
     wastNotes[zone].push({
-
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-
       title: t.value.trim() || 'ไม่มีหัวข้อ',
-
       content: c.value.trim(),
-
       createdAt: formatNowThaiDateTime(),
-
       folded: true,
-
       images: []
-
     });
-
     saveWastNotes();
-
     t.value = '';
-
     c.value = '';
-
     renderWastZones();
-
   }
-
   function toggleFoldWastItem(zone, id, e) {
-
     if (e) e.stopPropagation();
-
     const item = (wastNotes[zone] || []).find(x => x.id === id);
-
     if (item) { item.folded = !item.folded; saveWastNotes(); renderWastZones(); }
-
   }
-
   function setAllWastFolded(f) {
-
     WAST_ZONES.forEach(z => (wastNotes[z] || []).forEach(x => x.folded = f));
-
     saveWastNotes();
-
     renderWastZones();
-
   }
-
   function editWastItem(zone, id, e) {
-
     if (e) e.stopPropagation();
-
     const item = (wastNotes[zone] || []).find(x => x.id === id);
-
     if (item) openEditItemModal({ kind: 'wast', zone, id }, item);
-
   }
-
   function copyWastItem(zone, id, btn, e) {
-
     const item = (wastNotes[zone] || []).find(x => x.id === id);
-
     if (item) copyTextToClipboard(item.content, btn, e);
-
   }
-
   function renderWastZones() {
-
     updateTopWastBadge();
-
     const gridEl = document.getElementById('wastZonesGrid');
-
     if (!gridEl) return;
-
     const rawQ = (document.getElementById('wastSearchInput')?.value || '').trim();
-
     const q = rawQ.toLowerCase();
-
     let totalFiltered = 0;
-
     let totalAll = 0;
-
-
-
     gridEl.innerHTML = WAST_ZONES.map((zone, idx) => {
-
       const list = wastNotes[zone] || [];
-
       totalAll += list.length;
-
       const filtered = q
-
         ? list.filter(x => String(x.title).toLowerCase().includes(q) || String(x.content).toLowerCase().includes(q))
-
         : list;
-
       totalFiltered += filtered.length;
-
-
-
       const cardsHtml = filtered.length
-
         ? filtered.map(item => {
-
             const lines = splitIntoDisplayLines(item.content, 32);
-
             const needsFold = lines.length > 4;
-
             const isFolded = needsFold ? Boolean(item.folded) : false;
-
             const bodyHtml = isFolded
-
               ? `${highlightMatch(lines.slice(0, 4).join('\n'), rawQ)}\n<span class="pattern-more-dots">....</span>`
-
               : highlightMatch(item.content, rawQ);
-
             return `
-
               <div class="wast-item-card">
-
                 <div class="wast-item-head" ${needsFold ? `onclick="toggleFoldWastItem('${zone}', '${item.id}', event)"` : ''}>
-
                   <div class="wast-item-title">${highlightMatch(item.title, rawQ)}</div>
-
                   <div class="wast-item-btns">
-
                     <button class="note-mini-btn copy-btn" onclick="copyWastItem('${zone}', '${item.id}', this, event)">คัดลอก</button>
-
                     ${needsFold ? `<button class="note-mini-btn" onclick="toggleFoldWastItem('${zone}', '${item.id}', event)">${isFolded ? 'กาง' : 'พับ'}</button>` : ''}
-
                     <button class="note-mini-btn" onclick="editWastItem('${zone}', '${item.id}', event)">แก้</button>
-
                     <button class="note-mini-btn del" onclick="requestDeleteWastItem('${zone}', '${item.id}', event)">ลบ</button>
-
                   </div>
-
                 </div>
-
                 <div class="wast-item-body">${bodyHtml}</div>
-
                 ${renderItemImageFooter('wast', item.id, zone, item.images)}
-
               </div>`;
-
           }).join('')
-
         : `<div class="note-empty">ยังไม่มีแพทเทิร์นในช่อง ${escapeHtml(zone)}</div>`;
-
-
-
       return `
-
         <div class="wast-zone-col">
-
           <div class="wast-zone-header">
-
             <div class="wast-zone-title">${idx + 1}. ${escapeHtml(zone)}</div>
-
             <span class="wast-zone-count">${filtered.length}</span>
-
           </div>
-
           <div class="wast-zone-list">${cardsHtml}</div>
-
         </div>`;
-
     }).join('');
-
-
-
     const totalEl = document.getElementById('wastTotalCountLabel');
-
     if (totalEl) totalEl.textContent = `รวม ${totalFiltered} / ${totalAll} รายการ`;
-
   }
-
-
-
   function toggleChecker() {
-
     const c = document.getElementById('checkerDrawer');
-
     if (!c.classList.contains('open')) {
-
       document.getElementById('noteDrawer').classList.remove('open');
-
       document.getElementById('multiviewDrawer').classList.remove('open');
-
       syncTopActiveStates();
-
     }
-
     c.classList.toggle('open');
-
   }
-
   function toggleMultiViewDrawer() {
-
     const d = document.getElementById('multiviewDrawer');
-
     if (d.classList.contains('open')) { d.classList.remove('open'); syncTopActiveStates(); }
-
     else {
-
       document.getElementById('noteDrawer').classList.remove('open');
-
       document.getElementById('checkerDrawer').classList.remove('open');
-
       d.classList.remove('collapsed'); d.classList.add('open'); syncTopActiveStates();
-
     }
-
   }
-
   function closeMultiViewDrawer() { document.getElementById('multiviewDrawer').classList.remove('open'); syncTopActiveStates(); }
-
   function toggleCollapseMultiViewDrawer() {
-
     const d = document.getElementById('multiviewDrawer');
-
     d.classList.toggle('collapsed');
-
     document.getElementById('collapseMultiViewBtn').textContent = d.classList.contains('collapsed') ? 'กางออก' : 'พับเก็บ';
-
   }
-
   function toggleWorkDrawer() {
-
     const d = document.getElementById('noteDrawer');
-
     if (d.classList.contains('open')) { d.classList.remove('open'); syncTopActiveStates(); }
-
     else {
-
       document.getElementById('multiviewDrawer').classList.remove('open');
-
       document.getElementById('checkerDrawer').classList.remove('open');
-
       d.classList.remove('collapsed'); d.classList.add('open'); syncTopActiveStates(); renderWorkNotes();
-
     }
-
   }
-
   function closeWorkDrawer() { document.getElementById('noteDrawer').classList.remove('open'); syncTopActiveStates(); }
-
   function toggleCollapseNoteDrawer() {
-
     const d = document.getElementById('noteDrawer');
-
     d.classList.toggle('collapsed');
-
     document.getElementById('collapseNoteBtn').textContent = d.classList.contains('collapsed') ? 'กางออก' : 'พับเก็บ';
-
   }
-
-
-
   function renderPartTabs() {
-
     const el = document.getElementById('partTabsContainer');
-
     if (!el) return;
-
     el.innerHTML = partOrder.map(id => {
-
       const delBtn = !isStarterPart(id) ? `<button type="button" class="part-tab-del" onclick="requestDeletePart('${id}', event)">✕</button>` : '';
-
       return `<div class="part-tab-wrap ${id === currentPatternPart ? 'active' : ''}"><button type="button" class="part-tab-btn" onclick="switchPatternPart('${id}')">${escapeHtml(getPartLabel(id))}</button>${delBtn}</div>`;
-
     }).join('');
-
     document.getElementById('renamePartInput').value = getPartLabel(currentPatternPart);
-
     document.getElementById('partLockedHint').textContent = isStarterPart(currentPatternPart) ? '(PART ตั้งต้น 1–3 ลบไม่ได้ แต่เปลี่ยนชื่อได้)' : '(เปลี่ยนชื่อหรือลบ PART นี้ได้)';
-
     document.getElementById('patternPartBadge').textContent = `กำลังใช้งาน: ${getPartLabel(currentPatternPart)}`;
-
   }
-
   function openAddPartModal() {
-
     const i = document.getElementById('newPartNameInput');
-
     i.value = `PART${partOrder.length + 1}`;
-
     document.getElementById('addPartModal').style.display = 'flex';
-
     setTimeout(() => { i.focus(); i.select(); }, 30);
-
   }
-
   function closeAddPartModal() { document.getElementById('addPartModal').style.display = 'none'; }
-
   function confirmAddPart() {
-
     const raw = (document.getElementById('newPartNameInput').value || '').trim();
-
     const id = 'CUSTOM_' + Date.now();
-
     partOrder.push(id); patternParts[id] = []; partLabels[id] = raw || `PART${partOrder.length}`;
-
     currentPatternPart = id; savePatternData(); closeAddPartModal(); renderPartTabs(); renderPatternList();
-
   }
-
   function renameCurrentPart() {
-
     const val = (document.getElementById('renamePartInput').value || '').trim();
-
     if (!val) return;
-
     partLabels[currentPatternPart] = val; savePatternData(); renderPartTabs(); renderPatternList();
-
   }
-
   function togglePatternComposer(e) {
-
     if (e) e.stopPropagation();
-
     const c = document.getElementById('patternComposer');
-
     const col = c.classList.toggle('collapsed');
-
     document.getElementById('toggleComposerBtn').textContent = col ? '+เพิ่ม' : 'ปิด';
-
   }
-
   function switchPatternPart(id) { if (partOrder.includes(id)) { currentPatternPart = id; renderPartTabs(); renderPatternList(); } }
-
   function addPatternItem() {
-
     const t = document.getElementById('patternTitleInput');
-
     const c = document.getElementById('patternContentInput');
-
     if (!t.value.trim() && !c.value.trim()) return t.focus();
-
     patternParts[currentPatternPart].push({
-
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-
       title: t.value.trim() || 'ไม่มีหัวข้อ',
-
       content: c.value.trim(),
-
       createdAt: formatNowThaiDateTime(),
-
       folded: true,
-
       images: []
-
     });
-
     savePatternData(); t.value = ''; c.value = ''; renderPatternList();
-
   }
-
   function toggleFoldPatternItem(id, e) {
-
     if (e) e.stopPropagation();
-
     const item = (patternParts[currentPatternPart] || []).find(x => x.id === id);
-
     if (item) { item.folded = !item.folded; savePatternData(); renderPatternList(); }
-
   }
-
   function setAllPatternFolded(f) { (patternParts[currentPatternPart] || []).forEach(x => x.folded = f); savePatternData(); renderPatternList(); }
-
   function editPatternItem(id, e) {
-
     if (e) e.stopPropagation();
-
     const item = (patternParts[currentPatternPart] || []).find(x => x.id === id);
-
     if (item) openEditItemModal({ kind: 'pattern', part: currentPatternPart, id }, item);
-
   }
-
   function copyPatternItem(id, btn, e) {
-
     const item = (patternParts[currentPatternPart] || []).find(x => x.id === id);
-
     if (item) copyTextToClipboard(item.content, btn, e);
-
   }
-
   function renderPatternList() {
-
     const listEl = document.getElementById('patternList');
-
     const countEl = document.getElementById('patternCountLabel');
-
     const rawQ = (document.getElementById('patternSearchInput')?.value || '').trim();
-
     const q = rawQ.toLowerCase();
-
     const list = patternParts[currentPatternPart] || [];
-
     const filtered = q ? list.filter(x => String(x.title).toLowerCase().includes(q) || String(x.content).toLowerCase().includes(q)) : list;
-
     countEl.textContent = `${getPartLabel(currentPatternPart)}: ${filtered.length} / ${list.length} รายการ`;
-
     if (!filtered.length) {
-
       listEl.innerHTML = `<div class="note-empty" style="column-span:all;">ยังไม่มีรายการใน ${escapeHtml(getPartLabel(currentPatternPart))}</div>`;
-
       return;
-
     }
-
     listEl.innerHTML = filtered.map(item => {
-
       const lines = splitIntoDisplayLines(item.content, 42);
-
       const needsFold = lines.length > 4;
-
       const isFolded = needsFold ? Boolean(item.folded) : false;
-
       const bodyHtml = isFolded
-
         ? `${highlightMatch(lines.slice(0, 4).join('\n'), rawQ)}\n<span class="pattern-more-dots">....</span>`
-
         : highlightMatch(item.content, rawQ);
-
       return `
-
         <div class="pattern-card">
-
           <div class="pattern-card-top" ${needsFold ? `onclick="toggleFoldPatternItem('${item.id}', event)"` : ''}>
-
             <div class="pattern-card-title">${highlightMatch(item.title, rawQ)}</div>
-
             <div class="pattern-card-btns">
-
               <button class="note-mini-btn copy-btn" onclick="copyPatternItem('${item.id}', this, event)">คัดลอก</button>
-
               ${needsFold ? `<button class="note-mini-btn" onclick="toggleFoldPatternItem('${item.id}', event)">${isFolded ? 'กาง' : 'พับ'}</button>` : ''}
-
               <button class="note-mini-btn" onclick="editPatternItem('${item.id}', event)">แก้ไข</button>
-
               <button class="note-mini-btn del" onclick="requestDeletePatternItem('${item.id}', event)">ลบ</button>
-
             </div>
-
           </div>
-
           <div class="pattern-card-content">${bodyHtml}</div>
-
           ${renderItemImageFooter('pattern', item.id, currentPatternPart, item.images)}
-
         </div>`;
-
     }).join('');
-
   }
-
-
-
   function addWorkNote() {
-
     const t = document.getElementById('noteTitleInput');
-
     const c = document.getElementById('noteContentInput');
-
     if (!t.value.trim() && !c.value.trim()) return t.focus();
-
     workNotes.push({
-
       id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-
       title: t.value.trim() || 'ไม่มีหัวข้อ',
-
       content: c.value.trim(),
-
       createdAt: formatNowThaiDateTime(),
-
       folded: true,
-
       images: []
-
     });
-
     saveWorkNotes(); t.value = ''; c.value = ''; renderWorkNotes();
-
   }
-
   function editWorkNote(id, e) { if (e) e.stopPropagation(); const n = workNotes.find(x => x.id === id); if (n) openEditItemModal({ kind: 'work', id }, n); }
-
   function toggleFoldWorkNote(id, e) { if (e) e.stopPropagation(); const n = workNotes.find(x => x.id === id); if (n) { n.folded = !n.folded; saveWorkNotes(); renderWorkNotes(); } }
-
   function setAllWorkNotesFolded(f) { workNotes.forEach(n => n.folded = f); saveWorkNotes(); renderWorkNotes(); }
-
   function copyWorkNote(id, btn, e) { const n = workNotes.find(x => x.id === id); if (n) copyTextToClipboard(n.content, btn, e); }
-
   function renderWorkNotes() {
-
     const listEl = document.getElementById('noteList');
-
     const rawQ = (document.getElementById('noteSearchInput')?.value || '').trim();
-
     const q = rawQ.toLowerCase();
-
     const filtered = q ? workNotes.filter(n => String(n.title).toLowerCase().includes(q) || String(n.content).toLowerCase().includes(q) || String(n.createdAt).toLowerCase().includes(q)) : workNotes;
-
     document.getElementById('noteCountLabel').textContent = `${filtered.length} / ${workNotes.length} รายการ`;
-
     if (!filtered.length) { listEl.innerHTML = `<div class="note-empty">ยังไม่มีโน๊ตหน้างาน</div>`; return; }
-
     listEl.innerHTML = filtered.map(n => {
-
       const firstLine = String(n.content || '').split(/\r?\n/)[0] || '';
-
       return `
-
         <div class="note-item ${n.folded ? 'folded' : ''}">
-
           <div class="note-item-head" onclick="toggleFoldWorkNote('${n.id}', event)">
-
             <div class="note-item-meta">
-
               <div class="note-item-title-row">
-
                 <div class="note-item-title">${highlightMatch(n.title, rawQ)}</div>
-
                 <span class="note-item-date">🗓️ ${highlightMatch(n.createdAt, rawQ)}</span>
-
               </div>
-
               <div class="note-item-preview">${highlightMatch(firstLine, rawQ)}</div>
-
             </div>
-
             <div class="note-item-btns">
-
               <button class="note-mini-btn copy-btn" onclick="copyWorkNote('${n.id}', this, event)">คัดลอก</button>
-
               <button class="note-mini-btn" onclick="editWorkNote('${n.id}', event)">แก้ไข</button>
-
               <button class="note-mini-btn" onclick="toggleFoldWorkNote('${n.id}', event)">${n.folded ? 'กาง' : 'พับ'}</button>
-
               <button class="note-mini-btn del" onclick="requestDeleteWorkNote('${n.id}', event)">ลบ</button>
-
             </div>
-
           </div>
-
           <div class="note-item-body">${highlightMatch(n.content, rawQ)}</div>
-
         </div>`;
-
     }).join('');
-
   }
-
-
-
   function openEditItemModal(target, item) {
-
     editingTarget = target;
-
     if (target.kind === 'pattern') {
-
       document.getElementById('editItemModalTitle').textContent = `✏️ แก้ไข Patternใช้งาน (${getPartLabel(target.part)})`;
-
     } else if (target.kind === 'wast') {
-
       document.getElementById('editItemModalTitle').textContent = `✏️ แก้ไขแพทเทิร์น WAST (ช่อง ${target.zone})`;
-
     } else {
-
       document.getElementById('editItemModalTitle').textContent = '✏️ แก้ไขโน๊ตหน้างาน';
-
     }
-
     document.getElementById('editItemTitleInput').value = item.title || '';
-
     const dw = document.getElementById('editDateWrap');
-
     if (target.kind === 'work') { dw.classList.add('visible'); document.getElementById('editItemDateInput').value = item.createdAt || formatNowThaiDateTime(); }
-
     else { dw.classList.remove('visible'); }
-
     document.getElementById('editItemContentInput').value = item.content || '';
-
     draftEditImages = (target.kind === 'pattern' || target.kind === 'wast') ? normalizeItemImages(item.images) : [];
-
     renderDraftEditImages();
-
     document.getElementById('editItemModal').style.display = 'flex';
-
   }
-
   function setEditDateNow() { document.getElementById('editItemDateInput').value = formatNowThaiDateTime(); }
-
   function closeEditItemModal() {
-
     editingTarget = null;
-
     draftEditImages = [];
-
     const sec = document.getElementById('editImagesSection');
-
     if (sec) sec.style.display = 'none';
-
     document.getElementById('editItemModal').style.display = 'none';
-
   }
-
   function saveEditItem() {
-
     if (!editingTarget) return;
-
     const t = document.getElementById('editItemTitleInput').value.trim() || 'ไม่มีหัวข้อ';
-
     const c = document.getElementById('editItemContentInput').value.trim();
-
     if (editingTarget.kind === 'pattern') {
-
       const item = (patternParts[editingTarget.part] || []).find(x => x.id === editingTarget.id);
-
       if (item) { item.title = t; item.content = c; item.images = [...draftEditImages]; savePatternData(); renderPatternList(); }
-
     } else if (editingTarget.kind === 'wast') {
-
       const item = (wastNotes[editingTarget.zone] || []).find(x => x.id === editingTarget.id);
-
       if (item) { item.title = t; item.content = c; item.images = [...draftEditImages]; saveWastNotes(); renderWastZones(); }
-
     } else {
-
       const item = workNotes.find(x => x.id === editingTarget.id);
-
       if (item) { item.title = t; item.content = c; item.createdAt = document.getElementById('editItemDateInput').value.trim() || item.createdAt; saveWorkNotes(); renderWorkNotes(); }
-
     }
-
     closeEditItemModal();
-
   }
-
-
-
   function requestDeletePart(partId, e) {
-
     if (e) e.stopPropagation();
-
     if (isStarterPart(partId)) return;
-
     pendingDelete = { kind: 'part', part: partId, step: 1 };
-
     document.getElementById('deleteConfirmTitle').textContent = '⚠️ ยืนยันการลบ PART (รอบที่ 1/2)';
-
     document.getElementById('deleteConfirmDesc').textContent = 'ต้องการลบ PART นี้จริงหรือเปล่า? รายการข้างในจะถูกลบไปด้วยนะ';
-
     document.getElementById('deleteConfirmPreview').textContent = `${getPartLabel(partId)} (${(patternParts[partId] || []).length} รายการ)`;
-
     document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบ PART';
-
     document.getElementById('deleteConfirmModal').style.display = 'flex';
-
   }
-
   function requestDeletePatternItem(id, e) {
-
     if (e) e.stopPropagation();
-
     const item = (patternParts[currentPatternPart] || []).find(x => x.id === id);
-
     if (!item) return;
-
     pendingDelete = { kind: 'pattern', part: currentPatternPart, id };
-
     document.getElementById('deleteConfirmTitle').textContent = '⚠️ ยืนยันการลบ';
-
     document.getElementById('deleteConfirmDesc').textContent = 'ต้องการลบรายการนี้จริงหรือเปล่า?';
-
     document.getElementById('deleteConfirmPreview').textContent = `${item.title} — ${item.content || ''}`;
-
     document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบ';
-
     document.getElementById('deleteConfirmModal').style.display = 'flex';
-
   }
-
   function requestDeleteWastItem(zone, id, e) {
-
     if (e) e.stopPropagation();
-
     const item = (wastNotes[zone] || []).find(x => x.id === id);
-
     if (!item) return;
-
     pendingDelete = { kind: 'wast', zone, id };
-
     document.getElementById('deleteConfirmTitle').textContent = `⚠️ ยืนยันการลบ (ช่อง ${zone})`;
-
     document.getElementById('deleteConfirmDesc').textContent = 'ต้องการลบแพทเทิร์นในช่องนี้จริงหรือเปล่า?';
-
     document.getElementById('deleteConfirmPreview').textContent = `${item.title} — ${item.content || ''}`;
-
     document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบ';
-
     document.getElementById('deleteConfirmModal').style.display = 'flex';
-
   }
-
   function requestDeleteWorkNote(id, e) {
-
     if (e) e.stopPropagation();
-
     const n = workNotes.find(x => x.id === id);
-
     if (!n) return;
-
     pendingDelete = { kind: 'work', id };
-
     document.getElementById('deleteConfirmTitle').textContent = '⚠️ ยืนยันการลบ';
-
     document.getElementById('deleteConfirmDesc').textContent = 'ต้องการลบโน๊ตนี้จริงหรือเปล่า?';
-
     document.getElementById('deleteConfirmPreview').textContent = `${n.title} — ${n.content || ''}`;
-
     document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบ';
-
     document.getElementById('deleteConfirmModal').style.display = 'flex';
-
   }
-
   function closeDeleteConfirm() { pendingDelete = null; document.getElementById('deleteConfirmModal').style.display = 'none'; }
-
   function confirmDeleteItem() {
-
     if (!pendingDelete) return;
-
     if (pendingDelete.kind === 'part') {
-
       if (pendingDelete.step === 1) {
-
         pendingDelete.step = 2;
-
         document.getElementById('deleteConfirmTitle').textContent = '🚨 ย้ำอีกรอบ! แน่ใจนะว่าจะลบ PART นี้ (รอบที่ 2/2)';
-
         document.getElementById('deleteConfirmBtn').textContent = 'ยืนยันลบถาวร';
-
         return;
-
       }
-
       const p = pendingDelete.part;
-
       partOrder = partOrder.filter(x => x !== p); delete patternParts[p]; delete partLabels[p];
-
       if (currentPatternPart === p) currentPatternPart = partOrder[0] || 'PART1';
-
       savePatternData(); renderPartTabs(); renderPatternList();
-
     } else if (pendingDelete.kind === 'pattern') {
-
       patternParts[pendingDelete.part] = (patternParts[pendingDelete.part] || []).filter(x => x.id !== pendingDelete.id);
-
       savePatternData(); renderPatternList();
-
     } else if (pendingDelete.kind === 'wast') {
-
       wastNotes[pendingDelete.zone] = (wastNotes[pendingDelete.zone] || []).filter(x => x.id !== pendingDelete.id);
-
       saveWastNotes(); renderWastZones();
-
     } else if (pendingDelete.kind === 'work') {
-
       workNotes = workNotes.filter(x => x.id !== pendingDelete.id);
-
       saveWorkNotes(); renderWorkNotes();
-
     }
-
     closeDeleteConfirm();
-
   }
-
-
-
   function renderLayout() {
-
     const container = document.getElementById('splitContainer');
-
     container.innerHTML = '';
-
     sites.forEach((site, idx) => {
-
       const card = document.createElement('div');
-
       card.className = 'web-card';
-
       card.style.flex = `${widths[idx] || 20} 1 0`;
-
       card.innerHTML = `
-
         <div class="card-header">
-
           <div class="badge-num">${idx + 1}</div>
-
           <div class="site-name">${escapeHtml(site.name)}</div>
-
           <button class="btn-card" onclick="refreshOne(${idx})">🔄</button>
-
           <a class="btn-card" href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer">↗</a>
-
         </div>
-
         <div class="iframe-container">
-
           <div class="iframe-shield" id="shield-${idx}"></div>
-
           <iframe id="frame-${idx}" src="${escapeHtml(site.url)}"></iframe>
-
         </div>
-
         <div class="card-footer">${escapeHtml(site.url)}</div>`;
-
       container.appendChild(card);
-
-
-
       if (idx < sites.length - 1) {
-
         const resizer = document.createElement('div');
-
         resizer.className = 'resizer';
-
         resizer.addEventListener('mousedown', (e) => initResize(e, idx, resizer));
-
         container.appendChild(resizer);
-
       }
-
     });
-
   }
-
-
-
   function initResize(e, idx, resizer) {
-
     e.preventDefault();
-
     const cards = [...document.querySelectorAll('.web-card')];
-
     const leftCard = cards[idx], rightCard = cards[idx + 1];
-
     if (!leftCard || !rightCard) return;
-
     const startX = e.clientX;
-
     const leftStartW = leftCard.getBoundingClientRect().width;
-
     const rightStartW = rightCard.getBoundingClientRect().width;
-
     const totalW = leftStartW + rightStartW;
-
     resizer.classList.add('dragging');
-
     document.querySelectorAll('.iframe-shield').forEach(s => s.style.display = 'block');
-
-
-
     function onMove(ev) {
-
       const delta = ev.clientX - startX;
-
       const newLeft = Math.max(140, Math.min(totalW - 140, leftStartW + delta));
-
       const newRight = totalW - newLeft;
-
       const sumFlex = (parseFloat(leftCard.style.flex) || 20) + (parseFloat(rightCard.style.flex) || 20);
-
       leftCard.style.flex = `${(newLeft / totalW) * sumFlex} 1 0`;
-
       rightCard.style.flex = `${(newRight / totalW) * sumFlex} 1 0`;
-
     }
-
     function onUp() {
-
       resizer.classList.remove('dragging');
-
       document.querySelectorAll('.iframe-shield').forEach(s => s.style.display = 'none');
-
       const allCards = [...document.querySelectorAll('.web-card')];
-
       const totalFlex = allCards.reduce((acc, c) => acc + (parseFloat(c.style.flex) || 20), 0);
-
       widths = allCards.map(c => ((parseFloat(c.style.flex) || 20) / totalFlex) * 100);
-
       localStorage.setItem(STORAGE_WIDTHS_KEY, JSON.stringify(widths));
-
       window.removeEventListener('mousemove', onMove);
-
       window.removeEventListener('mouseup', onUp);
-
     }
-
     window.addEventListener('mousemove', onMove);
-
     window.addEventListener('mouseup', onUp);
-
   }
-
-
-
   function refreshOne(idx) {
-
     const f = document.getElementById(`frame-${idx}`);
-
     if (f) f.src = sites[idx].url;
-
   }
-
   function refreshAll() { sites.forEach((_, i) => refreshOne(i)); }
-
   function resetWidths() {
-
     widths = [...defaultWidths];
-
     localStorage.setItem(STORAGE_WIDTHS_KEY, JSON.stringify(widths));
-
     renderLayout();
-
   }
-
   function openSettings() {
-
     const box = document.getElementById('editFields');
-
     box.innerHTML = sites.map((s, i) => `
-
       <div class="edit-row">
-
         <span class="edit-num">${i + 1}</span>
-
         <input type="text" class="name-in" id="editName-${i}" value="${escapeHtml(s.name)}" placeholder="ชื่อเว็บ">
-
         <input type="text" class="url-in" id="editUrl-${i}" value="${escapeHtml(s.url)}" placeholder="https://...">
-
       </div>`).join('');
-
     document.getElementById('settingsModal').style.display = 'flex';
-
   }
-
   function closeSettings() { document.getElementById('settingsModal').style.display = 'none'; }
-
   function saveSettings() {
-
     sites = sites.map((s, i) => {
-
       const name = (document.getElementById(`editName-${i}`)?.value || '').trim() || `ช่อง ${i + 1}`;
-
       let url = (document.getElementById(`editUrl-${i}`)?.value || '').trim() || 'about:blank';
-
       if (url !== 'about:blank' && !/^https?:\/\//i.test(url)) url = 'https://' + url;
-
       return { name, url };
-
     });
-
     localStorage.setItem(STORAGE_SITES_KEY, JSON.stringify(sites));
-
     closeSettings();
-
     renderLayout();
-
   }
-
   function resetDefault() {
-
     sites = JSON.parse(JSON.stringify(defaultSites));
-
     widths = [...defaultWidths];
-
     localStorage.setItem(STORAGE_SITES_KEY, JSON.stringify(sites));
-
     localStorage.setItem(STORAGE_WIDTHS_KEY, JSON.stringify(widths));
-
     closeSettings();
-
     renderLayout();
-
   }
-
-
-
   const savedSheetUrl = localStorage.getItem(STORAGE_SHEET_URL_KEY);
-
   if (savedSheetUrl) {
-
     document.getElementById('sheetWebAppUrl').value = savedSheetUrl;
-
   } else {
-
     localStorage.setItem(STORAGE_SHEET_URL_KEY, DEFAULT_SHEET_URL);
-
   }
-
-
-
   applyTheme(currentTheme);
-
   applyWallpaper();
-
   renderPartTabs();
-
   renderPatternList();
-
   renderWorkNotes();
-
   renderWastZones();
-
   renderLayout();
-
   syncTopActiveStates();
-
 </script>
-
 </body>
-
 </html>
