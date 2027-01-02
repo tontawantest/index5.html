@@ -804,6 +804,19 @@
     position: relative;
     z-index: 980;
   }
+  .top-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+  @media (max-width: 900px) {
+    .top-center { position: static; transform: none; }
+  }
   .top-title {
     font-size: 14px;
     font-weight: 600;
@@ -1273,6 +1286,145 @@
   .pattern-more-dots {
     color: var(--text-muted);
     font-weight: 600;
+  }
+
+  /* หน้า รูปภาพใช้งาน */
+  .gallery-view {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    height: calc(100vh - 46px);
+    width: 100%;
+    background: var(--bg-app);
+    overflow: hidden;
+  }
+  .gallery-view.open { display: flex; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .gallery-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--accent-border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .gallery-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+  .gallery-img-wrap {
+    position: relative;
+    width: 100%;
+    background: #0a0e17;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    max-height: 290px;
+  }
+  .gallery-img-wrap img {
+    width: 100%;
+    height: 100%;
+    max-height: 290px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.2s ease;
+  }
+  .gallery-img-wrap:hover img {
+    transform: scale(1.03);
+  }
+  .gallery-img-wrap.copied {
+    outline: 3px solid #22c55e;
+    outline-offset: -3px;
+  }
+  .gallery-copy-overlay {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(6, 11, 20, 0.82);
+    color: #f8fafc;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+    white-space: nowrap;
+  }
+  .gallery-img-wrap:hover .gallery-copy-overlay {
+    opacity: 1;
+  }
+  .gallery-card-title {
+    padding: 9px 10px 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--accent-heading);
+    background: var(--bg-card-top);
+    border-top: 1px solid var(--accent-border-subtle);
+    border-bottom: 1px solid var(--accent-border-subtle);
+    word-break: break-word;
+  }
+  .gallery-card-actions {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--bg-inner);
+  }
+  .gallery-copy-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    color: #04101c;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: filter 0.15s ease, transform 0.12s ease;
+  }
+  .gallery-copy-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .gallery-copy-btn.copied { background: #22c55e; color: #052e16; }
+  .gallery-sub-btns {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+  }
+  .gallery-sub-btns .note-mini-btn { flex: 1; }
+  .btn-top.gallery-btn {
+    background: linear-gradient(135deg, var(--badge-bg), var(--btn-bg));
+    color: var(--accent-text);
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s ease;
+  }
+  .btn-top.gallery-btn:hover { transform: translateY(-1px); }
+  .btn-top.gallery-btn.active {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border-color: var(--btn-primary-border);
   }
   .wast-view {
     display: none;
@@ -1987,11 +2139,17 @@
       📋 Patternใช้งาน
       <span class="top-hint">• เชื่อม Google Sheets & Drive</span>
     </div>
-    <div class="top-actions">
-      <button class="btn-top wast-btn" id="topBtnWast" onclick="toggleWastView()">
+    <div class="top-center">
+      <button class="btn-top wast-btn" id="topBtnWast" style="margin-right:0;" onclick="toggleWastView()">
         <span>⚡ แพทเทิร์น WAST</span>
         <span class="wast-btn-count" id="topWastCountBadge">0</span>
       </button>
+      <button class="btn-top gallery-btn" id="topBtnGallery" onclick="toggleGalleryView()">
+        <span>🖼️ รูปภาพใช้งาน</span>
+        <span class="wast-btn-count" id="topGalleryCountBadge">0</span>
+      </button>
+    </div>
+    <div class="top-actions">
       <button class="btn-top tool" onclick="toggleChecker()">⏱️ เช็ก 90 วัน</button>
       <button class="btn-top cat-multiview" id="topBtnMultiView" onclick="toggleMultiViewDrawer()">🖥️ มัลติวิว 5 ช่อง</button>
       <button class="btn-top cat-work" id="topBtnWork" onclick="toggleWorkDrawer()">โน๊ตหน้างาน</button>
@@ -2104,6 +2262,66 @@
       <div class="wast-zones-grid" id="wastZonesGrid"></div>
     </div>
   </div>
+
+  <div class="gallery-view" id="galleryView">
+    <div class="pattern-topbar">
+      <div class="pattern-topbar-left">
+        <div class="pattern-main-title">🖼️ รูปภาพใช้งาน</div>
+        <div class="part-tabs" id="galleryPartTabsContainer"></div>
+        <button type="button" class="part-add-btn" onclick="openAddGalleryPartModal()">+ เพิ่ม PART รูป</button>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" class="drawer-close wast-back-btn" onclick="closeGalleryView()"><span class="back-arrow">←</span> กลับหน้า Patternหลัก</button>
+      </div>
+    </div>
+    <div class="pattern-body">
+      <div class="part-rename-bar">
+        <span style="color: var(--accent-text); font-weight: 600;">เปลี่ยนชื่อ PART รูปที่เลือก:</span>
+        <input type="text" class="part-rename-input" id="renameGalleryPartInput" placeholder="ตั้งชื่อ PART ใหม่..." onkeydown="if(event.key==='Enter'){renameCurrentGalleryPart();}">
+        <button type="button" class="note-mini-btn copy-btn" onclick="renameCurrentGalleryPart()">บันทึกชื่อ PART</button>
+        <span id="galleryPartLockedHint" style="font-size: 11px; color: var(--text-muted);"></span>
+      </div>
+      <div class="pattern-composer" id="galleryComposer">
+        <div class="pattern-composer-head" onclick="toggleGalleryComposer()">
+          <div class="pattern-composer-head-left">
+            <span class="pattern-part-badge" id="galleryPartBadge">กำลังใช้งาน: PART1</span>
+            <span style="font-size: 12px; color: var(--text-soft);">เพิ่มรูปภาพใหม่ (อัปโหลดขึ้น Drive หรือวางลิงก์รูป)</span>
+          </div>
+          <div class="pattern-composer-head-right">
+            <span id="galleryCountLabel" style="font-size: 12px; color: var(--accent-text);">0 รูป</span>
+            <button type="button" class="note-mini-btn" id="toggleGalleryComposerBtn" onclick="toggleGalleryComposer(event)">พับ</button>
+          </div>
+        </div>
+        <div class="pattern-composer-fields">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" class="pattern-title-input" style="flex:1; min-width:220px;" id="galleryTitleInput" placeholder="ชื่อรูปภาพ เช่น ขั้นตอนการสมัคร TELEGRAM...">
+            <input type="text" class="pattern-title-input" style="flex:1; min-width:220px;" id="galleryUrlInput" placeholder="ลิงก์รูปภาพ (ถ้ามี หรือกดปุ่มอัปโหลดด้านขวา)">
+            <button type="button" class="btn-top cat-multiview" onclick="triggerGalleryFileUpload()">📁 อัปโหลดรูปขึ้น Drive</button>
+            <button type="button" class="btn-top primary" onclick="addGalleryItemFromUrl()">+ เพิ่มจากลิงก์</button>
+          </div>
+        </div>
+      </div>
+      <div class="pattern-toolbar-row">
+        <div class="pattern-search-box">
+          <span class="pattern-search-badge">ค้นหารูป</span>
+          <input type="text" class="pattern-search-input" id="gallerySearchInput" oninput="renderGalleryList()" placeholder="ค้นหาจากชื่อรูปภาพ...">
+        </div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+  <div class="modal-bg" id="addGalleryPartModal">
+    <div class="modal-box confirm-box">
+      <div class="modal-title" style="margin-bottom:10px;">+ เพิ่ม PART รูปภาพใหม่</div>
+      <label class="modal-label">ชื่อ PART</label>
+      <input type="text" class="modal-input" id="newGalleryPartNameInput" placeholder="เช่น โปรโมชัน หรือ ขั้นตอนสมัคร..." onkeydown="if(event.key==='Enter'){confirmAddGalleryPart();}">
+      <div class="modal-btns">
+        <button class="btn-top" onclick="closeAddGalleryPartModal()">ยกเลิก</button>
+        <button class="btn-top cat-multiview active" onclick="confirmAddGalleryPart()">เพิ่ม PART</button>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="galleryImageFileInput" accept="image/*" multiple style="display:none;" onchange="onGalleryFilesSelected(event)">
   <div class="multiview-drawer" id="multiviewDrawer">
     <div class="multiview-toolbar">
       <div class="multiview-subhint">🖥️ ลากเส้นคั่นระหว่างช่องเพื่อปรับขนาดได้</div>
@@ -2645,6 +2863,16 @@
         wastNotes = normalizeWastData(data.wastNotes);
         saveWastNotes();
       }
+      if (data && data.imageParts) {
+        const loadedG = loadGalleryData(data.imageParts, data.imageMeta || null);
+        imageParts = loadedG.parts;
+        imagePartOrder = loadedG.order;
+        imagePartLabels = loadedG.labels;
+        if (!imagePartOrder.includes(currentImagePart)) currentImagePart = imagePartOrder[0] || 'IMG_PART1';
+        saveGalleryData();
+        renderGalleryPartTabs();
+        renderGalleryList();
+      }
       renderPartTabs();
       renderPatternList();
       renderWorkNotes();
@@ -2664,6 +2892,8 @@
         meta: { order: partOrder, labels: partLabels },
         workNotes: workNotes,
         wastNotes: wastNotes,
+        imageParts: imageParts,
+        imageMeta: { order: imagePartOrder, labels: imagePartLabels },
         updatedAt: formatNowThaiDateTime()
       });
       await fetch(url, {
@@ -2919,18 +3149,252 @@
     draftEditImages = [];
     renderDraftEditImages();
   }
+  const STORAGE_IMAGE_PARTS_KEY = 'myMultiImageParts5_v1';
+  const STORAGE_IMAGE_META_KEY = 'myMultiImageMeta5_v1';
+  const STARTER_IMAGE_PART_IDS = ['IMG_PART1', 'IMG_PART2', 'IMG_PART3'];
+  let isGalleryOpen = false;
+  function loadGalleryData(savedParts = null, savedMeta = null) {
+    const partsRaw = savedParts || safeParseJson(localStorage.getItem(STORAGE_IMAGE_PARTS_KEY), {});
+    const metaRaw = savedMeta || safeParseJson(localStorage.getItem(STORAGE_IMAGE_META_KEY), null);
+    let orderedIds = (metaRaw && Array.isArray(metaRaw.order) && metaRaw.order.length > 0)
+      ? [...metaRaw.order]
+      : [...STARTER_IMAGE_PART_IDS, ...Object.keys(partsRaw).filter(k => !STARTER_IMAGE_PART_IDS.includes(k))];
+    STARTER_IMAGE_PART_IDS.forEach(sid => { if (!orderedIds.includes(sid)) orderedIds.unshift(sid); });
+    const parts = {};
+    const labels = {};
+    orderedIds.forEach((id, idx) => {
+      parts[id] = Array.isArray(partsRaw[id]) ? partsRaw[id].map(x => ({
+        id: x?.id || (Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        title: String(x?.title || 'รูปภาพ').trim() || 'รูปภาพ',
+        url: String(x?.url || '').trim(),
+        createdAt: String(x?.createdAt || formatNowThaiDateTime())
+      })).filter(x => x.url) : [];
+      labels[id] = (metaRaw && metaRaw.labels && metaRaw.labels[id]) ? String(metaRaw.labels[id]) : (id.startsWith('IMG_PART') ? 'รูปชุดที่ ' + (idx + 1) : id);
+    });
+    return { parts, order: orderedIds, labels };
+  }
+  const initGallery = loadGalleryData();
+  let imageParts = initGallery.parts;
+  let imagePartOrder = initGallery.order;
+  let imagePartLabels = initGallery.labels;
+  let currentImagePart = imagePartOrder[0] || 'IMG_PART1';
+  function isStarterImagePart(id) { return STARTER_IMAGE_PART_IDS.includes(id); }
+  function getGalleryPartLabel(id) { return imagePartLabels[id] || id; }
+  function saveGalleryData() {
+    localStorage.setItem(STORAGE_IMAGE_PARTS_KEY, JSON.stringify(imageParts));
+    localStorage.setItem(STORAGE_IMAGE_META_KEY, JSON.stringify({ order: imagePartOrder, labels: imagePartLabels }));
+    updateTopGalleryBadge();
+  }
+  function updateTopGalleryBadge() {
+    const badge = document.getElementById('topGalleryCountBadge');
+    if (!badge) return;
+    const total = imagePartOrder.reduce((sum, id) => sum + ((imageParts[id] || []).length), 0);
+    badge.textContent = String(total);
+  }
+  function toggleGalleryView() {
+    if (isGalleryOpen) closeGalleryView();
+    else openGalleryView();
+  }
+  function openGalleryView() {
+    isWastOpen = false;
+    isGalleryOpen = true;
+    document.getElementById('patternMain').style.display = 'none';
+    document.getElementById('wastView').classList.remove('open');
+    document.getElementById('galleryView').classList.add('open');
+    syncTopActiveStates();
+    renderGalleryPartTabs();
+    renderGalleryList();
+  }
+  function closeGalleryView() {
+    isGalleryOpen = false;
+    document.getElementById('galleryView').classList.remove('open');
+    document.getElementById('patternMain').style.display = 'flex';
+    syncTopActiveStates();
+  }
+  function toggleGalleryComposer(e) {
+    if (e) e.stopPropagation();
+    const c = document.getElementById('galleryComposer');
+    const col = c.classList.toggle('collapsed');
+    document.getElementById('toggleGalleryComposerBtn').textContent = col ? '+เพิ่ม' : 'พับ';
+  }
+  function renderGalleryPartTabs() {
+    const el = document.getElementById('galleryPartTabsContainer');
+    if (!el) return;
+    el.innerHTML = imagePartOrder.map(id => {
+      const delBtn = !isStarterImagePart(id) ? `<button type="button" class="part-tab-del" onclick="deleteGalleryPart('${id}', event)">✕</button>` : '';
+      return `<div class="part-tab-wrap ${id === currentImagePart ? 'active' : ''}"><button type="button" class="part-tab-btn" onclick="switchGalleryPart('${id}')">${escapeHtml(getGalleryPartLabel(id))}</button>${delBtn}</div>`;
+    }).join('');
+    const ri = document.getElementById('renameGalleryPartInput');
+    if (ri) ri.value = getGalleryPartLabel(currentImagePart);
+    const lh = document.getElementById('galleryPartLockedHint');
+    if (lh) lh.textContent = isStarterImagePart(currentImagePart) ? '(PART ตั้งต้น 1–3 ลบไม่ได้ แต่เปลี่ยนชื่อได้)' : '(เปลี่ยนชื่อหรือลบ PART นี้ได้)';
+    const pb = document.getElementById('galleryPartBadge');
+    if (pb) pb.textContent = `กำลังใช้งาน: ${getGalleryPartLabel(currentImagePart)}`;
+  }
+  function switchGalleryPart(id) {
+    if (imagePartOrder.includes(id)) {
+      currentImagePart = id;
+      renderGalleryPartTabs();
+      renderGalleryList();
+    }
+  }
+  function openAddGalleryPartModal() {
+    const i = document.getElementById('newGalleryPartNameInput');
+    i.value = `รูปชุดที่ ${imagePartOrder.length + 1}`;
+    document.getElementById('addGalleryPartModal').style.display = 'flex';
+    setTimeout(() => { i.focus(); i.select(); }, 30);
+  }
+  function closeAddGalleryPartModal() { document.getElementById('addGalleryPartModal').style.display = 'none'; }
+  function confirmAddGalleryPart() {
+    const raw = (document.getElementById('newGalleryPartNameInput').value || '').trim();
+    const id = 'IMG_CUSTOM_' + Date.now();
+    imagePartOrder.push(id);
+    imageParts[id] = [];
+    imagePartLabels[id] = raw || `รูปชุดที่ ${imagePartOrder.length}`;
+    currentImagePart = id;
+    saveGalleryData();
+    closeAddGalleryPartModal();
+    renderGalleryPartTabs();
+    renderGalleryList();
+  }
+  function renameCurrentGalleryPart() {
+    const val = (document.getElementById('renameGalleryPartInput').value || '').trim();
+    if (!val) return;
+    imagePartLabels[currentImagePart] = val;
+    saveGalleryData();
+    renderGalleryPartTabs();
+    renderGalleryList();
+  }
+  function deleteGalleryPart(id, e) {
+    if (e) e.stopPropagation();
+    if (isStarterImagePart(id)) return;
+    if (!confirm(`ต้องการลบ PART "${getGalleryPartLabel(id)}" และรูปภาพข้างในทั้งหมดใช่ไหม?`)) return;
+    imagePartOrder = imagePartOrder.filter(x => x !== id);
+    delete imageParts[id];
+    delete imagePartLabels[id];
+    if (currentImagePart === id) currentImagePart = imagePartOrder[0] || 'IMG_PART1';
+    saveGalleryData();
+    renderGalleryPartTabs();
+    renderGalleryList();
+  }
+  function triggerGalleryFileUpload() {
+    const input = document.getElementById('galleryImageFileInput');
+    if (input) { input.value = ''; input.click(); }
+  }
+  async function onGalleryFilesSelected(event) {
+    const files = Array.from(event?.target?.files || []);
+    if (!files.length) return;
+    const titleInput = (document.getElementById('galleryTitleInput')?.value || '').trim();
+    setSyncStatus(`กำลังอัปโหลดรูปภาพ (${files.length} ไฟล์) ไปที่ Drive...`);
+    let count = 0;
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      try {
+        const imgUrl = await uploadSingleImageToDrive(file);
+        const autoTitle = titleInput ? (files.length > 1 ? `${titleInput} (${i + 1})` : titleInput) : file.name.replace(/\.[^/.]+$/, '');
+        imageParts[currentImagePart].push({
+          id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          title: autoTitle,
+          url: imgUrl,
+          createdAt: formatNowThaiDateTime()
+        });
+        count++;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+    if (count > 0) {
+      document.getElementById('galleryTitleInput').value = '';
+      saveGalleryData();
+      renderGalleryList();
+      setSyncStatus(`อัปโหลดรูปเข้า "รูปภาพใช้งาน" สำเร็จ ${count}/${files.length} รูป (กด "⬆ บันทึกลงชีต" เพื่อสำรองลงชีต)`);
+    } else {
+      setSyncStatus('อัปโหลดรูปไม่สำเร็จ');
+    }
+  }
+  function addGalleryItemFromUrl() {
+    const titleEl = document.getElementById('galleryTitleInput');
+    const urlEl = document.getElementById('galleryUrlInput');
+    const url = (urlEl.value || '').trim();
+    if (!url) return urlEl.focus();
+    const title = (titleEl.value || '').trim() || 'รูปภาพ';
+    imageParts[currentImagePart].push({
+      id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      title,
+      url,
+      createdAt: formatNowThaiDateTime()
+    });
+    titleEl.value = '';
+    urlEl.value = '';
+    saveGalleryData();
+    renderGalleryList();
+  }
+  function deleteGalleryItem(id, e) {
+    if (e) e.stopPropagation();
+    const item = (imageParts[currentImagePart] || []).find(x => x.id === id);
+    if (!item) return;
+    if (!confirm(`ต้องการลบรูป "${item.title}" ใช่ไหม?`)) return;
+    imageParts[currentImagePart] = (imageParts[currentImagePart] || []).filter(x => x.id !== id);
+    saveGalleryData();
+    renderGalleryList();
+  }
+  function editGalleryItemTitle(id, e) {
+    if (e) e.stopPropagation();
+    const item = (imageParts[currentImagePart] || []).find(x => x.id === id);
+    if (!item) return;
+    const next = prompt('แก้ไขชื่อรูปภาพ:', item.title);
+    if (next !== null && next.trim()) {
+      item.title = next.trim();
+      saveGalleryData();
+      renderGalleryList();
+    }
+  }
+  function renderGalleryList() {
+    updateTopGalleryBadge();
+    const grid = document.getElementById('galleryGrid');
+    const countEl = document.getElementById('galleryCountLabel');
+    if (!grid) return;
+    const rawQ = (document.getElementById('gallerySearchInput')?.value || '').trim();
+    const q = rawQ.toLowerCase();
+    const list = imageParts[currentImagePart] || [];
+    const filtered = q ? list.filter(x => String(x.title).toLowerCase().includes(q)) : list;
+    if (countEl) countEl.textContent = `${getGalleryPartLabel(currentImagePart)}: ${filtered.length} / ${list.length} รูป`;
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="note-empty" style="grid-column:1/-1;">ยังไม่มีรูปภาพใน ${escapeHtml(getGalleryPartLabel(currentImagePart))} — กด "📁 อัปโหลดรูปขึ้น Drive" หรือวางลิงก์ด้านบนได้เลย</div>`;
+      return;
+    }
+    grid.innerHTML = filtered.map(item => `
+      <div class="gallery-card">
+        <div class="gallery-img-wrap" title="คลิกที่รูปเพื่อคัดลอกรูปภาพ" onclick="copyImageUrlToClipboard('${escapeHtml(item.url)}', this, event)">
+          <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.title)}" loading="lazy">
+          <div class="gallery-copy-overlay">คลิกเพื่อคัดลอกรูป</div>
+        </div>
+        <div class="gallery-card-title">${highlightMatch(item.title, rawQ)}</div>
+        <div class="gallery-card-actions">
+          <button type="button" class="gallery-copy-btn" onclick="copyImageUrlToClipboard('${escapeHtml(item.url)}', this, event)">🖼️ คัดลอกรูปภาพ</button>
+          <div class="gallery-sub-btns">
+            <button type="button" class="note-mini-btn" onclick="editGalleryItemTitle('${item.id}', event)">แก้ชื่อ</button>
+            <button type="button" class="note-mini-btn del" onclick="deleteGalleryItem('${item.id}', event)">ลบ</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
   function syncTopActiveStates() {
     document.getElementById('topBtnMultiView')?.classList.toggle('active', Boolean(document.getElementById('multiviewDrawer')?.classList.contains('open')));
     document.getElementById('topBtnWork')?.classList.toggle('active', Boolean(document.getElementById('noteDrawer')?.classList.contains('open')));
     document.getElementById('topBtnWast')?.classList.toggle('active', Boolean(isWastOpen));
+    document.getElementById('topBtnGallery')?.classList.toggle('active', Boolean(isGalleryOpen));
   }
   function toggleWastView() {
     if (isWastOpen) closeWastView();
     else openWastView();
   }
   function openWastView() {
+    isGalleryOpen = false;
     isWastOpen = true;
     document.getElementById('patternMain').style.display = 'none';
+    document.getElementById('galleryView').classList.remove('open');
     document.getElementById('wastView').classList.add('open');
     syncTopActiveStates();
     renderWastZones();
@@ -3445,6 +3909,8 @@
   renderPatternList();
   renderWorkNotes();
   renderWastZones();
+  renderGalleryPartTabs();
+  renderGalleryList();
   renderLayout();
   syncTopActiveStates();
 </script>
