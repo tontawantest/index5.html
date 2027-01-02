@@ -1299,6 +1299,56 @@
     overflow: hidden;
   }
   .gallery-view.open { display: flex; }
+  .gallery-view .pattern-body {
+    padding: 10px 18px 24px;
+    gap: 8px;
+  }
+  .gallery-toolbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--accent-border);
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+  .gallery-search-box {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #0b1322;
+    border: 2px solid #38bdf8;
+    border-radius: 8px;
+    padding: 6px 12px;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+  }
+  .gallery-search-box .pattern-search-badge {
+    background: #38bdf8;
+    color: #04101c;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .gallery-search-input {
+    flex: 1;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #f8fafc !important;
+    caret-color: #38bdf8;
+    font-size: 13.5px;
+    font-weight: 500;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .gallery-search-input::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+  }
   .gallery-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -2264,7 +2314,7 @@
   </div>
 
   <div class="gallery-view" id="galleryView">
-    <div class="pattern-topbar">
+    <div class="pattern-topbar" style="position:relative;">
       <div class="pattern-topbar-left">
         <div class="pattern-main-title">🖼️ รูปภาพใช้งาน</div>
         <div class="part-tabs" id="galleryPartTabsContainer"></div>
@@ -2274,37 +2324,39 @@
         <button type="button" class="drawer-close wast-back-btn" onclick="closeGalleryView()"><span class="back-arrow">←</span> กลับหน้า Patternหลัก</button>
       </div>
     </div>
+    <div style="display:flex; justify-content:center; align-items:center; padding:8px 18px 0; flex-shrink:0;">
+      <button type="button" class="btn-top cat-multiview" style="padding:6px 18px; font-weight:700; font-size:13px;" onclick="triggerGalleryFileUpload()">📁 อัปโหลดรูปขึ้น Drive</button>
+    </div>
     <div class="pattern-body">
-      <div class="part-rename-bar">
-        <span style="color: var(--accent-text); font-weight: 600;">เปลี่ยนชื่อ PART รูปที่เลือก:</span>
-        <input type="text" class="part-rename-input" id="renameGalleryPartInput" placeholder="ตั้งชื่อ PART ใหม่..." onkeydown="if(event.key==='Enter'){renameCurrentGalleryPart();}">
-        <button type="button" class="note-mini-btn copy-btn" onclick="renameCurrentGalleryPart()">บันทึกชื่อ PART</button>
-        <span id="galleryPartLockedHint" style="font-size: 11px; color: var(--text-muted);"></span>
+      <div class="gallery-toolbar-row">
+        <div class="gallery-search-box">
+          <span class="pattern-search-badge">🔎 ค้นหารูป</span>
+          <input type="text" class="gallery-search-input" id="gallerySearchInput" oninput="renderGalleryList()" placeholder="พิมพ์ชื่อรูปภาพเพื่อค้นหา...">
+        </div>
+        <span id="galleryCountLabel" style="font-size: 12px; font-weight:600; color: var(--accent-text); white-space:nowrap;">0 รูป</span>
+        <button type="button" class="note-mini-btn" id="toggleGalleryComposerBtn" onclick="toggleGalleryComposer(event)">+ ตั้งค่า/เพิ่มจากลิงก์</button>
       </div>
-      <div class="pattern-composer" id="galleryComposer">
+      <div class="pattern-composer collapsed" id="galleryComposer">
         <div class="pattern-composer-head" onclick="toggleGalleryComposer()">
           <div class="pattern-composer-head-left">
             <span class="pattern-part-badge" id="galleryPartBadge">กำลังใช้งาน: PART1</span>
-            <span style="font-size: 12px; color: var(--text-soft);">เพิ่มรูปภาพใหม่ (อัปโหลดขึ้น Drive หรือวางลิงก์รูป)</span>
+            <span style="font-size: 12px; color: var(--text-soft);">เปลี่ยนชื่อ PART / เพิ่มรูปจากลิงก์</span>
           </div>
           <div class="pattern-composer-head-right">
-            <span id="galleryCountLabel" style="font-size: 12px; color: var(--accent-text);">0 รูป</span>
-            <button type="button" class="note-mini-btn" id="toggleGalleryComposerBtn" onclick="toggleGalleryComposer(event)">พับ</button>
+            <span id="galleryPartLockedHint" style="font-size: 11px; color: var(--text-muted);"></span>
           </div>
         </div>
         <div class="pattern-composer-fields">
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <input type="text" class="pattern-title-input" style="flex:1; min-width:220px;" id="galleryTitleInput" placeholder="ชื่อรูปภาพ เช่น ขั้นตอนการสมัคร TELEGRAM...">
-            <input type="text" class="pattern-title-input" style="flex:1; min-width:220px;" id="galleryUrlInput" placeholder="ลิงก์รูปภาพ (ถ้ามี หรือกดปุ่มอัปโหลดด้านขวา)">
-            <button type="button" class="btn-top cat-multiview" onclick="triggerGalleryFileUpload()">📁 อัปโหลดรูปขึ้น Drive</button>
+            <span style="color: var(--accent-text); font-weight: 600; font-size:12px;">เปลี่ยนชื่อ PART:</span>
+            <input type="text" class="part-rename-input" id="renameGalleryPartInput" placeholder="ตั้งชื่อ PART ใหม่..." onkeydown="if(event.key==='Enter'){renameCurrentGalleryPart();}">
+            <button type="button" class="note-mini-btn copy-btn" onclick="renameCurrentGalleryPart()">บันทึกชื่อ PART</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" class="pattern-title-input" style="flex:1; min-width:200px;" id="galleryTitleInput" placeholder="ชื่อรูปภาพ เช่น ขั้นตอนการสมัคร TELEGRAM...">
+            <input type="text" class="pattern-title-input" style="flex:1; min-width:200px;" id="galleryUrlInput" placeholder="วางลิงก์รูปภาพ...">
             <button type="button" class="btn-top primary" onclick="addGalleryItemFromUrl()">+ เพิ่มจากลิงก์</button>
           </div>
-        </div>
-      </div>
-      <div class="pattern-toolbar-row">
-        <div class="pattern-search-box">
-          <span class="pattern-search-badge">ค้นหารูป</span>
-          <input type="text" class="pattern-search-input" id="gallerySearchInput" oninput="renderGalleryList()" placeholder="ค้นหาจากชื่อรูปภาพ...">
         </div>
       </div>
       <div class="gallery-grid" id="galleryGrid"></div>
@@ -3215,7 +3267,7 @@
     if (e) e.stopPropagation();
     const c = document.getElementById('galleryComposer');
     const col = c.classList.toggle('collapsed');
-    document.getElementById('toggleGalleryComposerBtn').textContent = col ? '+เพิ่ม' : 'พับ';
+    document.getElementById('toggleGalleryComposerBtn').textContent = col ? '+ ตั้งค่า/เพิ่มจากลิงก์' : 'พับเก็บ';
   }
   function renderGalleryPartTabs() {
     const el = document.getElementById('galleryPartTabsContainer');
