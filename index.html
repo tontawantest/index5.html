@@ -778,7 +778,8 @@
     display: block;
   }
   body.has-wallpaper .pattern-main,
-  body.has-wallpaper .wast-view {
+  body.has-wallpaper .wast-view,
+  body.has-wallpaper .gallery-view {
     background: transparent;
     position: relative;
     z-index: 1;
@@ -2324,8 +2325,8 @@
         <button type="button" class="drawer-close wast-back-btn" onclick="closeGalleryView()"><span class="back-arrow">←</span> กลับหน้า Patternหลัก</button>
       </div>
     </div>
-    <div style="display:flex; justify-content:center; align-items:center; padding:8px 18px 0; flex-shrink:0;">
-      <button type="button" class="btn-top cat-multiview" style="padding:6px 18px; font-weight:700; font-size:13px;" onclick="triggerGalleryFileUpload()">📁 อัปโหลดรูปขึ้น Drive</button>
+    <div style="display:flex; justify-content:center; align-items:center; padding:8px 18px 0; flex-shrink:0; position:relative; z-index:20;">
+      <button type="button" class="btn-top cat-multiview" style="padding:6px 18px; font-weight:700; font-size:13px; position:relative; z-index:21;" onclick="triggerGalleryFileUpload()">📁 อัปโหลดรูปขึ้น Drive</button>
     </div>
     <div class="pattern-body">
       <div class="gallery-toolbar-row">
